@@ -65,7 +65,7 @@ public class UserService {
 
     @Transactional
     public UserResponseDto addCredits(int id, int amount) {
-        User user = find(id);
+        User user = userRepository.findByIdForUpdate(id).orElseThrow(UserService::notFound);
         user.setCredits(user.getCredits() + amount);
         return new UserResponseDto(user);
     }
@@ -73,10 +73,14 @@ public class UserService {
     @Transactional
     @Scheduled(cron = "0 0 0 * * *", zone = "America/Argentina/Buenos_Aires")
     public void rechargeCredits() {
-        userRepository.findAll().forEach(user -> user.setCredits(user.getCredits() + DAILY_CREDITS));
+        userRepository.addCreditsToEveryone(DAILY_CREDITS);
     }
 
     private User find(int id) {
-        return userRepository.findById(id).orElseThrow(() -> ApiException.notFound("No encontramos a ese usuario"));
+        return userRepository.findById(id).orElseThrow(UserService::notFound);
+    }
+
+    private static ApiException notFound() {
+        return ApiException.notFound("No encontramos a ese usuario");
     }
 }

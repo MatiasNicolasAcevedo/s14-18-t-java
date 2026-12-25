@@ -32,6 +32,7 @@ class AccessMatrixTest extends IntegrationTest {
             "post", "{\"title\":\"Título\",\"description\":\"Texto\"}",
             "comment", "{\"comment\":\"Texto\",\"idPost\":{post}}",
             "roulette", "{\"betTypeRoulette\":\"COLOR\",\"betAmount\":1}",
+            "support", "{\"subject\":\"Asunto\",\"description\":\"Texto\"}",
             "dice", "{\"betType\":\"TOTAL\",\"betAmount\":1,\"betDice1\":7}");
 
     @Autowired
@@ -70,6 +71,7 @@ class AccessMatrixTest extends IntegrationTest {
             POST,   /comment/add,                comment,  401, 201, 201, 201
             PUT,    /comment/update/{comment},   comment,  401, 403, 200, 403
             DELETE, /comment/delete/{comment},   -,        401, 403, 204, 204
+            POST,   /support,                    support,  401, 204, 204, 204
             GET,    /ruta-que-no-existe,         -,        401, 404, 404, 404
             """)
     void endpoint_answersAccordingToWhoAsks(String method, String path, String body,

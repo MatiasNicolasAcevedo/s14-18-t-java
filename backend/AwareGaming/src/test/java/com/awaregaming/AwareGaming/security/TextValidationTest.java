@@ -58,6 +58,13 @@ class TextValidationTest extends IntegrationTest {
         changePassword(user, fits).andExpect(status().isOk());
     }
 
+    @Test
+    void theApiOnlySpeaksJson() throws Exception {
+        mvc.perform(post("/v1/api/posts/save").header("Authorization", bearer(newUser()))
+                        .contentType("application/yaml").content("title: Hola\ndescription: Texto"))
+                .andExpect(status().isUnsupportedMediaType());
+    }
+
     private ResultActions changePassword(User user, String password) throws Exception {
         return send(put("/v1/api/user/" + user.getIdUser()), user,
                 "{\"password\":\"%s\",\"currentPassword\":\"%s\"}".formatted(password, PASSWORD));

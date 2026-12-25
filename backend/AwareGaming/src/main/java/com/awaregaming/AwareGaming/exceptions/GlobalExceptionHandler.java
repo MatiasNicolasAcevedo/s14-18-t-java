@@ -15,7 +15,9 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+import java.sql.SQLException;
 import java.util.Map;
+import java.util.Objects;
 import java.util.TreeMap;
 
 
@@ -39,7 +41,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     }
 
     @ExceptionHandler
-    ProblemDetail conflict(DataIntegrityViolationException e) {
+    ProblemDetail rejectedByTheDatabase(DataIntegrityViolationException e) {
+        // Clase 22 de SQL: el dato no se puede guardar (por ejemplo, un carácter nulo), no choca con otro
+        if (e.getMostSpecificCause() instanceof SQLException sql && Objects.toString(sql.getSQLState(), "").startsWith("22")) {
+            return Problems.of(HttpStatus.BAD_REQUEST, "INVALID_REQUEST", "Revisá los datos enviados");
+        }
         log.warn("Conflicto de datos: {}", e.getMostSpecificCause().getClass().getSimpleName());
         return Problems.of(HttpStatus.CONFLICT, "CONFLICT", "Los datos chocan con otros ya guardados");
     }

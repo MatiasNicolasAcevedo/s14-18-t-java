@@ -2,8 +2,8 @@ package com.awaregaming.AwareGaming.service;
 
 import com.awaregaming.AwareGaming.model.User;
 import com.awaregaming.AwareGaming.support.IntegrationTest;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
 
@@ -28,7 +28,7 @@ class RouletteIntegrationTest extends IntegrationTest {
             credits += wins ? 10 : -10;
 
             assertThat(number).isBetween(0, 36);
-            assertThat(play.get("result").asText()).isEqualTo(wins ? "WIN" : "LOSE");
+            assertThat(play.get("result").asString()).isEqualTo(wins ? "WIN" : "LOSE");
             assertThat(play.get("winningAmount").asInt()).isEqualTo(wins ? 20 : 0);
             assertThat(play.get("newCredit").asInt()).isEqualTo(credits);
         }
@@ -44,6 +44,6 @@ class RouletteIntegrationTest extends IntegrationTest {
                         .contentType(MediaType.APPLICATION_JSON).content(bet))
                 .andExpect(status().isOk())
                 .andReturn().getResponse().getContentAsString();
-        return new ObjectMapper().readTree(json);
+        return new JsonMapper().readTree(json);
     }
 }

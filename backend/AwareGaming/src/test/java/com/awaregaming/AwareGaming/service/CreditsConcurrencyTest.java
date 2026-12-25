@@ -74,7 +74,7 @@ class CreditsConcurrencyTest extends IntegrationTest {
     private int bet(User user, int amount) {
         try {
             var play = gameService.playRoulette(
-                    new RouletteBetRequestDto(BetTypeRoulette.EVEN, amount, null), user.getEmail());
+                    new RouletteBetRequestDto(BetTypeRoulette.EVEN, amount, null), user.getIdUser());
             return play.getWinningAmount() - amount;
         } catch (ApiException e) {
             assertThat(e.getCode()).isEqualTo("INSUFFICIENT_CREDITS");

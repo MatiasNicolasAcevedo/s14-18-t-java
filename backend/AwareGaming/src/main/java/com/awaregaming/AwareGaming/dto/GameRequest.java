@@ -1,13 +1,13 @@
 package com.awaregaming.AwareGaming.dto;
 
-import jakarta.validation.constraints.NotBlank;
+import com.awaregaming.AwareGaming.validation.VisibleText;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.util.List;
 
 
 public record GameRequest(
-        @NotBlank @Size(max = 60) String name,
-        @NotNull List<@NotBlank @Size(max = 255) String> features,
-        @NotNull List<@NotBlank @Size(max = 255) String> rules) {
+        @NotNull(message = "Escribí un nombre") @VisibleText(message = "Escribí un nombre") @Size(max = 60) String name,
+        @NotNull List<@NotNull @VisibleText(message = "Escribí el texto") @Size(max = 255) String> features,
+        @NotNull List<@NotNull @VisibleText(message = "Escribí el texto") @Size(max = 255) String> rules) {
 }

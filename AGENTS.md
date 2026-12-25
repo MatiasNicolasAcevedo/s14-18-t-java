@@ -17,7 +17,7 @@ Monorepo: API Spring Boot + SPA React.
 Ejecutores: 🧠 modelo de frontera en la nube · 👤 dueño (Matias). El agente de IntelliJ es opcional.
 
 ## 2. Stack (versiones reales)
-- Back: Java 17 (target) con JDK 21, Spring Boot 3.2.4, Spring Security + jjwt 0.11.5, JPA (`ddl-auto=update`), PostgreSQL 16, springdoc 2.2, Lombok, Maven Wrapper 3.9.5.
+- Back: Java 21, Spring Boot 4.2, Spring Security + jjwt 0.13, JPA con Flyway (`ddl-auto=validate`), PostgreSQL 16, springdoc 3.3, Lombok, Maven Wrapper 3.9.5.
 - Front: Node 24, React 19, TypeScript 6 (typescript-eslint todavía no admite la 7), Vite 8, React Router 8, Redux Toolkit 2 con RTK Query, Tailwind 4, ESLint 10 + Prettier 3, Vitest 5 + MSW 3.
 
 ## 3. Comandos verificados

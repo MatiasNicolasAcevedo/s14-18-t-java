@@ -69,7 +69,9 @@ erDiagram
   SUPPORT_CONTACT { int idSupportContact PK; string email; string subject; string description }
 ```
 
-Esquema por `ddl-auto=update` (sin migraciones). Identificadores entre comillas (`globally_quoted_identifiers=true`).
+El esquema cambia solo con migraciones de Flyway (`src/main/resources/db/migration`); Hibernate comprueba que coincida y, si no, la app no arranca. V1 es el esquema de 2024: una base que ya lo tenía se toma como punto de partida, sin perder datos.
+
+Los créditos se cambian con la fila del usuario bloqueada (`findByIdForUpdate`): dos jugadas simultáneas se resuelven una después de la otra.
 
 ## Endpoints principales (`/v1/api`)
 
@@ -90,6 +92,8 @@ Esquema por `ddl-auto=update` (sin migraciones). Identificadores entre comillas 
 | `DELETE /comment/delete/{id}` | dueño o ADMIN | |
 | `GET /comment/all` | ADMIN | incluye borrados |
 | `POST /support` | sesión | manda un mail |
+
+Estado del servicio, sin sesión: `GET /actuator/health`. Los demás endpoints de Actuator no están expuestos.
 
 `security/AccessMatrixTest` prueba esta tabla completa: sin sesión, otro usuario, dueño y ADMIN.
 
@@ -112,6 +116,4 @@ Contrato: OpenAPI en `/v3/api-docs`, UI en `/swagger-ui/index.html`.
 
 ## Arquitectura objetivo
 
-- Migraciones con Flyway en lugar de `ddl-auto=update` (T-021).
-- Spring Boot 4 y Java 21 (T-021).
 - ADRs en `docs/adr/` (plantilla en `docs/agents/templates/adr.md`): [0001](adr/0001-testcontainers-over-h2.md), Testcontainers en lugar de H2.

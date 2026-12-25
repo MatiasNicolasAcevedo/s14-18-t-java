@@ -3,12 +3,10 @@
 > Próximo ID libre: T-032
 
 ## En revisión
-- T-019 · L · Poner al día la base del front → [tarea](tasks/T-019-client-foundation.md)
+- T-019 · L · Poner al día la base del front → [tarea](tasks/T-019-client-foundation.md) · PR [#8](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/8)
+- T-021 · L · Spring Boot 4, Java 21 y Flyway → [tarea](tasks/T-021-server-upgrade.md)
 
 ## Cola
-### Etapa 1 · Que funcione y sea segura
-5. T-021 · L · Spring Boot 4, Java 21 y Flyway → [tarea](tasks/T-021-server-upgrade.md)
-
 ### Etapa 2 · Que cumpla lo que promete
 6. T-022 · L · API de juego consciente → [tarea](tasks/T-022-conscious-play-api.md) · [spec](specs/conscious-play.md)
 7. T-023 · M · API del foro y del soporte → [tarea](tasks/T-023-community-api.md)
