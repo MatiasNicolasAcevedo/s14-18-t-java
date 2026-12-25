@@ -28,6 +28,7 @@ public abstract class IntegrationTest {
     static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>("postgres:16-alpine");
 
     private static final AtomicInteger SEQUENCE = new AtomicInteger();
+    private static String hash;
 
     static {
         POSTGRES.start();
@@ -51,9 +52,17 @@ public abstract class IntegrationTest {
         return users.save(User.builder()
                 .firstName("Test").lastName("Nº" + n)
                 .email("test" + n + "@awaregaming.test")
-                .password(passwordEncoder.encode(PASSWORD))
+                .password(passwordHash())
                 .dni("T" + n).age(30).credits(1000).role(role).isActive(true)
                 .build());
+    }
+
+    /** BCrypt es lento a propósito: una sola vez para todos los usuarios de prueba. */
+    private String passwordHash() {
+        if (hash == null) {
+            hash = passwordEncoder.encode(PASSWORD);
+        }
+        return hash;
     }
 
     protected String bearer(User user) {

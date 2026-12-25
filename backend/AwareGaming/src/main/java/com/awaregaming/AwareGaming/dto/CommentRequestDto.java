@@ -1,22 +1,11 @@
 package com.awaregaming.AwareGaming.dto;
 
-import jakarta.persistence.Column;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
 
-@Getter
-@AllArgsConstructor
-@NoArgsConstructor
-public class CommentRequestDto {
 
-    private int idComment;
-
-    @Size(min = 1, max = 500)
-    @Column(nullable = false)
-    private String comment;
-
-    private int idPost;
-
+/** {@code idPost} solo se usa al crear: un comentario no cambia de publicación. */
+public record CommentRequestDto(
+        @NotBlank(message = "Escribí un comentario") @Size(max = 500, message = "Usá hasta 500 caracteres") String comment,
+        Integer idPost) {
 }

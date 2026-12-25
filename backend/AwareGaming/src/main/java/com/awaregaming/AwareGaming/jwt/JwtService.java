@@ -47,11 +47,6 @@ public class JwtService {
         return getClaim(token, Claims::getSubject); //el subject es donde vamos a tener agendado el email para poder loguearse
     }
 
-    public boolean isTokenValid(String token, UserDetails userDetails) {
-        final String email = getEmailFromToken(token);
-        return (email.equals(userDetails.getUsername())&& !isTokenExpired(token));
-    }
-
     //creamos un metodo privado para obtener todos los claims de mi token
     private Claims getAllClaims(String token){
         //accedemos a los clains
@@ -69,17 +64,6 @@ public class JwtService {
         final Claims claims = getAllClaims(token);
         //luego aplicamos la funcion y retornamos el resultado, con este metodo ya podemos obtener el username
         return claimsTFunction.apply(claims);
-    }
-
-    //para devolver la fecha de expiracion para ver si el token es valido o no
-    private Date getExpiration(String token){
-        return getClaim(token, Claims::getExpiration);
-    }
-
-    //vemos si el token ha expirado o no
-    private boolean isTokenExpired(String token){
-        //veo si ha expirado el token o no, pasandole la fecha en este momento
-        return getExpiration(token).before(new Date());
     }
 
 }

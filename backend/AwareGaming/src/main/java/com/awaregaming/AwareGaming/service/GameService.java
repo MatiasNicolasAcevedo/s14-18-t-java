@@ -15,13 +15,16 @@ import com.awaregaming.AwareGaming.repository.IUserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import com.awaregaming.AwareGaming.dto.GameRequest;
+import com.awaregaming.AwareGaming.exceptions.ApiException;
 
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
 @Service
-public class GameService implements IGameService{
+public class GameService {
 
     @Autowired
     IGameRepository gameRepository;
@@ -32,27 +35,24 @@ public class GameService implements IGameService{
     @Autowired
     IRecordByGameRepository recordByGameRepository;
 
-    @Override
     public List<Game> getAllGames() {
         return gameRepository.findAll();
     }
 
-    @Override
     public Game getGameById(Integer id) {
-        return gameRepository.findById(id).orElse(null);
+        return gameRepository.findById(id).orElseThrow(() -> ApiException.notFound("No encontramos ese juego"));
     }
 
-    @Override
-    public Game saveGame(Game game) {
-        return gameRepository.save(game);
+    public Game saveGame(GameRequest request) {
+        return gameRepository.save(Game.builder()
+                .name(request.name()).features(request.features()).rules(request.rules()).build());
     }
 
-    @Override
     public void deleteGame(Integer id) {
-        gameRepository.deleteById(id);
+        gameRepository.delete(getGameById(id));
     }
 
-    @Override
+    @Transactional
     public RouletteBetResponseDto playRoulette(RouletteBetRequestDto rouletteBetRequestDto, String userEmail) {
         // Obtener el usuario desde la base de datos utilizando el correo electrónico.
         User user = userRepository.findByEmail(userEmail)
@@ -62,8 +62,8 @@ public class GameService implements IGameService{
         int currentCredit = user.getCredits();
 
         // Verificar si el usuario tiene suficiente crédito para jugar.
-        if (currentCredit < rouletteBetRequestDto.getBetAmount()) {
-            throw new RuntimeException("Not enough credits to place this bet");
+        if (currentCredit < rouletteBetRequestDto.betAmount()) {
+            throw ApiException.conflict("INSUFFICIENT_CREDITS", "No te alcanzan los créditos para esta apuesta");
         }
 
         // Generar un número aleatorio entre 0 y 36 para la ruleta.
@@ -71,13 +71,13 @@ public class GameService implements IGameService{
         int randomNumber = random.nextInt(37); // Número entre 0 y 36
 
         // Calcular el resultado de la apuesta.
-        int winningAmount = calculateWinningAmount(rouletteBetRequestDto.getBetTypeRoulette(), rouletteBetRequestDto.getBetAmount(), randomNumber, rouletteBetRequestDto.getBetNumber());
+        int winningAmount = calculateWinningAmount(rouletteBetRequestDto.betTypeRoulette(), rouletteBetRequestDto.betAmount(), randomNumber, rouletteBetRequestDto.betNumber());
         String result = winningAmount > 0 ? "WIN" : "LOSE";
         String numberColor = winningNumberIsColor(randomNumber) ? "COLOR" : "WHITE"; // Añadir el color del número ganador
 
         // Actualizar el crédito del usuario.
         currentCredit += winningAmount;
-        currentCredit -= rouletteBetRequestDto.getBetAmount(); // Restar la apuesta realizada
+        currentCredit -= rouletteBetRequestDto.betAmount(); // Restar la apuesta realizada
 
         // Actualizar y guardar el crédito en la base de datos.
         user.setCredits(currentCredit);
@@ -86,9 +86,9 @@ public class GameService implements IGameService{
         //Guardamos el registro de la jugada en la base de datos para luego mostrarlo
         RecordByGame recordByGame = new RecordByGame();
         recordByGame.setUser(user);
-        recordByGame.setBetTypeRoulette(rouletteBetRequestDto.getBetTypeRoulette());
-        recordByGame.setBetAmount(rouletteBetRequestDto.getBetAmount());
-        recordByGame.setBetNumber(rouletteBetRequestDto.getBetNumber());
+        recordByGame.setBetTypeRoulette(rouletteBetRequestDto.betTypeRoulette());
+        recordByGame.setBetAmount(rouletteBetRequestDto.betAmount());
+        recordByGame.setBetNumber(rouletteBetRequestDto.betNumber());
         recordByGame.setWinningNumber(randomNumber);
         recordByGame.setResult(result);
         recordByGameRepository.save(recordByGame);
@@ -128,7 +128,6 @@ public class GameService implements IGameService{
             case FIRST_ROW -> betAmount * (winningNumberIsInRow(winningNumber, 1) ? 3 : 0);
             case SECOND_ROW -> betAmount * (winningNumberIsInRow(winningNumber, 2) ? 3 : 0);
             case THIRD_ROW -> betAmount * (winningNumberIsInRow(winningNumber, 3) ? 3 : 0);
-            default -> throw new RuntimeException("Invalid bet type");
         };
     }
 
@@ -180,7 +179,7 @@ public class GameService implements IGameService{
         return winningNumber == betNumber;
     }
 
-    @Override
+    @Transactional
     public DiceBetResponseDto playDice(DiceBetRequestDto diceBetRequestDto, String userEmail) {
         // Obtener el usuario desde la base de datos utilizando el correo electrónico.
         User user = userRepository.findByEmail(userEmail)
@@ -190,8 +189,8 @@ public class GameService implements IGameService{
         int currentCredit = user.getCredits();
 
         // Verificar si el usuario tiene suficiente crédito para jugar.
-        if (currentCredit < diceBetRequestDto.getBetAmount()) {
-            throw new RuntimeException("Not enough credits to place this bet");
+        if (currentCredit < diceBetRequestDto.betAmount()) {
+            throw ApiException.conflict("INSUFFICIENT_CREDITS", "No te alcanzan los créditos para esta apuesta");
         }
 
         // Generar números aleatorios entre 1 y 6 para los dos dados.
@@ -204,9 +203,9 @@ public class GameService implements IGameService{
 
         // Actualizar el crédito del usuario.
         if ("WIN".equals(result)) {
-            currentCredit += diceBetRequestDto.getBetAmount() * 36; // Pago 36 a 1 en apuestas a ambos dados.
+            currentCredit += diceBetRequestDto.betAmount() * 36; // Pago 36 a 1 en apuestas a ambos dados.
         } else {
-            currentCredit -= diceBetRequestDto.getBetAmount();
+            currentCredit -= diceBetRequestDto.betAmount();
         }
 
         // Actualizar y guardar el crédito en la base de datos.
@@ -234,10 +233,10 @@ public class GameService implements IGameService{
      */
     private String calculateDiceResult(DiceBetRequestDto betRequest, int dice1, int dice2) {
         // Evaluar el tipo de apuesta y calcular el resultado.
-        switch (betRequest.getBetType()) {
+        switch (betRequest.betType()) {
             case INDIVIDUAL:
                 // Verificar si ambos dados coinciden con los valores apostados.
-                if (dice1 == betRequest.getBetDice1() && dice2 == betRequest.getBetDice2()) {
+                if (dice1 == betRequest.betDice1() && dice2 == betRequest.betDice2()) {
                     return "WIN";
                 } else {
                     return "LOSE";
@@ -247,7 +246,7 @@ public class GameService implements IGameService{
                 // Calcular la suma de los dados.
                 int totalDice = dice1 + dice2;
                 // Verificar si la suma coincide con el valor apostado.
-                return (totalDice == betRequest.getBetDice1()) ? "WIN" : "LOSE";
+                return (totalDice == betRequest.betDice1()) ? "WIN" : "LOSE";
 
             default:
                 throw new RuntimeException("Invalid bet type");

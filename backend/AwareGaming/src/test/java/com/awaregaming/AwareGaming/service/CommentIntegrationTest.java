@@ -80,9 +80,9 @@ class CommentIntegrationTest extends IntegrationTest {
 
         mvc.perform(put("/v1/api/comment/update/" + comment.getIdComment()).header("Authorization", other)
                         .contentType(MediaType.APPLICATION_JSON).content(body("Ajeno", post.getIdPost())))
-                .andExpect(status().is4xxClientError());
+                .andExpect(status().isForbidden());
         mvc.perform(delete("/v1/api/comment/delete/" + comment.getIdComment()).header("Authorization", other))
-                .andExpect(status().is4xxClientError());
+                .andExpect(status().isForbidden());
 
         assertThat(reloadComment().getComment()).isEqualTo("Original");
         assertThat(reloadComment().isDeleted()).isFalse();
@@ -91,7 +91,7 @@ class CommentIntegrationTest extends IntegrationTest {
     @Test
     void delete_owner_hidesWithoutErasing() throws Exception {
         mvc.perform(delete("/v1/api/comment/delete/" + comment.getIdComment()).header("Authorization", bearer(owner)))
-                .andExpect(status().isOk());
+                .andExpect(status().isNoContent());
 
         assertThat(reloadComment().isDeleted()).isTrue();
     }

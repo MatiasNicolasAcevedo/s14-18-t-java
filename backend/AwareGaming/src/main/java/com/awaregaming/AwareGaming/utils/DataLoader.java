@@ -30,9 +30,6 @@ public class DataLoader implements CommandLineRunner {
     @Autowired
     PasswordEncoder passwordEncoder;
 
-    @Autowired
-    UserData userData;
-
     @Override
     public void run(String... args) throws Exception {
         loadData();

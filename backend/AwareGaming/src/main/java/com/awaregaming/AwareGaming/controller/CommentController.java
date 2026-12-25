@@ -2,48 +2,63 @@ package com.awaregaming.AwareGaming.controller;
 
 import com.awaregaming.AwareGaming.dto.CommentRequestDto;
 import com.awaregaming.AwareGaming.dto.CommentResponseDto;
-import com.awaregaming.AwareGaming.service.ICommentService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.*;
-
+import com.awaregaming.AwareGaming.model.User;
+import com.awaregaming.AwareGaming.service.CommentService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
+
 
 @RestController
 @RequestMapping("v1/api/comment")
+@RequiredArgsConstructor
 public class CommentController {
 
-    @Autowired
-    private ICommentService commentService;
+    private final CommentService commentService;
 
     @GetMapping
-    public ResponseEntity<List<CommentResponseDto>> getActiveComments() {
+    public List<CommentResponseDto> getActiveComments() {
         return commentService.getActiveComments();
     }
 
     @GetMapping("/all")
-    public ResponseEntity<List<CommentResponseDto>> getAllComments() {
+    @PreAuthorize("hasRole('ADMIN')")
+    public List<CommentResponseDto> getAllComments() {
         return commentService.getAllComments();
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<CommentResponseDto> getCommentById(@PathVariable int id) {
+    public CommentResponseDto getCommentById(@PathVariable int id) {
         return commentService.getCommentById(id);
     }
 
     @PostMapping("/add")
-    public ResponseEntity<String> addComment(Authentication authentication, @RequestBody CommentRequestDto comment) {
-        return commentService.addComment(authentication, comment);
+    @ResponseStatus(HttpStatus.CREATED)
+    public CommentResponseDto addComment(@Valid @RequestBody CommentRequestDto request, @AuthenticationPrincipal User user) {
+        return commentService.addComment(request, user);
     }
 
     @PutMapping("/update/{id}")
-    public ResponseEntity<String> updateComment(Authentication authentication, @RequestBody CommentRequestDto comment, @PathVariable int id) {
-        return commentService.updateComment(authentication, comment, id);
+    public CommentResponseDto updateComment(@PathVariable int id, @Valid @RequestBody CommentRequestDto request,
+                                            @AuthenticationPrincipal User user) {
+        return commentService.updateComment(id, request, user);
     }
 
     @DeleteMapping("/delete/{id}")
-    public ResponseEntity<String> deleteComment(Authentication authentication, @PathVariable Integer id) {
-        return commentService.deleteComment(authentication, id);
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deleteComment(@PathVariable int id, @AuthenticationPrincipal User user) {
+        commentService.deleteComment(id, user);
     }
 }

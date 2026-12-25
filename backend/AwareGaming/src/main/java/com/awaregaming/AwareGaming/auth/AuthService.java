@@ -1,92 +1,70 @@
 package com.awaregaming.AwareGaming.auth;
 
-import com.awaregaming.AwareGaming.exceptions.RegistrationException;
+import com.awaregaming.AwareGaming.exceptions.ApiException;
 import com.awaregaming.AwareGaming.jwt.JwtService;
 import com.awaregaming.AwareGaming.model.Enum.Role;
 import com.awaregaming.AwareGaming.model.User;
 import com.awaregaming.AwareGaming.repository.IUserRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.AuthenticationException;
-import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
 
 @Service
 @RequiredArgsConstructor
 public class AuthService {
 
-    @Autowired
-    private IUserRepository userRepository;
+    private static final int MIN_AGE = 18;
+    private static final int INITIAL_CREDITS = 1000;
 
-    @Autowired
-    private JwtService jwtService;
+    private final IUserRepository userRepository;
+    private final JwtService jwtService;
+    private final PasswordEncoder passwordEncoder;
 
-    @Autowired
-    private PasswordEncoder passwordEncoder;
-
-    @Autowired
-    private AuthenticationManager authenticationManager;
-
-    public AuthResponse login(LoginRequest loginRequest) throws AuthenticationException {
-        try {
-            authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(loginRequest.getEmail(), loginRequest.getPassword()));
-            User userDetails = userRepository.findByEmail(loginRequest.getEmail()).orElseThrow();
-
-            if (!userDetails.isActive()) {
-                return new AuthResponse(null, "Your account has been blocked or deleted, contact support");
-            }
-
-            //generamos el token (jwt
-            String token = jwtService.getToken(userDetails);
-            return AuthResponse.builder()
-                    .token(token)
-                    .message("Welcome to AwareGaming")
-                    .build();
-        } catch (AuthenticationException e) {
-            return new AuthResponse(null, e.getMessage()); //le ponemos null para lanzar la excepcion personalidad (Incorrect email and/or password)
+    public AuthResponse login(LoginRequest request) {
+        User user = userRepository.findByEmail(request.email().strip()).orElse(null);
+        if (user == null) {
+            // Mismo trabajo que con una cuenta real: el tiempo de respuesta no revela qué emails existen
+            passwordEncoder.encode(request.password());
+            throw badCredentials();
         }
-
+        if (!passwordEncoder.matches(request.password(), user.getPassword())) {
+            throw badCredentials();
+        }
+        if (!user.isActive()) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "ACCOUNT_DISABLED", "La cuenta está desactivada. Escribinos a soporte");
+        }
+        return new AuthResponse(jwtService.getToken(user));
     }
 
-    public AuthResponse register(RegisterRequest registerRequest) throws AuthenticationException {
-        try {
-            User user = User.builder() //builder para la construccion de objeto
-                    .email(registerRequest.getEmail())
-                    .dni(registerRequest.getDni())
-                    .firstName(registerRequest.getFirstName())
-                    .lastName(registerRequest.getLastName())
-                    .password(passwordEncoder.encode(registerRequest.getPassword()))
-                    .age(registerRequest.getAge())
-                    .credits(1000)
-                    .isActive(true)
-                    .role(Role.USER)
-                    .build(); //para que se construya el objeto
-            if (user.getAge() >= 18) {
-                //guardamos el registro en la bd
-                userRepository.save(user);
-                return AuthResponse.builder()
-                        .token(jwtService.getToken(user)) //le pasamos el token que generamos, le mandamos por parametro nuestro objeto user
-                        .build();
-            } else {
-                throw new RegistrationException("Eres menor de edad, no puedes ingresar");
-            }
-
-        } catch (DataIntegrityViolationException e) {
-            String errorMessage = e.getCause().getMessage();
-            if (errorMessage.contains(registerRequest.getEmail())) {
-                throw new RegistrationException("Ya existe un usuario con ese email. Error al registrar usuario");
-            } else if (errorMessage.contains(registerRequest.getDni())) {
-                throw new RegistrationException("Ya existe un usuario con ese dni. Error al registrar usuario");
-            } else {
-                throw new RegistrationException("Error al registrar usuario");
-            }
+    public AuthResponse register(RegisterRequest request) {
+        if (request.age() < MIN_AGE) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "UNDERAGE", "Eres menor de edad, no puedes ingresar");
         }
+        String email = request.email().strip();
+        String dni = request.dni().strip();
+        if (userRepository.existsByEmail(email)) {
+            throw ApiException.conflict("EMAIL_TAKEN", "Ya existe un usuario con ese email");
+        }
+        if (userRepository.existsByDni(dni)) {
+            throw ApiException.conflict("DNI_TAKEN", "Ya existe un usuario con ese dni");
+        }
+        User user = userRepository.save(User.builder()
+                .firstName(request.firstName().strip())
+                .lastName(request.lastName().strip())
+                .email(email)
+                .dni(dni)
+                .password(passwordEncoder.encode(request.password()))
+                .age(request.age())
+                .credits(INITIAL_CREDITS)
+                .role(Role.USER)
+                .isActive(true)
+                .build());
+        return new AuthResponse(jwtService.getToken(user));
     }
 
+    private static ApiException badCredentials() {
+        return new ApiException(HttpStatus.UNAUTHORIZED, "BAD_CREDENTIALS", "El email o la contraseña no son correctos");
+    }
 }
-

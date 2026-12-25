@@ -2,76 +2,56 @@ package com.awaregaming.AwareGaming.controller;
 
 import com.awaregaming.AwareGaming.dto.PostsRequestDTO;
 import com.awaregaming.AwareGaming.dto.PostsResponseDTO;
-import com.awaregaming.AwareGaming.model.Post;
-import com.awaregaming.AwareGaming.service.IPostsService;
-import org.springframework.beans.factory.annotation.Autowired;
+import com.awaregaming.AwareGaming.model.User;
+import com.awaregaming.AwareGaming.service.PostsService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.*;
-
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
-import java.util.Optional;
+
 
 @RestController
 @RequestMapping("v1/api/posts")
+@RequiredArgsConstructor
 public class PostsController {
 
-    @Autowired
-    private IPostsService postsService;
+    private final PostsService postsService;
 
-    //get all posts
     @GetMapping("/get")
-    public ResponseEntity<List<PostsResponseDTO>> getAllPosts(){
-        try{
-            List<PostsResponseDTO> postsResponseDTOList = postsService.getAllPosts();
-            return ResponseEntity.ok(postsResponseDTOList);
-        } catch (Exception e){
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+    public List<PostsResponseDTO> getAllPosts() {
+        return postsService.getAllPosts();
     }
 
-    //get posts by id
     @GetMapping("/get/{idPost}")
-    public ResponseEntity<PostsResponseDTO> getPostById(@PathVariable Integer idPost){
-        try {
-            Optional<PostsResponseDTO> postsResponseDTO = postsService.getPost(idPost);
-            return postsResponseDTO.map(value ->ResponseEntity.ok().body(value)).orElseGet(()->ResponseEntity.notFound().build());
-        } catch (Exception e ){
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+    public PostsResponseDTO getPostById(@PathVariable int idPost) {
+        return postsService.getPost(idPost);
     }
 
     @PostMapping("/save")
-    public ResponseEntity<PostsResponseDTO> savePost(@RequestBody PostsRequestDTO postsRequestDTO){
-        try {
-            PostsResponseDTO postsResponseDTO = postsService.savePost(postsRequestDTO);
-            return new ResponseEntity<>(postsResponseDTO, HttpStatus.CREATED);
-        } catch (Exception e){
-            e.printStackTrace();
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-    }
-
-    @DeleteMapping("/delete/{idPost}")
-    public String deletePost(@PathVariable Integer idPost){
-        try{
-            postsService.deletePost(idPost);
-            return "Post deleted";
-        } catch (Exception e){
-            return "Error deleting post";
-        }
+    @ResponseStatus(HttpStatus.CREATED)
+    public PostsResponseDTO savePost(@Valid @RequestBody PostsRequestDTO request, @AuthenticationPrincipal User user) {
+        return postsService.savePost(request, user);
     }
 
     @PutMapping("/edit/{idPost}")
-    public ResponseEntity<PostsResponseDTO> editPost(@PathVariable Integer idPost, @RequestBody PostsRequestDTO postsRequestDTO){
-        try{
-            PostsResponseDTO postsResponseDTO = postsService.editPost(idPost, postsRequestDTO);
-            return new ResponseEntity<>(postsResponseDTO, HttpStatus.OK);
-        } catch (Exception e){
-            e.printStackTrace();
-            return new ResponseEntity<>(HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+    public PostsResponseDTO editPost(@PathVariable int idPost, @Valid @RequestBody PostsRequestDTO request,
+                                     @AuthenticationPrincipal User user) {
+        return postsService.editPost(idPost, request, user);
     }
 
-
+    @DeleteMapping("/delete/{idPost}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deletePost(@PathVariable int idPost, @AuthenticationPrincipal User user) {
+        postsService.deletePost(idPost, user);
+    }
 }

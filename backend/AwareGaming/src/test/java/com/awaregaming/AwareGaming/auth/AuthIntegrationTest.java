@@ -32,7 +32,7 @@ class AuthIntegrationTest extends IntegrationTest {
     void register_underage_isRejectedAndNotSaved() throws Exception {
         register("menor@awaregaming.test", "R2", 17)
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.message", containsString("menor de edad")));
+                .andExpect(jsonPath("$.detail", containsString("menor de edad")));
 
         assertThat(users.findByEmail("menor@awaregaming.test")).isEmpty();
     }
@@ -42,11 +42,11 @@ class AuthIntegrationTest extends IntegrationTest {
         User existing = newUser();
 
         register(existing.getEmail(), "R3", 30)
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.message", containsString("email")));
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("EMAIL_TAKEN"));
         register("otra@awaregaming.test", existing.getDni(), 30)
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.message", containsString("dni")));
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("DNI_TAKEN"));
     }
 
     @Test

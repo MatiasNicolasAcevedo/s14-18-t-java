@@ -25,11 +25,11 @@ sequenceDiagram
   UI->>F: fetch + Authorization: Bearer <jwt>
   F->>F: valida firma y expiración, carga usuario por email
   F->>SC: SecurityContext
-  SC->>C: permitAll (/v1/api/auth/*, swagger) o authenticated
+  SC->>C: público (/v1/api/auth, swagger) o con sesión; el rol se mira en cada método
   C->>Sv: DTO / Authentication
   Sv->>R: findBy..., save
   R-->>Sv: entidad
-  Sv-->>C: DTO o ResponseEntity
+  Sv-->>C: DTO
   C-->>UI: JSON
 ```
 
@@ -43,14 +43,14 @@ sequenceDiagram
   participant J as JwtService
   U->>FE: email + password
   FE->>A: POST /v1/api/auth/login (⚠️ hoy el front llama /v1/auth/login: T-002)
-  A->>A: AuthenticationManager (BCrypt)
+  A->>A: compara con BCrypt
   A->>J: getToken(user) HS256, 2 h
   A-->>FE: {data:{token}, message}
   FE->>FE: guarda token en localStorage (Redux token slice)
   FE->>A: GET /v1/api/user (Bearer) → perfil
 ```
 
-Stateless, sin refresh token. Roles `USER`/`ADMIN` existen en el modelo pero **no se usan** para autorizar (T-006). Secreto JWT en el código (T-007).
+Stateless, sin refresh token. En cada pedido se vuelve a leer el usuario: una cuenta desactivada pierde el acceso aunque su token siga vigente. Las reglas por rol y por dueño están en `@PreAuthorize` (usuarios, juegos, listados completos) y en `service/OwnerCheck` (publicaciones y comentarios). Secreto JWT en el código (T-007).
 
 ## Modelo de datos
 
@@ -73,25 +73,46 @@ Esquema por `ddl-auto=update` (sin migraciones). Identificadores entre comillas 
 
 ## Endpoints principales (`/v1/api`)
 
-| Método y ruta | Pantalla que lo usa | Notas |
+| Método y ruta | Quién | Notas |
 |---|---|---|
-| `POST /auth/register` · `POST /auth/login` | `RegisterForm`, `LoginForm` | públicos; ⚠️ el front usa `/auth/*` sin `/api` (T-002) |
-| `GET /user` | `DashboardPage` (perfil) | usuario del token |
-| `PUT /user/{id}` | `EditProfileForm` | sin chequeo de dueño (T-006) |
-| `GET /user/all`, `GET/DELETE /user/{id}`, `POST /user/credits`, `POST /user/credits-by-id` | — | deberían ser de admin (T-006) |
-| `POST /game/play-roulette` | `RoulletePage` | sin validación de monto (T-008) |
-| `POST /game/play-dice` | — (Dice Aware sin UI) | pago incorrecto (Backlog P2) |
-| `GET/POST/DELETE /game` | — | expone la entidad `Game` |
-| `GET /record-game`, `GET /record-game/all` | — | historial de ruleta |
-| `/posts/*`, `/comment/*` | — (el foro muestra datos fijos) | Backlog P2 |
-| `POST /support` | — | envía mail (SMTP) |
+| `POST /auth/register`, `POST /auth/login` | público | ⚠️ el front todavía llama a `/auth/*` sin `/api` (T-019) |
+| `GET /user` | sesión | perfil propio |
+| `GET, PUT, DELETE /user/{id}` | dueño o ADMIN | no se editan email, edad, rol ni créditos; cambiar la contraseña pide la actual; borrar desactiva |
+| `GET /user/all`, `POST /user/credits-by-id` | ADMIN | |
+| `GET /game`, `GET /game/{id}` | sesión | |
+| `POST /game`, `DELETE /game/{id}` | ADMIN | |
+| `POST /game/play-roulette`, `POST /game/play-dice` | sesión | los dados pagan mal hasta T-022 |
+| `GET /record-game` · `GET /record-game/all` | sesión · ADMIN | |
+| `GET /posts/get[/{id}]`, `POST /posts/save` | sesión | el autor es quien tiene la sesión |
+| `PUT /posts/edit/{id}`, `DELETE /posts/delete/{id}` | dueño o ADMIN | |
+| `GET /comment[/{id}]`, `POST /comment/add` | sesión | |
+| `PUT /comment/update/{id}` | dueño | |
+| `DELETE /comment/delete/{id}` | dueño o ADMIN | |
+| `GET /comment/all` | ADMIN | incluye borrados |
+| `POST /support` | sesión | manda un mail |
+
+`security/AccessMatrixTest` prueba esta tabla completa: sin sesión, otro usuario, dueño y ADMIN.
+
+## Errores
+
+Siempre `application/problem+json` (RFC 9457) con `status`, `detail` (texto para la persona) y `code` (estable, para el front). Los de validación agregan `errors` por campo.
+
+| Código | Cuándo | `code` |
+|---|---|---|
+| 400 | datos inválidos o JSON ilegible | `INVALID_REQUEST`, `UNDERAGE` |
+| 401 | sin sesión, token vencido o credenciales incorrectas | `UNAUTHENTICATED`, `BAD_CREDENTIALS` |
+| 403 | sin permiso o cuenta desactivada | `FORBIDDEN`, `ACCOUNT_DISABLED` |
+| 404 | no existe | `NOT_FOUND` |
+| 409 | choca con el estado actual | `EMAIL_TAKEN`, `DNI_TAKEN`, `INSUFFICIENT_CREDITS`, `CONFLICT` |
+| 500, 503 | falla interna o del mail, sin detalles | `INTERNAL_ERROR`, `MAIL_UNAVAILABLE` |
+
+Para rechazar algo previsto se lanza `ApiException`; el resto lo traduce `GlobalExceptionHandler`.
 
 Contrato: OpenAPI en `/v3/api-docs`, UI en `/swagger-ui/index.html`.
 
 ## Arquitectura objetivo
 
-- Autorización por rol y por dueño; errores con `ProblemDetail` y códigos correctos (T-006, T-009).
-- Configuración 100 % por entorno: secreto JWT, CORS, SMTP (T-007, T-016).
-- Migraciones con Flyway en lugar de `ddl-auto=update` (Backlog P1, con ADR).
-- Spring Boot 3.5 → 4.x y Java 21 de target; front con React 19 y Vite actual (P1).
+- Configuración 100 % por entorno: secreto JWT, CORS, SMTP (T-007).
+- Migraciones con Flyway en lugar de `ddl-auto=update` (T-021).
+- Spring Boot 4 y Java 21 (T-021); front con versiones vigentes (T-019).
 - ADRs en `docs/adr/` (plantilla en `docs/agents/templates/adr.md`): [0001](adr/0001-testcontainers-over-h2.md), Testcontainers en lugar de H2.
