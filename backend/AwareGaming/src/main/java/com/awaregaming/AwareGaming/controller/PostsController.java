@@ -7,6 +7,7 @@ import com.awaregaming.AwareGaming.service.CommentService;
 import com.awaregaming.AwareGaming.service.PostsService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.hibernate.validator.constraints.Range;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
@@ -23,8 +24,8 @@ public class PostsController {
 
     @GetMapping
     public PostPageResponse list(@RequestParam(required = false) PostCategory category,
-                                 @RequestParam(defaultValue = "0") int page, @AuthenticationPrincipal User user) {
-        return postsService.list(category, Math.max(page, 0), user);
+                                 @RequestParam(defaultValue = "0") @Range(min = 0, max = 10_000) int page, @AuthenticationPrincipal User user) {
+        return postsService.list(category, page, user);
     }
 
     @GetMapping("/{id}")

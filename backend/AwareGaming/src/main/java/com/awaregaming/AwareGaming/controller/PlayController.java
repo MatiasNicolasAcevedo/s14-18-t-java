@@ -10,6 +10,7 @@ import com.awaregaming.AwareGaming.service.PlayService;
 import com.awaregaming.AwareGaming.service.StatsService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.hibernate.validator.constraints.Range;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -47,8 +48,8 @@ public class PlayController {
     }
 
     @GetMapping("/plays")
-    public PlayPageResponse history(@RequestParam(defaultValue = "0") int page, @AuthenticationPrincipal User user) {
-        return playService.history(user.getIdUser(), Math.max(page, 0));
+    public PlayPageResponse history(@RequestParam(defaultValue = "0") @Range(min = 0, max = 10_000) int page, @AuthenticationPrincipal User user) {
+        return playService.history(user.getIdUser(), page);
     }
 
     @GetMapping("/stats")

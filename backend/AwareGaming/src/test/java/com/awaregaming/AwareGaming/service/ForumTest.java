@@ -104,6 +104,7 @@ class ForumTest extends IntegrationTest {
                 .andExpect(jsonPath("$.page").value(1))
                 .andExpect(jsonPath("$.posts[0].category").value("WELLBEING"));
         send(get("/v1/api/posts?page=9999"), other).andExpect(status().isOk()).andExpect(jsonPath("$.posts").isEmpty());
+        send(get("/v1/api/posts?page=200000000"), other).andExpect(status().isBadRequest());
     }
 
     @Test
