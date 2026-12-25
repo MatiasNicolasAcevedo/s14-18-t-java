@@ -21,21 +21,21 @@ import static org.assertj.core.api.Assertions.assertThat;
 class CreditsConcurrencyTest extends IntegrationTest {
 
     @Autowired
-    private GameService gameService;
+    private PlayService playService;
     @Autowired
     private UserService userService;
 
     @Test
     void simultaneousBets_neverSpendTheSameCreditsTwice() throws Exception {
         User user = newUser();
-        user.setCredits(100);
+        user.setCredits(70);
         users.save(user);
 
-        List<Integer> changes = atOnce(20, () -> bet(user, 60));
+        List<Integer> changes = atOnce(20, () -> bet(user, 50));
 
         int credits = reload(user).getCredits();
         assertThat(credits).isNotNegative();
-        assertThat(credits).isEqualTo(100 + changes.stream().mapToInt(Integer::intValue).sum());
+        assertThat(credits).isEqualTo(70 + changes.stream().mapToInt(Integer::intValue).sum());
     }
 
     @Test
@@ -70,14 +70,14 @@ class CreditsConcurrencyTest extends IntegrationTest {
                 .isEqualTo(1000 + changes.stream().mapToInt(Integer::intValue).sum());
     }
 
-    /** Lo que cambió el saldo: 0 si la apuesta se rechazó por falta de créditos. */
+    /** Lo que cambió el saldo: 0 si la apuesta se rechazó. */
     private int bet(User user, int amount) {
         try {
-            var play = gameService.playRoulette(
+            var play = playService.playRoulette(
                     new RouletteBetRequestDto(BetTypeRoulette.EVEN, amount, null), user.getIdUser());
-            return play.getWinningAmount() - amount;
+            return play.winningAmount() - amount;
         } catch (ApiException e) {
-            assertThat(e.getCode()).isEqualTo("INSUFFICIENT_CREDITS");
+            assertThat(e.getCode()).isIn("INSUFFICIENT_CREDITS", "DAILY_LOSS_LIMIT");
             return 0;
         }
     }

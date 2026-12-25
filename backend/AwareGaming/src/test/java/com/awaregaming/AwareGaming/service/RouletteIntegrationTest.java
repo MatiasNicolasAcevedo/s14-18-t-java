@@ -15,7 +15,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 class RouletteIntegrationTest extends IntegrationTest {
 
-    /** El azar no se puede fijar hasta T-022: se comprueba que cada jugada cierre, salga lo que salga. */
+    /** Con azar de verdad: se comprueba que cada jugada cierre, salga lo que salga. */
     @Test
     void play_evenBet_paysTwiceOnlyOnEvenNumbersAndUpdatesCredits() throws Exception {
         User user = newUser();
@@ -34,9 +34,9 @@ class RouletteIntegrationTest extends IntegrationTest {
         }
 
         assertThat(reload(user).getCredits()).isEqualTo(credits);
-        mvc.perform(get("/v1/api/record-game").header("Authorization", bearer(user)))
+        mvc.perform(get("/v1/api/plays").header("Authorization", bearer(user)))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(20));
+                .andExpect(jsonPath("$.plays.length()").value(20));
     }
 
     private JsonNode play(User user, String bet) throws Exception {

@@ -27,10 +27,12 @@ El pago incluye la apuesta.
 | Juego | Apuestas | Retorno teórico |
 |---|---|---|
 | Spin Wise (ruleta europea, 0 a 36) | las 13 actuales: ×2, ×3 o ×36 | 97,3 % |
-| Dice Aware (dos dados) | total exacto de 2 a 12, o par ordenado exacto | menor a 100 % en todas; lo fija un test |
-| Slot Care (tres rodillos) | una línea | se calcula por enumeración completa y lo fija un test |
+| Dice Aware (dos dados) | total exacto de 2 a 12 (×35, ×17, ×11, ×8, ×7 y ×5 cuanto más probable), o par ordenado exacto (×35) | de 83,3 % (el 7) a 97,2 % |
+| Slot Care (tres rodillos) | una línea; tres iguales pagan ×150 (W), ×30 (ficha), ×10 (estrella) o ×4 (corazón) | 91,6 % |
 
-En los dados, cada total paga según su probabilidad. Hoy todos pagan 36 veces, y apostar al 7 gana siempre a la larga.
+Slot Care no tiene premios menores a la apuesta: en las máquinas reales disfrazan de triunfo una pérdida.
+
+En los dados, cada total paga según su probabilidad. Hasta T-022 todos pagaban 36 veces, y apostar al 7 ganaba siempre a la larga.
 
 ## Rechazos
 409 con `code`: `INSUFFICIENT_CREDITS`, `BET_ABOVE_LIMIT`, `DAILY_LOSS_LIMIT`, `SESSION_LIMIT`, `ON_BREAK`. Los que terminan solos incluyen `availableAt`.

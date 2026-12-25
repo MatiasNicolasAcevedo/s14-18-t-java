@@ -1,12 +1,5 @@
 package com.awaregaming.AwareGaming.dto;
 
-import lombok.Data;
-
-@Data
-public class DiceBetResponseDto {
-    private String result;
-    private Integer newCredit;
-    private int dice1;
-    private int dice2;
-    private int totalDice;
+/** @param winningAmount lo cobrado, con la apuesta incluida */
+public record DiceBetResponseDto(String result, int newCredit, int dice1, int dice2, int totalDice, int winningAmount) {
 }

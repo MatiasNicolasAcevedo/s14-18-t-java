@@ -59,12 +59,14 @@ erDiagram
   USER ||--o{ POST : escribe
   USER ||--o{ COMMENT : escribe
   POST ||--o{ COMMENT : tiene
-  USER ||--o{ RECORD_BY_GAME : juega
+  USER ||--o{ PLAY : juega
+  USER ||--o| PLAY_LIMITS : "se pone"
   USER ||--o{ SUPPORT_CONTACT : envia
   USER { int idUser PK; string email UK; string dni UK; string password; int credits; int age; string role; bool isActive }
   POST { int idPost PK; string title; string description; datetime created_at; datetime updated_at }
   COMMENT { int idComment PK; string comment; bool isDeleted; datetime createdAt; datetime updatedAt }
-  RECORD_BY_GAME { long id PK; string bet_type; int bet_amount; int bet_number; int winning_number; string result }
+  PLAY { long id PK; string game; string bet; string outcome; int amount; int payout; double expectedPayout; datetime playedAt }
+  PLAY_LIMITS { int userId PK; int dailyLoss; int maxBet; int sessionMinutes; datetime breakUntil }
   GAME { int id PK; string name; list features; list rules }
   SUPPORT_CONTACT { int idSupportContact PK; string email; string subject; string description }
 ```
@@ -83,8 +85,12 @@ Los créditos se cambian con la fila del usuario bloqueada (`findByIdForUpdate`)
 | `GET /user/all`, `POST /user/credits-by-id` | ADMIN | |
 | `GET /game`, `GET /game/{id}` | sesión | |
 | `POST /game`, `DELETE /game/{id}` | ADMIN | |
-| `POST /game/play-roulette`, `POST /game/play-dice` | sesión | los dados pagan mal hasta T-022 |
-| `GET /record-game` · `GET /record-game/all` | sesión · ADMIN | |
+| `POST /game/play-roulette`, `/game/play-dice`, `/game/play-slot` | sesión | `winningAmount` incluye la apuesta |
+| `GET /game/odds` | sesión | probabilidad, retorno y premios de cada apuesta |
+| `GET /plays?page=0` | sesión | historial propio, de a 20; nadie ve el de otra persona |
+| `GET /stats?days=7` | sesión | 7 o 30 días: total, por día y por juego, con el resultado esperado |
+| `GET, PUT /limits` | sesión | bajar rige ya; subir, en 24 horas |
+| `POST /limits/break` | sesión | pausa de 1, 7 o 30 días |
 | `GET /posts/get[/{id}]`, `POST /posts/save` | sesión | el autor es quien tiene la sesión |
 | `PUT /posts/edit/{id}`, `DELETE /posts/delete/{id}` | dueño o ADMIN | |
 | `GET /comment[/{id}]`, `POST /comment/add` | sesión | |
@@ -93,13 +99,15 @@ Los créditos se cambian con la fila del usuario bloqueada (`findByIdForUpdate`)
 | `GET /comment/all` | ADMIN | incluye borrados |
 | `POST /support` | sesión | manda un mail |
 
+Los pagos viven en `games/` (sin base ni Spring) y las reglas de juego en `PlayLimitsService`; el diseño está en la [spec](specs/conscious-play.md). El azar y la hora se inyectan desde `config/PlayConfig`.
+
 Estado del servicio, sin sesión: `GET /actuator/health`. Los demás endpoints de Actuator no están expuestos.
 
 `security/AccessMatrixTest` prueba esta tabla completa: sin sesión, otro usuario, dueño y ADMIN.
 
 ## Errores
 
-Siempre `application/problem+json` (RFC 9457) con `status`, `detail` (texto para la persona) y `code` (estable, para el front). Los de validación agregan `errors` por campo.
+Siempre `application/problem+json` (RFC 9457) con `status`, `detail` (texto para la persona) y `code` (estable, para el front). Los de validación agregan `errors` por campo, y los que terminan solos, `availableAt`.
 
 | Código | Cuándo | `code` |
 |---|---|---|
@@ -107,7 +115,7 @@ Siempre `application/problem+json` (RFC 9457) con `status`, `detail` (texto para
 | 401 | sin sesión, token vencido o credenciales incorrectas | `UNAUTHENTICATED`, `BAD_CREDENTIALS` |
 | 403 | sin permiso o cuenta desactivada | `FORBIDDEN`, `ACCOUNT_DISABLED` |
 | 404 | no existe | `NOT_FOUND` |
-| 409 | choca con el estado actual | `EMAIL_TAKEN`, `DNI_TAKEN`, `INSUFFICIENT_CREDITS`, `CONFLICT` |
+| 409 | choca con el estado actual | `EMAIL_TAKEN`, `DNI_TAKEN`, `INSUFFICIENT_CREDITS`, `BET_ABOVE_LIMIT`, `DAILY_LOSS_LIMIT`, `SESSION_LIMIT`, `ON_BREAK`, `CONFLICT` |
 | 500, 503 | falla interna o del mail, sin detalles | `INTERNAL_ERROR`, `MAIL_UNAVAILABLE` |
 
 Para rechazar algo previsto se lanza `ApiException`; el resto lo traduce `GlobalExceptionHandler`.
