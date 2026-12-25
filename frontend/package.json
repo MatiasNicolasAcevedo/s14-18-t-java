@@ -17,6 +17,7 @@
     "test:coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "@fontsource-variable/nunito": "6.0.0",
     "@reduxjs/toolkit": "2.17.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",

@@ -1,3 +1,4 @@
+import wallet from '@/assets/images/wallet.webp';
 import type { MouseEvent } from 'react';
 import { Link } from 'react-router';
 import { useRoullete } from '@/hooks/useRoullete';
@@ -659,7 +660,7 @@ export function RoulletePage() {
 			<section className='flex w-28 h-14 items-center gap-2'>
 				<img
 					className='w-14 h-14'
-					src='https://res.cloudinary.com/dnxjwcku6/image/upload/v1713577039/Group_1000004308-min_ftaak5.png'
+					src={wallet}
 				/>
 				<p className='text-black text-xl font-medium leading-tight'>
 					{user?.credits}

@@ -15,7 +15,7 @@ export function Field({ label, error, hint, ...input }: Props) {
 		<div className='flex w-full flex-col gap-1'>
 			<label
 				htmlFor={id}
-				className='text-sm font-semibold text-black'
+				className='font-bold text-ink'
 			>
 				{label}
 			</label>
@@ -24,12 +24,12 @@ export function Field({ label, error, hint, ...input }: Props) {
 				id={id}
 				aria-invalid={Boolean(error)}
 				aria-describedby={note ? `${id}-note` : undefined}
-				className={`w-full rounded-lg border bg-white py-3 pl-5 pr-4 text-base text-black ${error ? 'border-red-700 ring-2 ring-red-700' : 'border-black'}`}
+				className={`min-h-12 w-full min-w-0 rounded-xl border-2 bg-white px-4 py-2.5 text-base text-ink ${error ? 'border-danger' : 'border-ink-soft/60'}`}
 			/>
 			{note && (
 				<p
 					id={`${id}-note`}
-					className={`text-sm ${error ? 'font-semibold text-red-800' : 'text-gray-700'}`}
+					className={`text-sm ${error ? 'font-bold text-danger' : 'text-ink-soft'}`}
 				>
 					{note}
 				</p>

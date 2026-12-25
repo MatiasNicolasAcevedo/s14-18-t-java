@@ -3,12 +3,11 @@
 > Próximo ID libre: T-032
 
 ## En revisión
-- T-022 · L · API de juego consciente → [tarea](tasks/T-022-conscious-play-api.md) · [spec](specs/conscious-play.md) · PR [#10](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/10)
-- T-023 · M · API del foro y del soporte → [tarea](tasks/T-023-community-api.md)
+- T-023 · M · API del foro y del soporte → [tarea](tasks/T-023-community-api.md) · PR [#11](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/11)
+- T-024 · L · Sistema visual, portada y acceso → [tarea](tasks/T-024-client-design-landing.md)
 
 ## Cola
 ### Etapa 2 · Que cumpla lo que promete
-8. T-024 · L · Sistema visual, portada y acceso → [tarea](tasks/T-024-client-design-landing.md)
 9. T-025 · L · Los tres juegos en la interfaz → [tarea](tasks/T-025-client-games.md)
 10. T-026 · L · Panel, límites y estadísticas → [tarea](tasks/T-026-client-wellbeing.md)
 11. T-027 · M · Foro y soporte en la interfaz → [tarea](tasks/T-027-client-community.md)
@@ -33,6 +32,7 @@
 - Formateador del back (Spotless).
 
 ## Hecho
+- T-022 · L · API de juego consciente → [tarea](tasks/T-022-conscious-play-api.md) · [spec](specs/conscious-play.md) · PR [#10](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/10)
 - T-021 · L · Spring Boot 4, Java 21 y Flyway → [tarea](tasks/T-021-server-upgrade.md) · PR [#9](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/9)
 - T-019 · L · Poner al día la base del front → [tarea](tasks/T-019-client-foundation.md) · PR [#8](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/8)
 - T-007 · Secretos, CORS y mail por entorno (incluye T-016) → [tarea](tasks/T-007-server-security-config.md) · PR [#7](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/7)

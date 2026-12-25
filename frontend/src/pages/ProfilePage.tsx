@@ -1,3 +1,4 @@
+import dice from '@/assets/images/dice.webp';
 import { Avatar } from '@/components/Avatar/Avatar';
 import TimeChart from '@/components/TimeChart/TimeChart';
 import { useState } from 'react';
@@ -168,7 +169,7 @@ export const ProfilePage = () => {
 					<div className='flex overflow-visible  flex-row justify-end items-start p-8 space-y-4  min-h-48 w-full rounded-[17px]  bg-transparent-bubble bg-no-repeat bg-contain bg-left bg-custom-purple backdrop-blur-[15px]'>
 						<img
 							className=' w-1/2 '
-							src='https://res.cloudinary.com/dnxjwcku6/image/upload/v1714012035/image_62dices_qufolc.svg'
+							src={dice}
 							alt='dice'
 						/>
 						<div className='flex justify-end z-10 w-3/4 p-4'>

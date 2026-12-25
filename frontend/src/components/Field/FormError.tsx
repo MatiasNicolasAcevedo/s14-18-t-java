@@ -9,7 +9,7 @@ export function FormError({ error }: Props) {
 	return (
 		<div role='alert'>
 			{error && (
-				<p className='rounded-lg border border-red-700 bg-white p-3 text-sm font-semibold text-red-800'>
+				<p className='rounded-xl border-2 border-danger bg-white p-3 font-semibold text-danger'>
 					{error.message}
 				</p>
 			)}

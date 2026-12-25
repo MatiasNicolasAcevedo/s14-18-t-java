@@ -1,5 +1,6 @@
 import { type FormEvent, useState } from 'react';
 import { Link } from 'react-router';
+import { Button } from '@/components/Button/Button';
 import { Field } from '@/components/Field/Field';
 import { FormError } from '@/components/Field/FormError';
 import { useRegisterMutation } from '@/services/api';
@@ -39,14 +40,11 @@ export function RegisterForm() {
 	};
 
 	return (
-		<div className='flex flex-col items-center justify-center gap-6 bg-[#0c959526] p-6 backdrop-blur-md sm:p-16'>
-			<h1 className='w-full max-w-96 text-4xl font-extrabold text-black'>
-				Registro
-			</h1>
+		<>
 			<form
 				noValidate
 				onSubmit={handleSubmit}
-				className='flex w-full max-w-96 flex-col gap-6'
+				className='flex flex-col gap-5'
 			>
 				<Field
 					label='Nombre'
@@ -97,38 +95,53 @@ export function RegisterForm() {
 					error={errors.repeatPassword}
 				/>
 				<div>
-					<label className='flex items-center gap-2 font-bold text-black'>
+					<div className='flex items-center gap-3'>
 						<input
+							id='accepted'
 							type='checkbox'
 							name='accepted'
+							aria-invalid={Boolean(errors.accepted)}
 							aria-describedby={errors.accepted && 'accepted-error'}
+							className='size-6 shrink-0'
 						/>
-						Acepto los términos y condiciones
-					</label>
+						<p>
+							<label htmlFor='accepted'>Acepto las condiciones de uso</label> (
+							<Link
+								to='/condiciones'
+								target='_blank'
+								className='font-bold text-brand-deep underline'
+							>
+								leerlas
+							</Link>
+							)
+						</p>
+					</div>
 					{errors.accepted && (
 						<p
 							id='accepted-error'
-							className='text-sm font-semibold text-red-800'
+							className='mt-1 text-sm font-bold text-danger'
 						>
 							{errors.accepted}
 						</p>
 					)}
 				</div>
 				<FormError error={apiError} />
-				<button
+				<Button
 					type='submit'
-					disabled={isLoading}
-					className='h-14 w-full rounded-lg bg-white text-lg font-bold text-black shadow-custom disabled:opacity-60'
+					busy={isLoading && 'Creando tu cuenta…'}
 				>
-					{isLoading ? 'Creando tu cuenta…' : 'Crear cuenta'}
-				</button>
+					Crear cuenta
+				</Button>
 			</form>
-			<Link
-				to='/login'
-				className='text-black underline'
-			>
-				Ya tengo cuenta
-			</Link>
-		</div>
+			<p className='mt-6 text-center'>
+				¿Ya tenés cuenta?{' '}
+				<Link
+					to='/login'
+					className='font-bold text-brand-deep underline'
+				>
+					Ingresar
+				</Link>
+			</p>
+		</>
 	);
 }
