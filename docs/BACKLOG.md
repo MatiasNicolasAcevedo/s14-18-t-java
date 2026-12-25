@@ -3,6 +3,7 @@
 > Próximo ID libre: T-032
 
 ## En revisión
+- T-001 · S · Lint del front en verde → [tarea](tasks/T-001-fix-client-lint-errors.md)
 - T-018 · S · Plan de cierre y forma de trabajo → [tarea](tasks/T-018-portfolio-plan.md)
 
 ## Cola
@@ -32,6 +33,9 @@
 - T-010 · **Rotar la contraseña de mail filtrada** → [tarea](tasks/T-010-rotate-leaked-mail-credentials.md)
 - T-015 · Proteger `main` → [tarea](tasks/T-015-protect-main-branch.md)
 - T-017 · Decidir qué pasa con el sitio viejo de Firebase y el back de Render → [tarea](tasks/T-017-update-prod-config.md)
+
+## Bloqueadas
+- Ninguna.
 
 ## Ideas sin compromiso
 - Límite de intentos en el login; cookie httpOnly en lugar de `localStorage`.

@@ -28,7 +28,7 @@ Commit: <SHA> · verify.sh: <resultado real>
 ### Bloqueantes
 - `archivo:línea`: problema → corrección sugerida
 ### Opcionales (máx. 5)
-### Fuera de alcance → Backlog
+### Fuera de alcance → Ideas
 ```
 
 - El veredicto vale para ese commit: si después cambia código, hace falta otra pasada sobre lo nuevo.

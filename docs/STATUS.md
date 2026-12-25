@@ -7,7 +7,7 @@ Auditado y con plan hasta v1.0.0. El login de la interfaz está roto y hay falla
 ## Salud
 | Control | Estado | Nota |
 |---|---|---|
-| `verify.sh` | ❌ | back ✅ (1 test) · front ❌ lint (5 errores) → T-019 |
+| `verify.sh` | ✅ | back 1 test · front lint y build, sin tests → T-019 |
 | Seguridad | 🔴 | permisos y apuestas → T-020 · secreto JWT → T-007 · contraseña de mail filtrada → T-010 (👤) |
 | Pruebas de punta a punta | no hay | T-013 |
 | CI en GitHub | apagada a propósito | sin minutos: vale `verify.sh` en local, con el resultado en el PR |
@@ -24,4 +24,5 @@ T-005 y después la cola de [BACKLOG](BACKLOG.md), en orden.
 
 ## Pendiente de Matias
 - Rotar la contraseña de mail (T-010).
+- Proteger `main` (T-015) y decidir qué pasa con el sitio viejo (T-017). No frenan.
 - Licencia: se propone MIT, si el equipo de 2024 está de acuerdo.

@@ -183,7 +183,7 @@ npm run dev
 ./scripts/verify.sh
 ```
 
-**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (1) [JDK 21] · client: ✅ lint ✅ build`. ⚠️ Hoy el lint del front falla: ver [T-001](docs/tasks/T-001-fix-client-lint-errors.md).
+**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (1) [JDK 21] · client: ✅ lint ✅ build`.
 
 8. **Apagar y limpiar:** `Ctrl+C` en las terminales del back y del front, y desde la raíz:
 
