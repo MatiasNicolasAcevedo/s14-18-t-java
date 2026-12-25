@@ -1,0 +1,121 @@
+package com.awaregaming.AwareGaming.security;
+
+import com.awaregaming.AwareGaming.model.Comment;
+import com.awaregaming.AwareGaming.model.Enum.Role;
+import com.awaregaming.AwareGaming.model.Game;
+import com.awaregaming.AwareGaming.model.Post;
+import com.awaregaming.AwareGaming.model.User;
+import com.awaregaming.AwareGaming.repository.ICommentRepository;
+import com.awaregaming.AwareGaming.repository.IGameRepository;
+import com.awaregaming.AwareGaming.repository.IPostsRepository;
+import com.awaregaming.AwareGaming.support.IntegrationTest;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Map;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.request;
+
+/** Cada endpoint privado, pedido sin sesión, por otro usuario, por el dueño del dato y por un ADMIN. */
+class AccessMatrixTest extends IntegrationTest {
+
+    private static final Map<String, String> BODIES = Map.of(
+            "user", "{\"firstName\":\"Nuevo\"}",
+            "game", "{\"name\":\"Juego\",\"features\":[],\"rules\":[]}",
+            "post", "{\"title\":\"Título\",\"description\":\"Texto\"}",
+            "comment", "{\"comment\":\"Texto\",\"idPost\":{post}}",
+            "roulette", "{\"betTypeRoulette\":\"COLOR\",\"betAmount\":1}",
+            "dice", "{\"betType\":\"TOTAL\",\"betAmount\":1,\"betDice1\":7}");
+
+    @Autowired
+    private IPostsRepository posts;
+    @Autowired
+    private ICommentRepository comments;
+    @Autowired
+    private IGameRepository games;
+
+    @ParameterizedTest(name = "{0} {1}")
+    @CsvSource(textBlock = """
+            # método, ruta,                      cuerpo,  sin sesión, otro, dueño, ADMIN
+            GET,    /user,                       -,        401, 200, 200, 200
+            GET,    /user/all,                   -,        401, 403, 403, 200
+            GET,    /user/{user},                -,        401, 403, 200, 200
+            PUT,    /user/{user},                user,     401, 403, 200, 200
+            DELETE, /user/{user},                -,        401, 403, 204, 204
+            POST,   /user/credits?amount=1000,   -,        401, 405, 405, 405
+            POST,   '/user/credits-by-id?id={user}&amount=5', -, 401, 403, 403, 200
+            GET,    /game,                       -,        401, 200, 200, 200
+            GET,    /game/{game},                -,        401, 200, 200, 200
+            POST,   /game,                       game,     401, 403, 403, 201
+            DELETE, /game/{game},                -,        401, 403, 403, 204
+            POST,   /game/play-roulette,         roulette, 401, 200, 200, 200
+            POST,   /game/play-dice,             dice,     401, 200, 200, 200
+            GET,    /record-game,                -,        401, 200, 200, 200
+            GET,    /record-game/all,            -,        401, 403, 403, 200
+            GET,    /posts/get,                  -,        401, 200, 200, 200
+            GET,    /posts/get/{post},           -,        401, 200, 200, 200
+            POST,   /posts/save,                 post,     401, 201, 201, 201
+            PUT,    /posts/edit/{post},          post,     401, 403, 200, 200
+            DELETE, /posts/delete/{post},        -,        401, 403, 204, 204
+            GET,    /comment,                    -,        401, 200, 200, 200
+            GET,    /comment/all,                -,        401, 403, 403, 200
+            GET,    /comment/{comment},          -,        401, 200, 200, 200
+            POST,   /comment/add,                comment,  401, 201, 201, 201
+            PUT,    /comment/update/{comment},   comment,  401, 403, 200, 403
+            DELETE, /comment/delete/{comment},   -,        401, 403, 204, 204
+            GET,    /ruta-que-no-existe,         -,        401, 404, 404, 404
+            """)
+    void endpoint_answersAccordingToWhoAsks(String method, String path, String body,
+                                            int anonymous, int other, int owner, int admin) throws Exception {
+        assertThat(List.of(
+                call(method, path, body, null),
+                call(method, path, body, Who.OTHER),
+                call(method, path, body, Who.OWNER),
+                call(method, path, body, Who.ADMIN)
+        )).as("sin sesión, otro, dueño, ADMIN").containsExactly(anonymous, other, owner, admin);
+    }
+
+    private enum Who {OTHER, OWNER, ADMIN}
+
+    /** Datos nuevos en cada pedido: un borrado no cambia el resultado del siguiente. */
+    private int call(String method, String path, String body, Who who) throws Exception {
+        User owner = newUser();
+        Post post = new Post();
+        post.setTitle("Título");
+        post.setDescription("Texto");
+        post.setUser(owner);
+        post = posts.save(post);
+        Comment comment = comments.save(new Comment(0, "Texto", owner, post, false, LocalDateTime.now(), null));
+        Game game = games.save(Game.builder().name("Juego").features(List.of()).rules(List.of()).build());
+
+        Map<String, Object> ids = Map.of("{user}", owner.getIdUser(), "{post}", post.getIdPost(),
+                "{comment}", comment.getIdComment(), "{game}", game.getId());
+        MockHttpServletRequestBuilder request = request(HttpMethod.valueOf(method), "/v1/api" + fill(path, ids));
+        if (!"-".equals(body)) {
+            request.contentType(MediaType.APPLICATION_JSON).content(fill(BODIES.get(body), ids));
+        }
+        if (who != null) {
+            User caller = switch (who) {
+                case OWNER -> owner;
+                case OTHER -> newUser();
+                case ADMIN -> newUser(Role.ADMIN);
+            };
+            request.header("Authorization", bearer(caller));
+        }
+        return mvc.perform(request).andReturn().getResponse().getStatus();
+    }
+
+    private static String fill(String text, Map<String, Object> ids) {
+        for (var id : ids.entrySet()) {
+            text = text.replace(id.getKey(), id.getValue().toString());
+        }
+        return text;
+    }
+}
