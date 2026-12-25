@@ -18,7 +18,7 @@ Ejecutores: 🧠 modelo de frontera en la nube · 👤 dueño (Matias). El agent
 
 ## 2. Stack (versiones reales)
 - Back: Java 17 (target) con JDK 21, Spring Boot 3.2.4, Spring Security + jjwt 0.11.5, JPA (`ddl-auto=update`), PostgreSQL 16, springdoc 2.2, Lombok, Maven Wrapper 3.9.5.
-- Front: Node 24, React 18.3, TypeScript 5, Vite 5.4, React Router 6, Redux Toolkit 2, Tailwind 3 + DaisyUI 4, ESLint 8 + Prettier 3.
+- Front: Node 24, React 19, TypeScript 6 (typescript-eslint todavía no admite la 7), Vite 8, React Router 8, Redux Toolkit 2 con RTK Query, Tailwind 4, ESLint 10 + Prettier 3, Vitest 5 + MSW 3.
 
 ## 3. Comandos verificados
 - Setup y paso a paso: [README](README.md#levantar-el-proyecto-en-local). Variables: [docs/SETUP.md](docs/SETUP.md).
@@ -26,7 +26,7 @@ Ejecutores: 🧠 modelo de frontera en la nube · 👤 dueño (Matias). El agent
 - Desarrollo: `./scripts/dev.sh` (Ctrl+C corta; `--down` apaga la DB)
 - **Gate:** `./scripts/verify.sh` (`--server` / `--client`). Detalle en `.verify-logs/`.
 - Un test del back (desde `backend/AwareGaming`): `./mvnw test -Dtest=Clase#metodo`
-- Un test del front: todavía no hay infraestructura (T-019); cuando exista: `npx vitest run ruta/al/archivo.test.tsx`
+- Un test del front (desde `frontend`): `npx vitest run src/pages/LoginPage.test.tsx`
 - E2E: `scripts/e2e.sh` todavía no existe (T-013).
 - **App levantada sin bloquear la terminal** (para verificar con `curl`), desde la raíz:
   `mkdir -p .dev-logs; ./scripts/dev.sh > .dev-logs/dev.out 2>&1 & DEV_PID=$!` → esperar `until grep -qs "Todo arriba\|❌" .dev-logs/dev.out; do sleep 2; done` → probar → `kill -TERM $DEV_PID` (corta back y front; la DB queda: `./scripts/dev.sh --down`).
@@ -67,7 +67,7 @@ Persistí el avance en la tarea antes de cortar. Salida acotada: logs a archivo 
 ## 8. Convenciones actuales (copiá el estilo de estos archivos)
 - Back: controller `controller/CommentController.java` · servicio `service/CommentService.java` · DTO `dto/CommentRequestDto.java` · repositorio `repository/ICommentRepository.java`. Inyección por constructor. Paquete base `com.awaregaming.AwareGaming`.
 - Tests: referencias en `docs/TESTING.md` §3.
-- Front: componente `components/LoginForm/LoginForm.tsx` · servicio `services/user.services.ts` · hook `hooks/useUser.ts` · slice `store/users/slice.ts`. Tabs, comillas simples, alias `@/`.
+- Front: formulario `components/LoginForm/LoginForm.tsx` · API `services/api.ts` · slice `store/session/slice.ts` · test `pages/LoginPage.test.tsx`. Tabs, comillas simples, alias `@/`.
 
 ## 9. Git
 Ramas `<tipo>/T-NNN-slug` desde `main` actualizado · Conventional Commits en inglés con `Refs: T-NNN` · un PR chico por tarea, título Conventional Commit, squash · nunca commitear a `main`. Detalle: [CONTRIBUTING.md](CONTRIBUTING.md).
@@ -78,8 +78,8 @@ Versiones mayores · esquema de datos/migraciones · seguridad y autenticación 
 ## 11. Gotchas
 - Sin `backend/AwareGaming/env.properties` el back no arranca: `Could not resolve placeholder 'JWT_SECRET'`.
 - Los tests del back necesitan Docker corriendo (Testcontainers), no la base del compose.
-- El front arma `/auth/...` sin `/api` (roto hasta T-002): no "arregles" `VITE_API_URL`, se arregla en los services.
-- No hay lockfile del front hasta T-003: `npm install` puede resolver versiones distintas.
+- `VITE_API_URL` termina en `/v1`; `services/api.ts` le suma `/api`.
+- No subir jsdom a 31.3.0 con Vitest 5.1.2: rompe `FormData` con archivos.
 - Errores del back: `application/problem+json` con `code`; tabla en `docs/ARCHITECTURE.md`.
 - `mvnw` en Windows: `mvnw.cmd`. Los `.sh` necesitan Git Bash o WSL.
 - Nube: `dockerd` se arranca a mano; Docker Hub y Maven Central pueden dar 429. Ver [SETUP](docs/SETUP.md#nube).

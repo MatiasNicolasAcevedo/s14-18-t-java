@@ -1,16 +1,13 @@
+import { Avatar } from '@/components/Avatar/Avatar';
 import { Comments } from '../Comentarios/Comments';
 import CommentsForm from '@/components/Comentarios/CommentsForm';
-
 
 export const BodyPost = () => {
 	return (
 		<div className=' rounded-2xl flex flex-col items-center max-w-[640px]'>
 			<div className='flex justify-between '>
 				<div className='w-20 h-20 m-5'>
-					<img
-						className='w-20 h-20 left-0 top-0 object-cover rounded-50p'
-						src='https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg'
-					/>
+					<Avatar name='Comunidad' />
 				</div>
 				<div className='rounded-xl m-5 flex flex-col justify-between'>
 					<div className=' justify-start items-start gap-2 flex'>

@@ -31,7 +31,7 @@ export const CardJuego: React.FC<Props> = ({ card }) => {
 					</div>
 					<div className='w-28 h-9 rounded-3xl justify-start items-start gap-2 inline-flex'>
 						<div className='grow shrink basis-0 self-stretch px-3.5 py-3 bg-gradient-to-b from-purple-400 to-fuchsia-700 rounded-lg border border-purple-400 justify-center items-center gap-2 flex'>
-							<div className="text-gray-50 text-sm font-black font-['Nunito']">
+							<div className='text-gray-50 text-sm font-black font-Nunito'>
 								Jugar
 							</div>
 						</div>

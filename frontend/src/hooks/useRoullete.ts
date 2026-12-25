@@ -1,94 +1,60 @@
-import { useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router';
 import { toast } from 'react-toastify';
-import { useStore } from './useStore';
+import { usePlayRouletteMutation } from '@/services/api';
+import { isApiError } from '@/services/apiError';
+import { useAppDispatch, useAppSelector } from '@/store';
 import {
-	setSelectedBetType,
-	setSelectedBetAmount,
-	setResult,
 	reset,
+	setResult,
+	setSelectedBetAmount,
+	setSelectedBetType,
 } from '@/store/roullete/slice';
-import { setNewCredit } from '@/store/users/slice';
-import { playRoullete } from '@/services/roullete.services';
-import { PlayRoulleteDTO, Roullete } from '@/types/roullete';
+import type { PlayRoulleteDTO } from '@/types/roullete';
+
+const BET_TYPES: Record<string, PlayRoulleteDTO['betTypeRoulette']> = {
+	WHITE: 'WHITE',
+	COLOR: 'COLOR',
+	'P A R': 'EVEN',
+	'I M P A R': 'ODD',
+	'1° 12': 'FIRST_DOZEN',
+	'2° 12': 'SECOND_DOZEN',
+	'3° 12': 'THIRD_DOZEN',
+	'1 - 18': 'LOWER_NUMBERS',
+	'19 - 36': 'HIGH_NUMBERS',
+	C1: 'FIRST_ROW',
+	C2: 'SECOND_ROW',
+	C3: 'THIRD_ROW',
+};
 
 export function useRoullete() {
 	const navigate = useNavigate();
-	const { appSelector, appDispatch } = useStore();
-	const roullete = appSelector(state => state.roullete);
-	const token = appSelector(state => state.token);
-	const dispatch = appDispatch();
-
-	const setBetType = (betType: Roullete['selectedBetType']) => {
-		dispatch(setSelectedBetType(betType));
-	};
-
-	const setBetAmount = (betAmount: Roullete['selectedBetAmount']) => {
-		dispatch(setSelectedBetAmount(betAmount));
-	};
-
-	const resetRoullete = () => {
-		dispatch(reset());
-	};
+	const dispatch = useAppDispatch();
+	const roullete = useAppSelector(state => state.roullete);
+	const [play, { isLoading }] = usePlayRouletteMutation();
 
 	const bet = async () => {
-		try {
-			const playRoulleteDTO: PlayRoulleteDTO = {
-				betTypeRoulette: (() => {
-					const betTypes: {
-						[key: string]: PlayRoulleteDTO['betTypeRoulette'];
-					} = {
-						['WHITE']: 'WHITE',
-						['COLOR']: 'COLOR',
-						['P A R']: 'EVEN',
-						['I M P A R']: 'ODD',
-						['1° 12']: 'FIRST_DOZEN',
-						['2° 12']: 'SECOND_DOZEN',
-						['3° 12']: 'THIRD_DOZEN',
-						['1 - 18']: 'LOWER_NUMBERS',
-						['19 - 36']: 'HIGH_NUMBERS',
-						['C1']: 'FIRST_ROW',
-						['C2']: 'SECOND_ROW',
-						['C3']: 'THIRD_ROW',
-					};
-					return betTypes[roullete.selectedBetType] || 'NUMBER';
-				})(),
-				betAmount: (() => {
-					const betAmounts: { [key: string]: PlayRoulleteDTO['betAmount'] } = {
-						['1 crédito']: 1,
-						['5 créditos']: 5,
-						['10 créditos']: 10,
-					};
-					return betAmounts[roullete.selectedBetAmount];
-				})(),
-			};
-
-			if (playRoulleteDTO.betTypeRoulette === 'NUMBER')
-				playRoulleteDTO.betNumber = parseInt(roullete.selectedBetType);
-
-			const { data, message } = await toast.promise(
-				playRoullete(playRoulleteDTO, token),
-				{
-					pending: 'Jugando...',
-					success: 'Resultado...',
-					error: 'Error en el Servidor',
-				},
-			);
-			if (message != null) {
-				toast.error(message);
-				navigate('/login');
-				return;
-			}
-			const { result, winningNumber, winningAmount, numberColor, newCredit } =
-				data;
-			dispatch(
-				setResult({ result, winningNumber, winningAmount, numberColor }),
-			);
-			dispatch(setNewCredit(newCredit));
-		} catch (error) {
-			console.log(error);
-			toast.error('Error en la Aplicación');
-		}
+		const betTypeRoulette = BET_TYPES[roullete.selectedBetType] ?? 'NUMBER';
+		const { data, error } = await play({
+			betTypeRoulette,
+			betAmount: parseInt(roullete.selectedBetAmount),
+			...(betTypeRoulette === 'NUMBER' && {
+				betNumber: parseInt(roullete.selectedBetType),
+			}),
+		});
+		if (data) dispatch(setResult(data));
+		else if (isApiError(error)) toast.error(error.message);
 	};
 
-	return { roullete, setBetType, setBetAmount, bet, resetRoullete };
+	return {
+		roullete,
+		isLoading,
+		bet,
+		setBetType: (betType: string) => dispatch(setSelectedBetType(betType)),
+		setBetAmount: (amount: string) => dispatch(setSelectedBetAmount(amount)),
+		resetRoullete: () => dispatch(reset()),
+		leave: () => {
+			dispatch(reset());
+			navigate('/dashboard/profile');
+		},
+	};
 }

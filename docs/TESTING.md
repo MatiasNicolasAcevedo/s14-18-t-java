@@ -1,6 +1,6 @@
 # Estrategia de testing
 
-Hoy: back con tests unitarios y de integración, y umbral de cobertura; front sin tests (T-019); punta a punta sin empezar (T-013).
+Hoy: back con tests unitarios y de integración, y umbral de cobertura; front con tests de pantallas contra una API simulada, y umbral; punta a punta sin empezar (T-013).
 
 ## 1. Pirámide y herramientas
 
@@ -20,16 +20,16 @@ Sin H2: ver [ADR 0001](adr/0001-testcontainers-over-h2.md). Los tests del back n
 - **No:** getters/setters, código generado por Lombok, el framework (que Spring inyecte un bean), estilos.
 
 ## 3. Convenciones
-- **Ubicación:** back en `backend/AwareGaming/src/test/java/<mismo paquete>/XxxTest.java` (unitario/slice) y `XxxIntegrationTest.java` (integración). Front junto al archivo: `LoginForm.test.tsx`.
+- **Ubicación:** back en `backend/AwareGaming/src/test/java/<mismo paquete>/XxxTest.java` (unitario/slice) y `XxxIntegrationTest.java` (integración). Front junto al archivo: `LoginPage.test.tsx`.
 - **Nombres:** `metodo_condicion_resultadoEsperado` (ej.: `register_underage_throwsRegistrationException`). En Vitest: `it('muestra error si …')`.
 - **Arrange / Act / Assert** separados por una línea en blanco.
 - **Datos:** `newUser()` de `support/IntegrationTest`, nunca los usuarios del seed en tests unitarios.
 - **Archivos de referencia** ("copiá el estilo de…"): 
   - Unitario back: `auth/AuthServiceTest.java` · permisos y validación de la API: `service/CommentIntegrationTest.java` · permisos de cada endpoint: `security/AccessMatrixTest.java` · flujo completo con sesión real: `auth/AuthIntegrationTest.java`
-  - Componente front: _pendiente T-019_ · E2E: _pendiente T-013_
+  - Pantalla front: `src/pages/LoginPage.test.tsx` · sesión y rutas: `src/routes/session.test.tsx` · E2E: _pendiente T-013_
 - **Correr un solo test:**
   - Back (desde `backend/AwareGaming`): `./mvnw test -Dtest=AuthServiceTest#register_exactly18_savesAndReturnsToken`
-  - Front: `npx vitest run src/components/LoginForm/LoginForm.test.tsx` (desde T-019)
+  - Front: (desde `frontend`) `npx vitest run src/pages/LoginPage.test.tsx`
 
 ## 4. Reglas para todas las tareas
 - Tests **en el mismo PR** que el cambio.
@@ -41,13 +41,13 @@ Sin H2: ver [ADR 0001](adr/0001-testcontainers-over-h2.md). Los tests del back n
 ## 5. Cobertura como trinquete
 - Se mide la base y el umbral se fija en ese valor **redondeado hacia abajo**; **nunca se baja**. Cada auditoría lo sube.
 - Back: JaCoCo `check` en `verify` (T-005). Excluir Lombok con `lombok.config` → `lombok.addLombokGeneratedAnnotation = true`.
-- Front: cobertura v8 de Vitest (T-019).
+- Front: cobertura v8 de Vitest, umbral en `vite.config.ts`.
 - Meta orientativa: ≥ 70–80 % en servicios/dominio y lógica de front.
 
 | Parte | Base | Umbral | Fecha |
 |---|---|---|---|
 | Back (líneas, sin Lombok ni datos de ejemplo) | 87,6 % | 87 % | 2026-12-25 |
-| Front | 0 % | se fija en T-019 | 2026-10-10 |
+| Front (líneas) | 92,4 % | 92 % | 2026-12-25 |
 
 ## 6. Opcional
 Mutation testing puntual en auditorías: PIT (`pitest-maven`) sobre `GameService`; Stryker en el front.

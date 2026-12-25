@@ -57,7 +57,7 @@ echo "  ✅ Backend arriba"
 
 if [ ! -d "$CLIENT_DIR/node_modules" ]; then
   echo "· Instalando dependencias del front…"
-  (cd "$CLIENT_DIR" && npm install --no-audit --no-fund) >"$LOGS/client-install.log" 2>&1
+  (cd "$CLIENT_DIR" && npm ci --no-audit --no-fund) >"$LOGS/client-install.log" 2>&1
 fi
 echo "· Frontend: npm run dev (log: .dev-logs/client.log)…"
 (cd "$CLIENT_DIR" && exec npm run dev -- --port 5173 --strictPort) >"$LOGS/client.log" 2>&1 &

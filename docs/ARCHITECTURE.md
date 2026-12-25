@@ -42,7 +42,7 @@ sequenceDiagram
   participant A as AuthController
   participant J as JwtService
   U->>FE: email + password
-  FE->>A: POST /v1/api/auth/login (⚠️ hoy el front llama /v1/auth/login: T-002)
+  FE->>A: POST /v1/api/auth/login
   A->>A: compara con BCrypt
   A->>J: getToken(user) HS256, 2 h
   A-->>FE: {data:{token}, message}
@@ -75,7 +75,7 @@ Esquema por `ddl-auto=update` (sin migraciones). Identificadores entre comillas 
 
 | Método y ruta | Quién | Notas |
 |---|---|---|
-| `POST /auth/register`, `POST /auth/login` | público | ⚠️ el front todavía llama a `/auth/*` sin `/api` (T-019) |
+| `POST /auth/register`, `POST /auth/login` | público | devuelven el token |
 | `GET /user` | sesión | perfil propio |
 | `GET, PUT, DELETE /user/{id}` | dueño o ADMIN | no se editan email, edad, rol ni créditos; cambiar la contraseña pide la actual; borrar desactiva |
 | `GET /user/all`, `POST /user/credits-by-id` | ADMIN | |
@@ -113,5 +113,5 @@ Contrato: OpenAPI en `/v3/api-docs`, UI en `/swagger-ui/index.html`.
 ## Arquitectura objetivo
 
 - Migraciones con Flyway en lugar de `ddl-auto=update` (T-021).
-- Spring Boot 4 y Java 21 (T-021); front con versiones vigentes (T-019).
+- Spring Boot 4 y Java 21 (T-021).
 - ADRs en `docs/adr/` (plantilla en `docs/agents/templates/adr.md`): [0001](adr/0001-testcontainers-over-h2.md), Testcontainers en lugar de H2.

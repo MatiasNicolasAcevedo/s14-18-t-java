@@ -1,230 +1,114 @@
-import { useState, FormEvent } from 'react';
-import { useUser } from '@/hooks';
-import { RegisterFormData } from '@/types/auth';
-
-interface Errors {
-	firstName: boolean;
-	lastName: boolean;
-	dni: boolean;
-	password: boolean;
-}
+import { type FormEvent, useState } from 'react';
+import { toast } from 'react-toastify';
+import { Field } from '@/components/Field/Field';
+import { FormError } from '@/components/Field/FormError';
+import { useUpdateProfileMutation } from '@/services/api';
+import { isApiError } from '@/services/apiError';
+import type { User } from '@/types/user';
+import { readForm } from '@/utils/forms';
+import {
+	type FieldErrors,
+	PASSWORD_HINT,
+	validateProfile,
+} from '@/utils/validation';
 
 interface Props {
-	toggleProfile: () => void;
+	user: User;
+	onClose: () => void;
 }
 
-export default function ProfileEditForm({ toggleProfile }: Props) {
-	const [errors, setErrors] = useState<Errors>({
-		firstName: false,
-		lastName: false,
-		dni: false,
-		password: false,
-	});
-	const { user, updateUser } = useUser();
+export function EditProfileForm({ user, onClose }: Props) {
+	const [errors, setErrors] = useState<FieldErrors>({});
+	const [update, { isLoading, error }] = useUpdateProfileMutation();
 
-	const validateForm = ({
-		firstName,
-		lastName,
-		dni,
-		password,
-	}: RegisterFormData): boolean => {
-		let validate = false;
-		setErrors({
-			firstName: false,
-			lastName: false,
-			dni: false,
-			password: false,
-		});
-		if (!firstName || firstName.length <= 3) {
-			setErrors(prevErrors => ({
-				...prevErrors,
-				firstName: true,
-			}));
-			validate = true;
-		}
-		if (!lastName || lastName.length <= 3) {
-			setErrors(prevErrors => ({
-				...prevErrors,
-				lastName: true,
-			}));
-			validate = true;
-		}
-		if (!dni) {
-			setErrors(prevErrors => ({
-				...prevErrors,
-				dni: true,
-			}));
-			validate = true;
-		}
-		if (password) {
-			if (
-				!/[A-Z]/.test(password) ||
-				!/\d/.test(password) ||
-				!(password.length >= 5 && password.length <= 10)
-			) {
-				setErrors(prevErrors => ({
-					...prevErrors,
-					password: true,
-				}));
-				validate = true;
-			}
-		}
-		return validate;
-	};
-
-	const handleSubmitUpdateUser = (event: FormEvent<HTMLFormElement>) => {
+	const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
-		const form = event.target as HTMLFormElement;
-		const formData = new FormData(form);
-		const firstName = formData.get('firstName') as string;
-		const lastName = formData.get('lastName') as string;
-		const dni = formData.get('dni') as string;
-		const password = formData.get('password') as string;
+		const values = readForm(event.currentTarget);
+		const found = validateProfile(values);
+		setErrors(found);
+		if (Object.keys(found).length > 0) return;
 
-		if (
-			validateForm({
-				firstName,
-				lastName,
-				dni,
-				password,
-			})
-		)
-			return;
-
-		updateUser({
-			firstName,
-			lastName,
-			dni,
-			password,
+		const result = await update({
+			id: user.idUser,
+			changes: {
+				firstName: values.firstName.trim(),
+				lastName: values.lastName.trim(),
+				dni: values.dni.trim(),
+				...(values.password && {
+					password: values.password,
+					currentPassword: values.currentPassword,
+				}),
+			},
 		});
-		toggleProfile();
+		if (result.data) {
+			toast.success('Datos actualizados');
+			onClose();
+		} else if (isApiError(result.error)) setErrors(result.error.fields);
 	};
 
 	return (
-		<>
-			<div className='flex flex-col w-1/2 items-center space-y-2 justify-centerbg  bg-teal-600 bg-opacity-20 rounded-[20px] backdrop-blur p-5 '>
-				<div className='w-full text-left'>
-					<p className='text-gray-900 text-xl font-bold font-nunito leading-normal font-base '>
-						Perfil
-					</p>
+		<section className='flex flex-col gap-4 rounded-[20px] bg-teal-600/20 p-5 backdrop-blur'>
+			<h2 className='text-lg font-bold text-gray-900'>Tus datos</h2>
+			<form
+				noValidate
+				onSubmit={handleSubmit}
+				className='flex flex-col gap-4'
+			>
+				<Field
+					label='Nombre'
+					name='firstName'
+					autoComplete='given-name'
+					defaultValue={user.firstName}
+					error={errors.firstName}
+				/>
+				<Field
+					label='Apellido'
+					name='lastName'
+					autoComplete='family-name'
+					defaultValue={user.lastName}
+					error={errors.lastName}
+				/>
+				<Field
+					label='DNI'
+					name='dni'
+					inputMode='numeric'
+					defaultValue={user.dni}
+					error={errors.dni}
+				/>
+				<Field
+					label='Contraseña nueva (opcional)'
+					name='password'
+					type='password'
+					autoComplete='new-password'
+					hint={PASSWORD_HINT}
+					error={errors.password}
+				/>
+				<Field
+					label='Contraseña actual'
+					name='currentPassword'
+					type='password'
+					autoComplete='current-password'
+					hint='Solo si querés cambiarla'
+					error={errors.currentPassword}
+				/>
+				<FormError error={isApiError(error) ? error : undefined} />
+				<div className='flex gap-3'>
+					<button
+						type='button'
+						onClick={onClose}
+						className='rounded-lg bg-gray-100 px-4 py-2 text-sm font-bold text-gray-800'
+					>
+						Cancelar
+					</button>
+					<button
+						type='submit'
+						disabled={isLoading}
+						className='rounded-lg bg-gray-100 px-4 py-2 text-sm font-bold text-gray-800 disabled:opacity-60'
+					>
+						{isLoading ? 'Guardando…' : 'Guardar'}
+					</button>
 				</div>
-				<form
-					className='w-3/4 flex flex-col gap-6'
-					onSubmit={handleSubmitUpdateUser}
-				>
-					<div className='w-full flex-col justify-start items-start gap-1 inline-flex'>
-						<label
-							htmlFor='firstName'
-							className='text-gray-900 text-sm font-bold font-nunito leading-normal'
-						>
-							Nombre(*)
-						</label>
-						<input
-							id='firstName'
-							type='text'
-							name='firstName'
-							placeholder='Juan Martín'
-							defaultValue={user.firstName}
-							className={`bg-white shadow-custom-inner rounded-lg pl-5 pr-4 border-none py-3 w-full text-black ${
-								errors.firstName
-									? 'border-red-500 border-[3px]'
-									: 'border border-black'
-							}`}
-						/>
-						{errors.firstName && (
-							<div className='text-black text-sm font-semibold ml-1'>
-								❌ Tu nombre debe tener al menos 3 caracteres.
-							</div>
-						)}
-					</div>
-					<div className='w-full flex-col justify-start items-start gap-1 inline-flex'>
-						<label
-							htmlFor='lastName'
-							className='text-gray-900 text-sm font-bold font-nunito leading-normal'
-						>
-							Apellido(*)
-						</label>
-						<input
-							id='lastName'
-							type='text'
-							name='lastName'
-							placeholder='Gonzalez'
-							defaultValue={user.lastName}
-							className={`bg-white shadow-custom-inner border-none rounded-lg pl-5 pr-4 py-3 w-full text-black ${errors.lastName ? 'border-red-500 border-[3px]' : 'border border-black'}`}
-						/>
-						{errors.lastName && (
-							<div className='text-black text-sm font-semibold ml-1'>
-								❌ Tu apellido debe tener al menos 3 caracteres.
-							</div>
-						)}
-					</div>
-					<div className='w-full flex-col justify-start items-start gap-1 inline-flex'>
-						<label
-							htmlFor='DNI'
-							className='text-gray-900 text-sm font-bold font-nunito leading-normal'
-						>
-							DNI(*)
-						</label>
-						<input
-							id='DNI'
-							type='number'
-							name='dni'
-							placeholder='12345678'
-							step='1'
-							defaultValue={user.dni}
-							className={`bg-white shadow-custom-inner border-none rounded-lg pl-5 pr-4 py-3 w-full text-black ${errors.dni ? 'border-red-500 border-[3px]' : 'border border-black'}`}
-						/>
-						{errors.dni && (
-							<div className='text-gray-900 text-sm font-bold font-nunito leading-normal'>
-								❌ Ingresa tu DNI.
-							</div>
-						)}
-					</div>
-					<div className='w-full flex-col justify-start items-start gap-1 inline-flex'>
-						<label
-							htmlFor='password'
-							className='text-gray-900 text-sm font-bold font-nunito leading-normal'
-						>
-							Contraseña(*)
-						</label>
-						<input
-							id='password'
-							type='password'
-							name='password'
-							placeholder='*************'
-							className={`bg-white  border-none shadow-custom-inner rounded-lg pl-5 pr-4 py-3 w-full text-black ${errors.password ? 'border-red-500 border-[3px]' : 'border border-black'}`}
-						/>
-						{errors.password && (
-							<span>
-								<ul className='text-black text-sm font-semibold ml-1'>
-									<li>❌ La contraseña debe contener:</li>
-									<li className='pl-6'>Una letra mayúscula.</li>
-									<li className='pl-6'>Un número.</li>
-									<li className='pl-6'>Entre 5 y 10 caracteres.</li>
-								</ul>
-							</span>
-						)}
-					</div>
-
-					<div className='flex justify-around flex-end w-full'>
-						<button
-							type='button'
-							className='w-[86px] h-8 px-3 py-1.5 bg-gray-100 rounded-lg border border-gray-100 flex justify-center items-center gap-2 text-gray-800 text-sm font-bold font-Nunito leading-tight'
-							onClick={toggleProfile}
-						>
-							Cancelar
-						</button>
-						<button
-							type='submit'
-							className='w-[86px] h-8 px-3 py-1.5 bg-gray-100 rounded-lg border border-gray-100 flex justify-center items-center gap-2'
-						>
-							<div className='text-gray-800 text-sm font-bold font-Nunito leading-tight'>
-								Editar
-							</div>
-						</button>
-					</div>
-				</form>
-			</div>
-		</>
+			</form>
+		</section>
 	);
 }

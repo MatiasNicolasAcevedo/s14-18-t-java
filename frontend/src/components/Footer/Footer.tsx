@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 const redes = [
 	{
@@ -20,7 +20,7 @@ const redes = [
 
 export function Footer() {
 	return (
-		<footer className='footer pt-5 pb-10 px-20 bg-custom-purple text-white rounded-t-[100px]'>
+		<footer className='flex flex-wrap justify-between gap-8 pt-5 pb-10 px-20 bg-custom-purple text-white rounded-t-[100px]'>
 			<aside className='self-center '>
 				<figure className='w-48 h-20'>
 					<img
@@ -30,15 +30,15 @@ export function Footer() {
 				</figure>
 			</aside>
 			<nav className='flex flex-col gap-5'>
-				<a className='link link-hover'>Home</a>
-				<a className='link link-hover'>Foro</a>
-				<a className='link link-hover'>Juegos</a>
-				<a className='link link-hover'>Términos y Condiciones</a>
+				<a className='hover:underline'>Home</a>
+				<a className='hover:underline'>Foro</a>
+				<a className='hover:underline'>Juegos</a>
+				<a className='hover:underline'>Términos y Condiciones</a>
 			</nav>
 			<nav className='flex flex-col gap-5'>
-				<a className='link link-hover'>Privacidad</a>
-				<a className='link link-hover'>Contacto</a>
-				<a className='link link-hover'>Ayuda</a>
+				<a className='hover:underline'>Privacidad</a>
+				<a className='hover:underline'>Contacto</a>
+				<a className='hover:underline'>Ayuda</a>
 			</nav>
 			<nav className='flex flex-col gap-7'>
 				<section className='flex flex-col gap-1'>
@@ -48,7 +48,7 @@ export function Footer() {
 							<li key={red.name}>
 								<Link
 									to='/'
-									className='link link-hover'
+									className='hover:underline'
 								>
 									<img
 										src={red.src}

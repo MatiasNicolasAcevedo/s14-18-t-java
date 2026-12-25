@@ -1,121 +1,82 @@
-import { useState, FormEvent } from 'react';
-import { Link } from 'react-router-dom';
-import { Login } from '@/types/auth';
-import { useAuth } from '@/hooks';
+import { type FormEvent, useState } from 'react';
+import { Link } from 'react-router';
+import { Field } from '@/components/Field/Field';
+import { FormError } from '@/components/Field/FormError';
+import { useLoginMutation } from '@/services/api';
+import { isApiError } from '@/services/apiError';
+import { useAppDispatch, useAppSelector } from '@/store';
+import { signedIn } from '@/store/session/slice';
+import { readForm } from '@/utils/forms';
+import { type FieldErrors, validateLogin } from '@/utils/validation';
 
-interface Errors {
-	email: boolean;
-	password: boolean;
-}
+export function LoginForm() {
+	const [errors, setErrors] = useState<FieldErrors>({});
+	const [login, { isLoading, error }] = useLoginMutation();
+	const expired = useAppSelector(state => state.session.expired);
+	const dispatch = useAppDispatch();
 
-interface Errors {
-	email: boolean;
-	password: boolean;
-}
-
-export function LoginForm(): JSX.Element {
-	const [errors, setErrors] = useState<Errors>({
-		email: false,
-		password: false,
-	});
-	const { authLogin } = useAuth();
-
-	const validateForm = ({ email, password }: Login): boolean => {
-		let validate = false;
-		setErrors({
-			email: false,
-			password: false,
-		});
-		if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-			setErrors(prevErrors => ({
-				...prevErrors,
-				email: true,
-			}));
-			validate = true;
-		}
-		if (!password || !(password.length >= 5 && password.length <= 10)) {
-			setErrors(prevErrors => ({
-				...prevErrors,
-				password: true,
-			}));
-			validate = true;
-		}
-		return validate;
-	};
-
-	const handlerOnSubmitLogin = (event: FormEvent<HTMLFormElement>) => {
+	const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
-		const form = event.target as HTMLFormElement;
-		const formData = new FormData(form);
-		const email = formData.get('email') as string;
-		const password = formData.get('password') as string;
+		const values = readForm(event.currentTarget);
+		const found = validateLogin(values);
+		setErrors(found);
+		if (Object.keys(found).length > 0) return;
 
-		if (validateForm({ email, password })) return;
-
-		authLogin({ email, password });
+		const { data: token } = await login({
+			email: values.email.trim(),
+			password: values.password,
+		});
+		// Con sesión, las rutas llevan solas al panel
+		if (token) dispatch(signedIn(token));
 	};
 
 	return (
-		<>
-			<div className='flex flex-col items-center h-screen justify-center space-y-4  bg-[#0c959526] backdrop-blur-md  p-10  '>
-				<h1 className='w-96 h-20 text-black text-4xl font-extrabold leading-9'>
-					Ingreso
-				</h1>
-				<form
-					className='w-96 flex flex-col gap-6'
-					onSubmit={handlerOnSubmitLogin}
+		<div className='flex min-h-screen flex-col items-center justify-center gap-4 bg-[#0c959526] p-6 backdrop-blur-md sm:p-10'>
+			<h1 className='w-full max-w-96 text-4xl font-extrabold text-black'>
+				Ingreso
+			</h1>
+			{expired && !error && (
+				<p
+					role='status'
+					className='w-full max-w-96 rounded-lg bg-white p-3 text-sm text-black'
 				>
-					<div className='w-96 flex-col justify-start items-start gap-1 inline-flex'>
-						<label className='text-black text-sm font-semibold leading-normal'>
-							Correo Electrónico(*)
-						</label>
-						<input
-							type='text'
-							name='email'
-							placeholder='ejemplo@gmail.com'
-							className={`bg-white rounded-lg pl-5 pr-4 py-3 w-full text-black ${errors.email ? 'border-red-500 border-[3px]' : 'border border-black'}`}
-						/>
-						{errors.email && (
-							<div className='text-red-500 text-sm font-semibold ml-1'>
-								❌ Ingresa un correo electrónico válido.
-							</div>
-						)}
-					</div>
-					<div className='w-96 flex-col justify-start items-start gap-1 inline-flex'>
-						<label className='text-black text-sm font-semibold leading-normal'>
-							Contraseña(*)
-						</label>
-						<input
-							type='password'
-							name='password'
-							placeholder='*************'
-							className={`bg-white rounded-lg pl-5 pr-4 py-3 w-full text-black ${errors.password ? 'border-red-500 border-[3px]' : 'border border-black'}`}
-						/>
-						{errors.password && (
-							<div className='text-red-500 text-sm font-semibold ml-1'>
-								❌ La contraseña debe tener entre 5 y 10 caracteres.
-							</div>
-						)}
-					</div>
-					<button
-						type='submit'
-						className='bg-white w-96 h-14 px-7 py-3 rounded-lg text-black text-lg shadow-custom font-bold leading-normal'
-					>
-						Iniciar sesión
-					</button>
-				</form>
-				<div className='mt-4'>
-					<div className='flex flex-col items-center text-black'>
-						<Link to={'/register'}>Registrarse</Link>
-						<Link
-							to={'/reset-password'}
-							className='text-black text-center font-nunito text-lg font-bold leading-9'
-						>
-							¿Olvidaste tu contraseña?
-						</Link>
-					</div>
-				</div>
-			</div>
-		</>
+					Tu sesión venció. Ingresá de nuevo.
+				</p>
+			)}
+			<form
+				noValidate
+				onSubmit={handleSubmit}
+				className='flex w-full max-w-96 flex-col gap-6'
+			>
+				<Field
+					label='Email'
+					name='email'
+					type='email'
+					autoComplete='email'
+					error={errors.email}
+				/>
+				<Field
+					label='Contraseña'
+					name='password'
+					type='password'
+					autoComplete='current-password'
+					error={errors.password}
+				/>
+				<FormError error={isApiError(error) ? error : undefined} />
+				<button
+					type='submit'
+					disabled={isLoading}
+					className='h-14 w-full rounded-lg bg-white text-lg font-bold text-black shadow-custom disabled:opacity-60'
+				>
+					{isLoading ? 'Ingresando…' : 'Iniciar sesión'}
+				</button>
+			</form>
+			<Link
+				to='/register'
+				className='text-black underline'
+			>
+				Crear una cuenta
+			</Link>
+		</div>
 	);
 }

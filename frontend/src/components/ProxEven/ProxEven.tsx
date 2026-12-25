@@ -1,7 +1,7 @@
 export const ProxEven = () => {
 	return (
 		<div>
-			<div className='flex flex-col justify-center items-center  p-8 space-y-4 flex-shrink-0 w-full rounded-[17px] border border-base-base  bg-[#0c959526] backdrop-blur-md	'>
+			<div className='flex flex-col justify-center items-center  p-8 space-y-4 shrink-0 w-full rounded-[17px] border   bg-[#0c959526] backdrop-blur-md	'>
 				<div>
 					<p className=' text-gray-900 font-semibold text-lg'>
 						Próximos eventos:

@@ -3,7 +3,7 @@ export interface Roullete {
 	selectedBetAmount: string;
 	selectedBetNumber: string;
 	result: string;
-	winningNumber: string;
+	winningNumber: number | null;
 	winningAmount: number;
 	numberColor: string;
 }
@@ -23,6 +23,14 @@ export interface PlayRoulleteDTO {
 		| 'FIRST_ROW'
 		| 'SECOND_ROW'
 		| 'THIRD_ROW';
-	betAmount: 1 | 5 | 10;
+	betAmount: number;
 	betNumber?: number;
+}
+
+export interface RoulleteResult {
+	result: 'WIN' | 'LOSE';
+	winningNumber: number;
+	winningAmount: number;
+	numberColor: string;
+	newCredit: number;
 }

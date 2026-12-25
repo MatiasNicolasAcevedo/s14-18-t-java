@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { NavBar } from '@/components/NavBar/NavBar';
-import { Footer } from '@/components';
+import { Footer } from '@/components/Footer/Footer';
 import { ViewLanding4 } from './ViewsLanding/ViewLanding4';
 import { ViewLanding1 } from './ViewsLanding/ViewLanding1';
 import { ViewLanding2 } from './ViewsLanding/ViewLanding2';
@@ -37,7 +37,7 @@ const LandingPage: React.FC = () => {
 			<ViewLanding1 />
 			<ViewLanding2 />
 			<ViewLanding3 />
-			<ViewLanding4 cards={[]} />
+			<ViewLanding4 />
 			<ViewLanding5 />
 			<Footer />
 		</div>
