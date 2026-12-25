@@ -1,14 +1,5 @@
 package com.awaregaming.AwareGaming.dto;
 
-import lombok.Builder;
-import lombok.Data;
-
-@Data
-@Builder
-public class RouletteBetResponseDto {
-    private String result;
-    private Integer newCredit;
-    private Integer winningNumber;
-    private String numberColor;
-    private Integer winningAmount;
+/** @param winningAmount lo cobrado, con la apuesta incluida */
+public record RouletteBetResponseDto(String result, int newCredit, int winningNumber, String numberColor, int winningAmount) {
 }

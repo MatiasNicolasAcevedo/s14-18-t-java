@@ -3,11 +3,15 @@ package com.awaregaming.AwareGaming.support;
 import com.awaregaming.AwareGaming.jwt.JwtService;
 import com.awaregaming.AwareGaming.model.Enum.Role;
 import com.awaregaming.AwareGaming.model.User;
+import com.awaregaming.AwareGaming.support.PlayTestConfig.TestClock;
+import com.awaregaming.AwareGaming.support.PlayTestConfig.TestLuck;
 import com.awaregaming.AwareGaming.repository.IUserRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.springframework.context.annotation.Import;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
@@ -22,6 +26,7 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 @SpringBootTest
 @AutoConfigureMockMvc
+@Import(PlayTestConfig.class)
 public abstract class IntegrationTest {
 
     protected static final String PASSWORD = "Clave-de-prueba-1";
@@ -40,6 +45,10 @@ public abstract class IntegrationTest {
     @MockitoBean
     protected JavaMailSender mailSender;
     @Autowired
+    protected TestClock clock;
+    @Autowired
+    protected TestLuck luck;
+    @Autowired
     protected MockMvc mvc;
     @Autowired
     protected IUserRepository users;
@@ -47,6 +56,12 @@ public abstract class IntegrationTest {
     private PasswordEncoder passwordEncoder;
     @Autowired
     private JwtService jwtService;
+
+    @BeforeEach
+    void realTimeAndLuck() {
+        clock.reset();
+        luck.reset();
+    }
 
     protected User newUser() {
         return newUser(Role.USER);

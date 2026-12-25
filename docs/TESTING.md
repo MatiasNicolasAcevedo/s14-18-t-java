@@ -46,8 +46,8 @@ Sin H2: ver [ADR 0001](adr/0001-testcontainers-over-h2.md). Los tests del back n
 
 | Parte | Base | Umbral | Fecha |
 |---|---|---|---|
-| Back (líneas, sin Lombok ni datos de ejemplo) | 87,6 % | 87 % | 2026-12-25 |
+| Back (líneas, sin Lombok ni datos de ejemplo) | 96,2 % | 95 % | 2026-12-25 |
 | Front (líneas) | 92,4 % | 92 % | 2026-12-25 |
 
 ## 6. Opcional
-Mutation testing puntual en auditorías: PIT (`pitest-maven`) sobre `GameService`; Stryker en el front.
+Mutation testing puntual en auditorías: PIT (`pitest-maven`) sobre `games/` y `PlayLimitsService`; Stryker en el front.

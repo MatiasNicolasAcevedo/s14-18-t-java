@@ -10,4 +10,6 @@ Solo lo específico del back. Lo general está en el [AGENTS.md raíz](../AGENTS
 - Seed: `utils/DataLoader.java` (412 líneas: leé por rangos). No cambies los usuarios demo sin tarea (los usan README y tests).
 - Lombok: `@Data`/`@Builder` en entidades y DTOs. No agregues dependencias nuevas sin tarea.
 - No toques `Dockerfile` (prod/Render), `application.properties` de prod ni `JwtService` sin tarea 🧠.
-- Archivos caros: `DataLoader.java`, `GameService.java` (257 líneas). Leé por rangos.
+- Pagos: `games/` (clases puras, probadas sobre todos los resultados). Reglas para jugar: `PlayLimitsService`.
+- Hora y azar: inyectá `Clock` y `RandomGenerator`; en los tests se eligen con `clock` y `luck` de `IntegrationTest`.
+- Un cambio de esquema es una migración nueva en `db/migration`; las ya mergeadas no se editan.

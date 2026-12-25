@@ -32,6 +32,9 @@ class AccessMatrixTest extends IntegrationTest {
             "post", "{\"title\":\"Título\",\"description\":\"Texto\"}",
             "comment", "{\"comment\":\"Texto\",\"idPost\":{post}}",
             "roulette", "{\"betTypeRoulette\":\"COLOR\",\"betAmount\":1}",
+            "slot", "{\"betAmount\":1}",
+            "limits", "{\"maxBet\":10}",
+            "break", "{\"days\":1}",
             "support", "{\"subject\":\"Asunto\",\"description\":\"Texto\"}",
             "dice", "{\"betType\":\"TOTAL\",\"betAmount\":1,\"betDice1\":7}");
 
@@ -58,8 +61,13 @@ class AccessMatrixTest extends IntegrationTest {
             DELETE, /game/{game},                -,        401, 403, 403, 204
             POST,   /game/play-roulette,         roulette, 401, 200, 200, 200
             POST,   /game/play-dice,             dice,     401, 200, 200, 200
-            GET,    /record-game,                -,        401, 200, 200, 200
-            GET,    /record-game/all,            -,        401, 403, 403, 200
+            POST,   /game/play-slot,             slot,     401, 200, 200, 200
+            GET,    /game/odds,                  -,        401, 200, 200, 200
+            GET,    /plays,                      -,        401, 200, 200, 200
+            GET,    /stats,                      -,        401, 200, 200, 200
+            GET,    /limits,                     -,        401, 200, 200, 200
+            PUT,    /limits,                     limits,   401, 200, 200, 200
+            POST,   /limits/break,               break,    401, 200, 200, 200
             GET,    /posts/get,                  -,        401, 200, 200, 200
             GET,    /posts/get/{post},           -,        401, 200, 200, 200
             POST,   /posts/save,                 post,     401, 201, 201, 201

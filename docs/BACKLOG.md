@@ -3,11 +3,11 @@
 > Próximo ID libre: T-032
 
 ## En revisión
-- T-021 · L · Spring Boot 4, Java 21 y Flyway → [tarea](tasks/T-021-server-upgrade.md)
+- T-021 · L · Spring Boot 4, Java 21 y Flyway → [tarea](tasks/T-021-server-upgrade.md) · PR [#9](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/9)
+- T-022 · L · API de juego consciente → [tarea](tasks/T-022-conscious-play-api.md) · [spec](specs/conscious-play.md)
 
 ## Cola
 ### Etapa 2 · Que cumpla lo que promete
-6. T-022 · L · API de juego consciente → [tarea](tasks/T-022-conscious-play-api.md) · [spec](specs/conscious-play.md)
 7. T-023 · M · API del foro y del soporte → [tarea](tasks/T-023-community-api.md)
 8. T-024 · L · Sistema visual, portada y acceso → [tarea](tasks/T-024-client-design-landing.md)
 9. T-025 · L · Los tres juegos en la interfaz → [tarea](tasks/T-025-client-games.md)
@@ -31,7 +31,6 @@
 
 ## Ideas sin compromiso
 - Límite de intentos en el login; cookie httpOnly en lugar de `localStorage`.
-- Rechazar un número con decimales donde se espera uno entero: hoy `1.9` apuesta 1.
 - Formateador del back (Spotless).
 
 ## Hecho

@@ -1,5 +1,5 @@
 # Estado del proyecto
-_Actualizado: 2026-12-25 · T-021_
+_Actualizado: 2026-12-25 · T-022_
 
 ## En una línea
 Auditado y con plan hasta v1.0.0. El back es seguro y está probado, y ya se puede ingresar y jugar a la ruleta. Las pantallas siguen con el diseño viejo.
@@ -7,14 +7,14 @@ Auditado y con plan hasta v1.0.0. El back es seguro y está probado, y ya se pue
 ## Salud
 | Control | Estado | Nota |
 |---|---|---|
-| `verify.sh` | ✅ | back 94 tests, cobertura 87 % · front 23 tests, cobertura 92 % |
+| `verify.sh` | ✅ | back 159 tests, cobertura 96 % · front 23 tests, cobertura 92 % |
 | Seguridad | 🔴 | código resuelto (T-020, T-007) · contraseña de mail filtrada → T-010 (👤) |
 | Pruebas de punta a punta | no hay | T-013 |
 | CI en GitHub | apagada a propósito | sin minutos: vale `verify.sh` en local, con el resultado en el PR |
 | Última auditoría | 2026-10-10 | [inicial](audits/2026-10-10-initial.md); el código no cambió desde entonces |
 
 ## Próximo paso
-T-022 y después la cola de [BACKLOG](BACKLOG.md), en orden.
+T-023 y después la cola de [BACKLOG](BACKLOG.md), en orden.
 
 ## Decisiones
 - 2026-12-25 · Matias: avanzar de forma autónoma, consultar al final y mergear con pruebas locales.
