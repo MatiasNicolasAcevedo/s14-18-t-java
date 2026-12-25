@@ -1,4 +1,6 @@
 # T-009 · Manejo global de errores y códigos HTTP correctos
+> **Reemplazada por [T-020](T-020-server-errors-and-access.md)** (2026-12-25): sus criterios se comprueban ahí.
+
 - Estado: Lista · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `fix/T-009-server-error-handling` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-005 · Spec/ADR: —

@@ -123,8 +123,31 @@ verify_client() {
   SUMMARY+=("$s")
 }
 
-[ $RUN_SERVER -eq 1 ] && verify_server
-[ $RUN_CLIENT -eq 1 ] && verify_client
+# Back y front no comparten archivos: corren a la vez, cada uno con su salida, su resumen y su código.
+run_part() {
+  local name="$1"
+  : >"$LOGS/$name.summary"
+  (
+    "verify_$name"
+    printf '%s\n' "${SUMMARY[@]}" >"$LOGS/$name.summary"
+    exit $FAILED
+  ) >"$LOGS/$name.out" 2>&1
+}
+
+PARTS=(); PIDS=()
+[ $RUN_SERVER -eq 1 ] && PARTS+=(server)
+[ $RUN_CLIENT -eq 1 ] && PARTS+=(client)
+for part in "${PARTS[@]}"; do echo "▶ $part…"; run_part "$part" & PIDS+=($!); done
+for i in "${!PARTS[@]}"; do
+  wait "${PIDS[$i]}" || FAILED=1
+  cat "$LOGS/${PARTS[$i]}.out"
+  # Si la parte se cortó antes de escribir su resumen, también es una falla
+  if [ -s "$LOGS/${PARTS[$i]}.summary" ]; then
+    SUMMARY+=("$(cat "$LOGS/${PARTS[$i]}.summary")")
+  else
+    FAILED=1; SUMMARY+=("${PARTS[$i]}: ❌ se cortó (ver .verify-logs/${PARTS[$i]}.out)")
+  fi
+done
 
 echo
 RESUMEN=""

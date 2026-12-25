@@ -1,6 +1,6 @@
 # AGENTS.md · Aware Gaming
 
-Guía estable para cualquier agente (🧠 frontera o 🤖 agente gratuito de IntelliJ). Imperativa: seguila tal cual.
+Guía estable para cualquier agente. Lo que cambia está en `docs/STATUS.md`; la única cola es `docs/BACKLOG.md`.
 
 ## 1. Proyecto
 Plataforma de "juego consciente": ruleta con créditos virtuales, límites, foro y soporte; solo mayores de 18.
@@ -14,17 +14,7 @@ Monorepo: API Spring Boot + SPA React.
 | `docs/` | estado, tablero, tareas, protocolos, auditorías |
 | `docker-compose.yml` | `db` siempre; `server` y `client` con el profile `app` |
 
-### Ejecutores
-| Ícono | Ejecutor | Hace |
-|---|---|---|
-| 🧠 | Modelo de frontera (Claude Code) | arquitectura, seguridad, infra de tests/CI/contenedores, migraciones, specs y tareas, revisiones de riesgo, auditorías |
-| 🤖 | Agente gratuito de IntelliJ (Qwen) | tareas chicas y bien especificadas, de a una, con tests; revisiones de PRs chicos sin riesgo |
-| 👤 | Dueño | decide, configura GitHub, rota secretos, mergea, **cambia de agente** |
-
-Ningún agente lanza a otro. Si el próximo paso es de otro ejecutor, **detenete** y terminá con este formato (también en `docs/STATUS.md`):
-
-> **Próximo paso:** T-NNN · <título> · **ejecuta: 🤖 agente gratuito (IntelliJ)** | **🧠 modelo de frontera** | **👤 dueño**
-> **Qué hacer:** abrí <chat nuevo del agente de IntelliJ | una sesión nueva de Claude Code | GitHub → …> y escribí: «Seguí `docs/agents/implementer.md`»
+Ejecutores: 🧠 modelo de frontera en la nube · 👤 dueño (Matias). El agente de IntelliJ es opcional.
 
 ## 2. Stack (versiones reales)
 - Back: Java 17 (target) con JDK 21, Spring Boot 3.2.4, Spring Security + jjwt 0.11.5, JPA (`ddl-auto=update`), PostgreSQL 16, springdoc 2.2, Lombok, Maven Wrapper 3.9.5.
@@ -41,21 +31,16 @@ Ningún agente lanza a otro. Si el próximo paso es de otro ejecutor, **detenete
 - **App levantada sin bloquear la terminal** (para verificar con `curl`), desde la raíz:
   `mkdir -p .dev-logs; ./scripts/dev.sh > .dev-logs/dev.out 2>&1 & DEV_PID=$!` → esperar `until grep -qs "Todo arriba\|❌" .dev-logs/dev.out; do sleep 2; done` → probar → `kill -TERM $DEV_PID` (corta back y front; la DB queda: `./scripts/dev.sh --down`).
 
-## 4. Protocolo de sesión
-1. Leé `docs/STATUS.md` y `docs/BACKLOG.md`; mirá los PR abiertos (`gh pr list` o `git ls-remote --heads origin`).
-2. **Una tarea por sesión y una a la vez:** si hay un PR de tarea abierto, no empieces otra.
-3. Tomá siempre **la primera** de "Listas". Si no te corresponde (🧠 o 👤), no la saltees: avisá con el formato de Traspasos y terminá.
-4. **Creá la rama con el nombre exacto de la tarea antes del primer commit**; PR draft enseguida.
-5. Tests en el mismo PR. Al terminar: `verify.sh` en verde, tablero, tarea y STATUS actualizados, PR listo, sugerí sesión nueva.
-Detalle: [implementer](docs/agents/implementer.md) · [reviewer](docs/agents/reviewer.md) · [auditor](docs/agents/auditor.md) (solo 🧠).
+## 4. Cómo se trabaja
+1. Leé `docs/STATUS.md` y `docs/BACKLOG.md`, y mirá los PR abiertos.
+2. Primero lo que está en vuelo; después, la primera tarea de la cola que no dependa de algo pendiente. Las 👤 no frenan.
+3. Implementá con [`docs/agents/implementer.md`](docs/agents/implementer.md): una rama y un PR por tarea, con tests y docs. En una falla, primero el test que la reproduce.
+4. Otro agente revisa en una **sesión nueva** con [`docs/agents/reviewer.md`](docs/agents/reviewer.md).
+5. **No hay CI** (GitHub Actions sin minutos): el control es `./scripts/verify.sh` en local y su resultado real va en el PR. Un agente puede mergear con esa revisión aprobada y `verify.sh` en verde sobre el último commit.
+6. Si algo depende de una decisión del dueño, preguntá una vez y seguí con otra tarea.
 
-## 5. Gestión de contexto
-1. **Una tarea = una sesión.** Al cerrar una tarea, revisión o auditoría, sugerí una sesión nueva (mejor que compactar).
-2. Sugerí compactar **solo a mitad de un trabajo largo** y si: cerraste una sub-etapa; acumulaste logs o archivos que ya no sirven; el contexto pasa ~60 % (🧠) o ~50 % (🤖); o hay degradación (releer, olvidar decisiones, repetir intentos).
-3. Antes, persistí: "Notas de implementación" de la tarea (hecho / pendiente / próximo paso), commit y push.
-4. Cómo: 🧠 `/compact Conservar: tarea T-NNN, rama y PR, decisiones, archivos modificados, estado de verify y próximo paso. Descartar: logs y contenido de archivos ya procesados.` + «después escribime "seguí con T-NNN"». 🤖 (sin `/compact`): «abrí un chat nuevo y escribí: Leé `AGENTS.md` y seguí `docs/agents/implementer.md` (retomando T-NNN)».
-5. No compactes justo antes de terminar ni entre tareas.
-6. Higiene: salida acotada (`| tail -n 60`, logs a archivo); grep/glob y rangos de líneas; no abras lockfiles, `target/`, `node_modules/`, `dist/`, generados ni `docs/archive/`; respuestas cortas.
+## 5. Contexto
+Persistí el avance en la tarea antes de cortar. Salida acotada: logs a archivo y `grep`; no abras lockfiles, `target/`, `node_modules/` ni `dist/`.
 
 ## 6. Configuración
 - **Regla:** todo archivo con valores por entorno tiene su `.example` commiteado; el real está en `.gitignore`.
@@ -85,10 +70,10 @@ Detalle: [implementer](docs/agents/implementer.md) · [reviewer](docs/agents/rev
 - Front: componente `components/LoginForm/LoginForm.tsx` · servicio `services/user.services.ts` · hook `hooks/useUser.ts` · slice `store/users/slice.ts`. Tabs, comillas simples, alias `@/`.
 
 ## 9. Git
-Ramas `<tipo>/T-NNN-slug` desde `main` actualizado · Conventional Commits en inglés con `Refs: T-NNN` · un PR chico por tarea, título Conventional Commit, squash merge por el dueño · nunca commitear a `main`. Detalle: [CONTRIBUTING.md](CONTRIBUTING.md).
+Ramas `<tipo>/T-NNN-slug` desde `main` actualizado · Conventional Commits en inglés con `Refs: T-NNN` · un PR chico por tarea, título Conventional Commit, squash · nunca commitear a `main`. Detalle: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## 10. Límites (no se tocan sin una tarea que lo pida)
-Versiones mayores · esquema de datos/migraciones · seguridad y autenticación · deploy, Dockerfile de prod y CI · secretos y configuración de producción · borrar, saltear o debilitar tests o bajar umbrales · commitear a `main` · mergear sin revisión · trabajo "de paso" (va al Backlog).
+Versiones mayores · esquema de datos/migraciones · seguridad y autenticación · deploy, Dockerfile de prod y CI · secretos y configuración de producción · borrar, saltear o debilitar tests o bajar umbrales · commitear a `main` · mergear sin revisión independiente aprobada · trabajo "de paso" (va al Backlog).
 
 ## 11. Gotchas
 - `env.properties` va en `src/main/resources/`; si falta, el back intenta MySQL y falla con `Communications link failure`.
@@ -97,3 +82,4 @@ Versiones mayores · esquema de datos/migraciones · seguridad y autenticación 
 - No hay lockfile del front hasta T-003: `npm install` puede resolver versiones distintas.
 - Errores del back hoy salen como 403/500 (no hay manejo global, T-009): no los tomes como bug de tu cambio.
 - `mvnw` en Windows: `mvnw.cmd`. Los `.sh` necesitan Git Bash o WSL.
+- Nube: `dockerd` se arranca a mano; Docker Hub y Maven Central pueden dar 429. Ver [SETUP](docs/SETUP.md#nube).

@@ -1,4 +1,6 @@
 # T-004 · Agregar CI que corra verify.sh en cada PR
+> **Reemplazada por [T-018](T-018-portfolio-plan.md)** (2026-12-25): GitHub Actions no tiene minutos, así que el control es `verify.sh` en local.
+
 - Estado: Lista · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `ci/T-004-ci-verify` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-001, T-003 · Spec/ADR: —

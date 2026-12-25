@@ -1,4 +1,6 @@
 # T-016 · Sacar host y puerto SMTP a configuración y borrar el `.env_example` viejo
+> **Reemplazada por [T-007](T-007-server-security-config.md)** (2026-12-25): sus criterios se comprueban ahí.
+
 - Estado: Bloqueada (por T-007) · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
 - Fase: P0 Estabilizar
 - Rama: `fix/T-016-mail-config` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-007 (toca los mismos archivos de configuración) · Spec/ADR: —

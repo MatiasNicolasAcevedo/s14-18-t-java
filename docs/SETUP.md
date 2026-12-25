@@ -52,21 +52,15 @@ El seed (`utils/DataLoader.java`) corre solo si no hay usuarios. Para empezar de
 
 ## Agentes
 
-### 🤖 Agente gratuito de IntelliJ (modelo Qwen)
+Claude Code lee `CLAUDE.md` → `AGENTS.md`. Permisos en `.claude/settings.json`. Frase de arranque: «Leé AGENTS.md y seguí docs/agents/implementer.md con la primera tarea disponible». El agente de IntelliJ es opcional y usa la misma frase.
 
-⚠️ No verificado qué plugin es exactamente ni qué archivo de instrucciones lee solo. Cubierto así:
-- **JetBrains AI Assistant / Junie**: leen `AGENTS.md` de la raíz. Las *project rules* de AI Assistant (`.aiassistant/rules/`) apuntan a `AGENTS.md`.
-- **Tongyi Lingma** (Qwen): reglas en `.lingma/rules/`; hay un puntero a `AGENTS.md`. En la configuración de la regla elegí "Always apply".
-- **Qwen Code (ACP)**: lee `QWEN.md` por defecto; no se creó: la frase de arranque cubre todos los casos.
+## Nube
 
-**Frase de arranque (siempre):** «Leé `AGENTS.md` y seguí `docs/agents/implementer.md`».
+Ajustes del entorno, **no** se commitean:
 
-Uso:
-1. **Chat nuevo** por tarea o revisión (no hay `/compact`: compactar = chat nuevo, después de persistir notas).
-2. Modo **Agent** (no solo chat), para que edite archivos y corra comandos.
-3. Permitir comandos de terminal (en la configuración del plugin, *allow terminal / run commands*). Comandos que necesita: `./scripts/verify.sh`, `./mvnw test -Dtest=…`, `npm run lint`, `git …`.
-4. **Git:** crea la rama, commitea y hace `git push -u origin <rama>`. No tiene `gh` ni MCP: deja el **link de comparación** `https://github.com/MatiasNicolasAcevedo/s14-18-t-java/compare/main...<rama>?expand=1` con título y cuerpo listos. El 👤 dueño abre el PR en draft desde ese link.
-
-### 🧠 Modelo de frontera (Claude Code)
-
-Sesión nueva de Claude Code en la raíz del repo. Lee `CLAUDE.md` → `AGENTS.md`. Permisos seguros en `.claude/settings.json`. Tiene `gh` o MCP de GitHub para abrir y revisar PRs.
+| Síntoma | Qué hacer |
+|---|---|
+| `docker` no responde | iniciar `dockerd` en segundo plano |
+| Docker Hub da 429 | `registry-mirrors: ["https://mirror.gcr.io"]` en la configuración de `dockerd` |
+| Maven da 429 | mirror de `central` a `https://maven-central.storage.googleapis.com/maven2` en `~/.m2/settings.xml` y `export MVNW_REPOURL` con la misma dirección |
+| `docker build` con `PKIX path building failed` | la imagen no conoce el certificado del proxy: agregarlo en una copia descartable, sin desactivar TLS |

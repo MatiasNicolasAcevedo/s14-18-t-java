@@ -1,3 +1,3 @@
 # specs
 
-Vacío por ahora. Ver `docs/agents/templates/` y `AGENTS.md` → Mapa de documentación.
+- [Juego consciente](conscious-play.md): límites, pausas, probabilidades, estadísticas y reglas de los tres juegos.

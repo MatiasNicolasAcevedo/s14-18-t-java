@@ -1,4 +1,6 @@
 # T-002 · Arreglar las rutas de auth del front para que el login funcione
+> **Reemplazada por [T-019](T-019-client-foundation.md)** (2026-12-25): sus criterios se comprueban ahí.
+
 - Estado: Lista · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
 - Fase: P0 Estabilizar
 - Rama: `fix/T-002-client-auth-endpoints` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-001 · Spec/ADR: —

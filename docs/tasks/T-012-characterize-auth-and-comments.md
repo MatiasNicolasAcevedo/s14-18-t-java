@@ -1,4 +1,6 @@
 # T-012 · Tests de caracterización: registro y comentarios por dueño
+> **Reemplazada por [T-005](T-005-server-test-infra.md)** (2026-12-25): sus criterios se comprueban ahí.
+
 - Estado: Bloqueada (por T-005) · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
 - Fase: P0 Estabilizar
 - Rama: `test/T-012-characterize-auth-comments` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-005 · Spec/ADR: —
