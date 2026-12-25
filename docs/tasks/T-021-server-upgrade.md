@@ -29,3 +29,5 @@ Boot 3.2 no tiene soporte y el esquema se modifica solo al arrancar.
 - Una base vacía y una de 2024 quedan con las mismas tablas, columnas y restricciones; cambian los nombres de las claves foráneas y que las nuevas usan `IDENTITY` en lugar de `serial`. Una migración que toque una clave foránea tiene que contemplar los dos nombres.
 - La recarga diaria de créditos es una sola actualización en la base.
 - El mail caído no cambia el estado de salud: solo lo usa el soporte.
+- De la revisión: Spring Security 7 rechaza `encode` de más de 72 bytes, y un login con un email desconocido daba 500 en lugar de 401. Ahora compara contra un hash fijo.
+- También cambian: un JSON con texto sobrante al final da 400 (antes se aceptaba) y `TRACE`, 405 (antes 400).
