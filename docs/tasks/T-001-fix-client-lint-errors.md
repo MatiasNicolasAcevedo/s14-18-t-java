@@ -1,5 +1,5 @@
 # T-001 · Dejar el lint del front en verde
-- Estado: Lista · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
+- Estado: En revisión · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
 - Fase: P0 Estabilizar
 - Rama: `fix/T-001-client-lint-errors` (crearla desde `main` actualizado antes del primer commit) · Depende de: — · Spec/ADR: —
 - Revisa: 🤖 agente gratuito (chat nuevo)
@@ -32,13 +32,13 @@
 3. `npm run lint` y `npm run build`.
 
 ## Criterios de aceptación
-- [ ] Desde `frontend/`: `npm run lint` termina con código 0 (`echo $?` → `0`).
-- [ ] Desde `frontend/`: `npm run build` termina con `✓ built in`.
-- [ ] `./scripts/verify.sh --client` muestra `client: ✅ lint ✅ build`.
-- [ ] `git diff --stat` toca solo los 4 archivos previstos.
+- [x] Desde `frontend/`: `npm run lint` termina con código 0 (`echo $?` → `0`).
+- [x] Desde `frontend/`: `npm run build` termina con `✓ built in`.
+- [x] `./scripts/verify.sh --client` muestra `client: ✅ lint ✅ build`.
+- [x] `git diff --stat` toca solo los 4 archivos previstos.
 
 ## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
+- Las directivas sin uso se quitaron. La advertencia de `DashboardPage` se silencia solo en esa línea, con el motivo: `getProfile` cambia en cada render.
 
 ## Resultado
-- PR: #N · Qué cambió: … · Tests agregados: — · Pendientes → nuevas tareas: …
+- Sin cambios de comportamiento. `verify.sh` queda en verde de punta a punta por primera vez.
