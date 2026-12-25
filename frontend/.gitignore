@@ -27,3 +27,5 @@ dist-ssr
 # Vite
 .vite
 coverage
+
+*.tsbuildinfo

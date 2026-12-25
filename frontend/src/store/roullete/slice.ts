@@ -1,5 +1,6 @@
-import { PayloadAction, createSlice } from '@reduxjs/toolkit';
+import { PayloadAction, createSlice, isAnyOf } from '@reduxjs/toolkit';
 import { Roullete } from '@/types/roullete';
+import { sessionExpired, signedOut } from '../session/slice';
 
 const initialState: Roullete = {
 	selectedBetType: '',
@@ -49,6 +50,9 @@ export const roulleteSlice = createSlice({
 		},
 		reset: () => initialState,
 	},
+	// La jugada es de quien tenía la sesión
+	extraReducers: builder =>
+		builder.addMatcher(isAnyOf(signedOut, sessionExpired), () => initialState),
 });
 
 export const { setSelectedBetType, setSelectedBetAmount, setResult, reset } =

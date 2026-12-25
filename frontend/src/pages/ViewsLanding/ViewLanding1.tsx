@@ -5,7 +5,7 @@ export const ViewLanding1 = () => {
 		<div className='w-full h-[100vh]: bg-landing-1	bg-top bg-cover bg-fixed'>
 			<div className='max-w-7xl mx-auto py-28 flex items-center justify-center  h-screen'>
 				<div className='flex gap-12'>
-					<div className=' w-6/12 flex flex-col items-start'>
+					<div className=' w-6/12 p-4 flex flex-col items-start'>
 						<h1 className=' text-left text-black text-[64px] font-black font-Nunito leading-[150%]'>
 							Aware Gaming
 						</h1>

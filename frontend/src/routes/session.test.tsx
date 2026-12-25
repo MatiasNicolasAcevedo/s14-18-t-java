@@ -2,7 +2,8 @@ import { screen } from '@testing-library/react';
 import { delay, http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 import { api } from '@/services/api';
-import { signedIn, signedOut } from '@/store/session/slice';
+import { setResult } from '@/store/roullete/slice';
+import { sessionExpired, signedIn, signedOut } from '@/store/session/slice';
 import { renderApp } from '@/test/renderApp';
 import { ana, API, problem, server } from '@/test/server';
 
@@ -85,5 +86,25 @@ describe('sesión', () => {
 			await screen.findByRole('link', { name: 'Crear una cuenta' }),
 		).toBeInTheDocument();
 		expect(store.getState().api.queries).toEqual({});
+	});
+
+	it.each([
+		['al salir', signedOut],
+		['al vencer la sesión', sessionExpired],
+	])('%s se olvida la última jugada', (_when, end) => {
+		const { store } = renderApp('/dashboard/profile', { token: 'vigente' });
+		const clean = store.getState().roullete;
+		store.dispatch(
+			setResult({
+				result: 'LOSE',
+				winningNumber: 5,
+				winningAmount: 0,
+				numberColor: 'WHITE',
+			}),
+		);
+
+		store.dispatch(end());
+
+		expect(store.getState().roullete).toEqual(clean);
 	});
 });

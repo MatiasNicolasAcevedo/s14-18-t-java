@@ -1,6 +1,6 @@
 # Frontend · Aware Gaming (React + Vite)
 
-SPA en React 18 + TypeScript + Vite 5. Para levantar todo el proyecto, ver el [README raíz](../README.md).
+SPA en React 19, TypeScript, Vite 8 y Tailwind 4. Para levantar todo el proyecto, ver el [README raíz](../README.md).
 
 ## Configurar y correr (desde `frontend`)
 
@@ -30,7 +30,7 @@ npm run dev
 |---|---|
 | Desarrollo | `npm run dev` |
 | Build de producción (`tsc` + Vite) | `npm run build` |
-| Lint | `npm run lint` (⚠️ hoy falla: [T-001](../docs/tasks/T-001-fix-client-lint-errors.md)) |
+| Lint | `npm run lint` |
 | Previsualizar el build | `npm run preview` |
 | Tests | `npm test` · con cobertura: `npm run test:coverage` |
 | Gate completo | `../scripts/verify.sh --client` |
@@ -42,9 +42,10 @@ npm run dev
 | `pages/` | páginas por ruta (`LandingPage`, `LoginPage`, `DashboardPage`, `RoulletePage`, …) |
 | `components/` | componentes en carpetas (`NavBar/NavBar.tsx`, …) |
 | `routes/AppRoutes.tsx` | rutas y protección por sesión |
-| `services/` | llamadas `fetch` a la API (`*.services.ts`) |
-| `hooks/` | `useAuth`, `useUser`, `useRoullete`, `useStore` |
-| `store/` | Redux Toolkit (token, usuario, ruleta) |
-| `config/index.ts` | `apiUrl` desde `VITE_API_URL` |
+| `services/` | `api.ts`, el único cliente de la API (RTK Query), y sus errores |
+| `hooks/` | `useRoullete` |
+| `store/` | Redux Toolkit (sesión y ruleta) |
+| `utils/` | validación de formularios |
+| `test/` | `renderApp`, servidor simulado (MSW) y preparación de los tests |
 
 Producción: Firebase Hosting (`firebase.json`). Reglas para agentes: [AGENTS.md](AGENTS.md).

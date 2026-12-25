@@ -4,7 +4,7 @@ export const ViewLanding3 = () => {
 	return (
 		<div className='w-full h-[80hv] bg-landing-3	bg-center bg-cover '>
 			<div className='max-w-7xl mx-auto pt-28 flex items-center justify-end h-screen'>
-				<div className=' w-2/4 flex h-full flex-col justify-start items-start'>
+				<div className=' w-2/4 p-4 flex h-full flex-col justify-start items-start'>
 					<h4 className='text-black text-base font-bold font-Nunito leading-normal'>
 						Descubrí
 					</h4>
