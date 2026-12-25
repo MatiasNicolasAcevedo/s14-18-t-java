@@ -45,7 +45,7 @@ La tarea y lo que dice "Leer antes". Nada de lockfiles, `target/`, `node_modules
 
 ## 8. Cuando algo se traba
 - Decisión del dueño → preguntá **una vez**, con opciones y tu recomendación, y anotala en STATUS. Seguí con la próxima tarea independiente.
-- Dos intentos fallidos → anotá qué probaste en Notas, dejá la tarea en "Bloqueadas" con el motivo y seguí.
-- Trabajo extra que descubras → una línea en "Backlog".
+- Dos intentos fallidos → anotá qué probaste en Notas, pasá la tarea a «Bloqueadas» con el motivo y seguí.
+- Trabajo extra que descubras → una línea en «Ideas sin compromiso».
 
-Límites duros: `AGENTS.md` §8. No edites los criterios de aceptación.
+Límites duros: `AGENTS.md` §10. No edites los criterios de aceptación.

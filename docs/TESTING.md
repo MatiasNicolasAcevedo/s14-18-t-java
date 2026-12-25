@@ -20,12 +20,12 @@ Sin H2: ver [ADR 0001](adr/0001-testcontainers-over-h2.md). Los tests del back n
 - **No:** getters/setters, código generado por Lombok, el framework (que Spring inyecte un bean), estilos.
 
 ## 3. Convenciones
-- **Ubicación:** back en `backend/AwareGaming/src/test/java/<mismo paquete>/XxxTest.java` (unitario/slice) y `XxxIT.java` (integración). Front junto al archivo: `LoginForm.test.tsx`.
+- **Ubicación:** back en `backend/AwareGaming/src/test/java/<mismo paquete>/XxxTest.java` (unitario/slice) y `XxxIntegrationTest.java` (integración). Front junto al archivo: `LoginForm.test.tsx`.
 - **Nombres:** `metodo_condicion_resultadoEsperado` (ej.: `register_underage_throwsRegistrationException`). En Vitest: `it('muestra error si …')`.
 - **Arrange / Act / Assert** separados por una línea en blanco.
-- **Datos:** builders o factories de prueba (`TestUsers.adult()`), nunca los usuarios del seed en tests unitarios.
+- **Datos:** `newUser()` de `support/IntegrationTest`, nunca los usuarios del seed en tests unitarios.
 - **Archivos de referencia** ("copiá el estilo de…"): 
-  - Unitario back: `auth/AuthServiceTest.java` · API de punta a base: `service/CommentIntegrationTest.java`
+  - Unitario back: `auth/AuthServiceTest.java` · permisos y validación de la API: `service/CommentIntegrationTest.java` · flujo completo con sesión real: `auth/AuthIntegrationTest.java`
   - Componente front: _pendiente T-019_ · E2E: _pendiente T-013_
 - **Correr un solo test:**
   - Back (desde `backend/AwareGaming`): `./mvnw test -Dtest=AuthServiceTest#register_exactly18_savesAndReturnsToken`

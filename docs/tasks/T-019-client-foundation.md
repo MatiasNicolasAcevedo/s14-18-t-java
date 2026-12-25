@@ -4,7 +4,7 @@
 - Título del PR: `build(client): modernize toolchain and fix auth endpoints`
 
 ## Por qué
-El login está roto, no hay lockfile ni tests y el lint falla. Conviene resolverlo junto con las versiones, porque las pantallas se rehacen después. Absorbe T-001, T-002, T-003 y T-011.
+El login está roto, no hay lockfile ni tests. Conviene resolverlo junto con las versiones, porque las pantallas se rehacen después. Absorbe T-002, T-003 y T-011.
 
 ## Incluye
 - Lockfile y `npm ci`.
@@ -18,6 +18,7 @@ El login está roto, no hay lockfile ni tests y el lint falla. Conviene resolver
 ## Criterios de aceptación
 - [ ] `./scripts/verify.sh` en verde.
 - [ ] Un test falla si el login llama a la ruta vieja.
+- [ ] Un login fallido muestra el error y no cambia de pantalla (test).
 - [ ] Login real contra el back en local, probado en el navegador.
 - [ ] `npm audit --omit=dev` sin avisos.
 

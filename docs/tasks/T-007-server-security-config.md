@@ -2,7 +2,6 @@
 - Estado: Lista · Prioridad: P0 🔴 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `fix/T-007-server-security-config` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-005 · Spec/ADR: —
-- Revisa: 🧠 modelo de frontera (sesión nueva) + 👤 dueño
 - Título del PR: `fix(server): externalize jwt secret and cors origins`
 
 ## Por qué
@@ -15,6 +14,7 @@ Secreto y orígenes por entorno, con valores locales en el `.example`; el jar no
 
 ## Alcance
 - Incluye: `JWT_SECRET` (Base64, ≥ 256 bits) y `JWT_EXPIRATION_MINUTES` (default 120) por `@Value`/`@ConfigurationProperties`; `CORS_ALLOWED_ORIGINS` (lista separada por comas, default `http://localhost:5173`) aplicada vía `httpSecurity.cors(...)`; mover el import a un archivo fuera del classpath (p. ej. `spring.config.import=optional:file:./env.properties,optional:classpath:env.properties` con ADR corto o nota en SETUP) **o** excluir `env.properties` del packaging; `.dockerignore` para el `Dockerfile` de prod; actualizar `.example`, compose, SETUP, README.
+- Incluye también lo de T-016: `MAIL_HOST` y `MAIL_PORT` por entorno y borrar `.env_example`.
 - **No incluye:** rotar el secreto en Render (lo hace 👤 en T-017), cambiar el algoritmo, refresh tokens.
 
 ## Leer antes
@@ -31,6 +31,7 @@ Secreto y orígenes por entorno, con valores locales en el `.example`; el jar no
 - [ ] `git grep -n 'SECRET_KEY="' -- backend` no devuelve nada (el secreto ya no está en el código).
 - [ ] `./mvnw -B clean package -DskipTests && unzip -l target/*.jar | grep env.properties` → solo el `.example` (o nada).
 - [ ] Ambos modos del README siguen funcionando copiando los `.example` sin editar.
+- [ ] `MAIL_HOST` y `MAIL_PORT` están en el `.example`, el compose y `docs/SETUP.md`; `git ls-files` ya no lista `.env_example`.
 - [ ] `./scripts/verify.sh` en verde.
 
 ## Notas de implementación
