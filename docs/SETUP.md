@@ -53,7 +53,7 @@ Instalá PostgreSQL 16, creá usuario y base (`createuser -P aware`, `createdb -
 
 ## Resetear los datos seed
 
-El seed (`utils/DataLoader.java`) corre solo con `DEMO_DATA=true` y sin usuarios en la base. Para empezar de cero: `docker compose down -v`, después `docker compose up -d --wait` y reiniciar el back. Usuarios: `monicavelarde@gmail.com` … con contraseñas `user1` … `user10`, y el ADMIN `admin@awaregaming.local` / `admin1`.
+El seed (`utils/DataLoader.java`) corre solo con `DEMO_DATA=true` y sin usuarios en la base. Para empezar de cero: `docker compose down -v`, después `docker compose up -d --wait` y reiniciar el back. Usuarios: `mora@`, `teo@`, `irina@` y `bruno@awaregaming.local`, y el ADMIN `admin@awaregaming.local`. Todos con la contraseña `Demo1234!`.
 
 ## Agentes
 

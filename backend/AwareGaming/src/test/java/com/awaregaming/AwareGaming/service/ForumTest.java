@@ -68,10 +68,12 @@ class ForumTest extends IntegrationTest {
 
     @Test
     void edit_marksThePostAndKeepsItsAuthor() throws Exception {
-        send(put(path("")), newUser(Role.ADMIN), POST).andExpect(status().isOk())
+        send(put(path("")), owner, POST).andExpect(status().isOk())
                 .andExpect(jsonPath("$.edited").value(true))
                 .andExpect(jsonPath("$.author.id").value(owner.getIdUser()));
         send(put(path("")), other, POST).andExpect(status().isForbidden());
+        // Nadie escribe con la firma de otra persona: un ADMIN puede borrar, no editar
+        send(put(path("")), newUser(Role.ADMIN), POST).andExpect(status().isForbidden());
     }
 
     @Test

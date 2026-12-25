@@ -50,7 +50,7 @@ public class PostsService {
 
     public PostResponse edit(int id, PostRequest request, User caller) {
         Post post = find(id);
-        OwnerCheck.requireOwnerOrAdmin(post.getUser(), caller);
+        OwnerCheck.requireOwner(post.getUser(), caller);
         post.setTitle(request.title().strip());
         post.setDescription(request.description().strip());
         post.setCategory(request.category());

@@ -94,7 +94,8 @@ Los créditos se cambian con la fila del usuario bloqueada (`findByIdForUpdate`)
 | `POST /limits/break` | sesión | pausa de 1, 7 o 30 días |
 | `GET /posts?category=&page=0`, `GET /posts/{id}` | sesión | de a 10, las nuevas primero, con cantidad de comentarios y me gusta |
 | `POST /posts` | sesión | el autor es quien tiene la sesión |
-| `PUT, DELETE /posts/{id}` | dueño o ADMIN | |
+| `PUT /posts/{id}` | dueño | |
+| `DELETE /posts/{id}` | dueño o ADMIN | se va con sus comentarios y me gusta |
 | `PUT, DELETE /posts/{id}/like` | sesión | repetirlos no cambia nada |
 | `GET, POST /posts/{id}/comments` | sesión | |
 | `PUT /comments/{id}` | dueño | |

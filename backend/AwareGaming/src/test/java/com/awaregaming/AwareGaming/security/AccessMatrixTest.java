@@ -72,7 +72,7 @@ class AccessMatrixTest extends IntegrationTest {
             GET,    /posts,                      -,        401, 200, 200, 200
             GET,    /posts/{post},               -,        401, 200, 200, 200
             POST,   /posts,                      post,     401, 201, 201, 201
-            PUT,    /posts/{post},               post,     401, 403, 200, 200
+            PUT,    /posts/{post},               post,     401, 403, 200, 403
             DELETE, /posts/{post},               -,        401, 403, 204, 204
             PUT,    /posts/{post}/like,          -,        401, 204, 204, 204
             DELETE, /posts/{post}/like,          -,        401, 204, 204, 204
