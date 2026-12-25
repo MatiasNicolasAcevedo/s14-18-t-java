@@ -28,14 +28,13 @@ public class Post {
     private String description;
 
     @CreationTimestamp
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(nullable = false, updatable = false)
     private LocalDateTime created_at;
     @UpdateTimestamp
-    @Temporal(TemporalType.TIMESTAMP)
     @Column(nullable = false)
     private LocalDateTime updated_at;
     @ManyToOne
+    @JoinColumn(name = "user_id_user")
     private User user;
 
     @OneToMany(mappedBy = "post",  cascade = CascadeType.ALL,  orphanRemoval = true,  fetch = FetchType.LAZY)

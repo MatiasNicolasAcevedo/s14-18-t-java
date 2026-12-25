@@ -10,18 +10,17 @@ El archivo vive fuera de `src/` y nunca entra en el jar. Se busca en la carpeta 
 
 | Nombre | Para qué | Valor local | Obligatoria | En prod (Render) |
 |---|---|---|---|---|
-| `DB_DBMS` | motor en la URL JDBC | `postgresql` | sí (default `mysql`) | variable de entorno |
 | `DB_URL` | `host:puerto` | `localhost:5432` (compose: `db:5432`) | sí | variable |
 | `DB_NAME` | base | `aware_gaming` | sí | variable |
 | `DB_USER` / `DB_PASSWORD` | credenciales | `aware` / `aware_local_bca22f81` (solo local) | sí | variable secreta |
-| `DB_DRIVER_CLASS_NAME` | driver JDBC | `org.postgresql.Driver` | sí (default MySQL) | variable |
-| `DB_DIALECT` | dialecto Hibernate | `PostgreSQLDialect` | sí | variable |
 | `JWT_SECRET` | firma de las sesiones: Base64 de 32 bytes o más (`openssl rand -base64 48`) | uno inventado | sí (si falta o es corto, no arranca) | variable secreta, distinta de la local |
 | `JWT_EXPIRATION_MINUTES` | cuánto dura una sesión | `120` | no (default 120) | variable |
 | `CORS_ALLOWED_ORIGINS` | orígenes que pueden usar la API, separados por comas | `http://localhost:5173` | no (default local) | la dirección del front |
 | `DEMO_DATA` | crea usuarios de ejemplo con contraseñas públicas | `true` | no (default `false`) | solo en una demo sin datos reales |
 | `MAIL_HOST` / `MAIL_PORT` | servidor SMTP del formulario de soporte, con STARTTLS | `smtp.gmail.com` / `587` | no (esos son los default) | variable |
 | `MAIL_USERNAME` / `MAIL_PASSWORD` | cuenta que envía y recibe el soporte | ficticios | sí (si faltan, no arranca) | variable secreta |
+
+Ojo con `DB_NAME`: si apunta a una base con tablas de otra app, el back no arranca, pero esa base queda marcada como si ya tuviera la migración V1. Para usarla después hay que borrar su tabla `flyway_schema_history`.
 
 Los tokens firmados con el secreto viejo, que estaba en el código, dejan de valer.
 

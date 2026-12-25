@@ -5,12 +5,14 @@ import com.awaregaming.AwareGaming.model.Enum.Role;
 import com.awaregaming.AwareGaming.model.User;
 import com.awaregaming.AwareGaming.repository.IUserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
+import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -25,7 +27,7 @@ public abstract class IntegrationTest {
     protected static final String PASSWORD = "Clave-de-prueba-1";
 
     @ServiceConnection
-    static final PostgreSQLContainer<?> POSTGRES = new PostgreSQLContainer<>("postgres:16-alpine");
+    static final PostgreSQLContainer POSTGRES = new PostgreSQLContainer("postgres:16-alpine");
 
     private static final AtomicInteger SEQUENCE = new AtomicInteger();
     private static String hash;
@@ -34,6 +36,9 @@ public abstract class IntegrationTest {
         POSTGRES.start();
     }
 
+    /** Ningún test manda mails de verdad. */
+    @MockitoBean
+    protected JavaMailSender mailSender;
     @Autowired
     protected MockMvc mvc;
     @Autowired

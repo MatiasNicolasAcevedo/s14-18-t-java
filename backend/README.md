@@ -1,6 +1,6 @@
 # Backend · Aware Gaming (Spring Boot)
 
-API REST en `backend/AwareGaming/` (Java 17, compila con JDK 21; Spring Boot 3.2). Para levantar todo el proyecto, ver el [README raíz](../README.md).
+API REST en `backend/AwareGaming/` (Java 21, Spring Boot 4.2). Para levantar todo el proyecto, ver el [README raíz](../README.md).
 
 ## Configurar y correr (desde `backend/AwareGaming`)
 
@@ -24,7 +24,7 @@ docker compose up -d --wait
 ./mvnw spring-boot:run
 ```
 
-**Resultado esperado:** `Started AwareGamingApplication`; `curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/v3/api-docs` → `200`. Swagger en <http://localhost:8080/swagger-ui/index.html>.
+**Resultado esperado:** `Started AwareGamingApplication`; `curl -s http://localhost:8080/actuator/health` → `"status":"UP"`. Swagger en <http://localhost:8080/swagger-ui/index.html>.
 
 ## Comandos
 

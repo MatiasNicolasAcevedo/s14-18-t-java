@@ -5,8 +5,8 @@
   <h1>🤯 Aware Gaming 🎮</h1>
   <p>Plataforma de juego responsable: ruleta con créditos virtuales, límites de apuesta, comunidad y soporte para quienes enfrentan dificultades con el juego.</p>
   <p>
-    <img src="https://img.shields.io/badge/Java-17%20(JDK%2021)-orange" alt="Java">
-    <img src="https://img.shields.io/badge/Spring%20Boot-3.2-6DB33F" alt="Spring Boot">
+    <img src="https://img.shields.io/badge/Java-21-orange" alt="Java">
+    <img src="https://img.shields.io/badge/Spring%20Boot-4.2-6DB33F" alt="Spring Boot">
     <img src="https://img.shields.io/badge/React-18-61DAFB" alt="React">
     <img src="https://img.shields.io/badge/PostgreSQL-16-336791" alt="PostgreSQL">
     <img src="https://img.shields.io/badge/CI-pendiente%20(T--004)-lightgrey" alt="CI">
@@ -34,7 +34,7 @@ Diseño en [Figma](https://www.figma.com/design/ynNFMZSNhqUll7grrDczVd/casino-ga
 
 | Parte | Tecnologías |
 |---|---|
-| Backend (`backend/AwareGaming`) | Java 17 (compila y corre con JDK 21), Spring Boot 3.2.4, Spring Security + JWT (jjwt 0.11), JPA/Hibernate, PostgreSQL, springdoc (Swagger), Maven Wrapper |
+| Backend (`backend/AwareGaming`) | Java 21, Spring Boot 4.2, Spring Security + JWT (jjwt 0.13), JPA/Hibernate, PostgreSQL con migraciones de Flyway, springdoc (Swagger), Maven Wrapper |
 | Frontend (`frontend`) | React 19, TypeScript 6, Vite 8, React Router 8, Redux Toolkit con RTK Query, Tailwind CSS 4, Recharts, Vitest + Testing Library + MSW |
 | Infra | Docker Compose (PostgreSQL 16, back y front), deploy original en Render + Firebase Hosting |
 
@@ -72,7 +72,7 @@ cp backend/AwareGaming/env.properties.example backend/AwareGaming/env.properties
 cp frontend/.env.local.example frontend/.env.local
 ```
 
-En producción hay que definir en el proveedor (solo nombres): `DB_DBMS`, `DB_URL`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_DRIVER_CLASS_NAME`, `DB_DIALECT`, `JWT_SECRET`, `CORS_ALLOWED_ORIGINS`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` (back) y `VITE_API_URL` (front, al compilar). Detalle de cada variable en [docs/SETUP.md](docs/SETUP.md).
+En producción hay que definir en el proveedor (solo nombres): `DB_URL`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, `CORS_ALLOWED_ORIGINS`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` (back) y `VITE_API_URL` (front, al compilar). Detalle de cada variable en [docs/SETUP.md](docs/SETUP.md).
 
 ### Opción A · Todo en contenedores (la más simple)
 
@@ -158,10 +158,10 @@ docker compose up -d --wait
 **Resultado esperado:** `Started AwareGamingApplication in … seconds`. Comprobalo desde otra terminal:
 
 ```bash
-curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/v3/api-docs
+curl -s http://localhost:8080/actuator/health
 ```
 
-→ `200`. El seed (10 usuarios, un ADMIN, posts y comentarios) se carga al arrancar si la base está vacía.
+→ `"status":"UP"`. El seed (10 usuarios, un ADMIN, posts y comentarios) se carga al arrancar si la base está vacía.
 
 5. **Levantar el front** (en otra terminal, desde `frontend`):
 
@@ -183,7 +183,7 @@ npm run dev
 ./scripts/verify.sh
 ```
 
-**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (83) ✅ cobertura [JDK 21] · client: ✅ lint ✅ build ✅ tests (23) ✅ cobertura`.
+**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (94) ✅ cobertura [JDK 21] · client: ✅ lint ✅ build ✅ tests (23) ✅ cobertura`.
 
 8. **Apagar y limpiar:** `Ctrl+C` en las terminales del back y del front, y desde la raíz:
 
@@ -203,12 +203,12 @@ docker compose down -v
 | Síntoma | Causa | Solución |
 |---|---|---|
 | `./mvnw: Permission denied` | wrapper sin bit de ejecución (clones viejos) | `chmod +x backend/AwareGaming/mvnw` o `sh ./mvnw …` |
-| `Communications link failure` (MySQL) o `Connection refused` | falta `env.properties` (usa el default MySQL) o la base no está levantada | copiar el `.example` a `backend/AwareGaming/env.properties` y `docker compose up -d --wait` |
+| `Connection refused` | la base no está levantada | `docker compose up -d --wait` |
 | `Could not resolve placeholder 'JWT_SECRET'` (o `'MAIL_USERNAME'`) | falta `env.properties`, está en la ruta anterior (`src/main/resources/`) o es de antes de T-007 | copiar otra vez el `.example`: va en `backend/AwareGaming/env.properties` |
 | `Bind for 0.0.0.0:5432 failed: port is already allocated` | hay otro PostgreSQL local | apagarlo o cambiar el puerto publicado (ver [SETUP](docs/SETUP.md#puertos)) |
 | El front llama a Render/otra URL | `VITE_API_URL` viejo o falta `.env.local` | copiar el `.example` y reiniciar `npm run dev` |
 | Login con usuario demo falla justo al arrancar | el seed todavía no terminó | esperar a `Started AwareGamingApplication` |
-| `release version 17 not supported` | JDK menor a 17 | usar JDK 21 (`sdk env install`) |
+| `release version 21 not supported` | JDK menor a 21 | usar JDK 21 (`sdk env install`) |
 
 Verificado el 2026-10-10 en Ubuntu 24.04 con Java 21.0.12, Node 22.22 y 24.21, Docker 29.8.2 (Compose 5.6.0).
 

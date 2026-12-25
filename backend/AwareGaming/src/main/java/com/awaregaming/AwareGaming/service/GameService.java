@@ -8,12 +8,10 @@ import com.awaregaming.AwareGaming.model.Enum.BetTypeRoulette;
 import com.awaregaming.AwareGaming.model.Game;
 import com.awaregaming.AwareGaming.model.RecordByGame;
 import com.awaregaming.AwareGaming.model.User;
-import com.awaregaming.AwareGaming.model.Game;
 import com.awaregaming.AwareGaming.repository.IGameRepository;
 import com.awaregaming.AwareGaming.repository.IRecordByGameRepository;
 import com.awaregaming.AwareGaming.repository.IUserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.awaregaming.AwareGaming.dto.GameRequest;
@@ -24,16 +22,12 @@ import java.util.List;
 import java.util.Random;
 
 @Service
+@RequiredArgsConstructor
 public class GameService {
 
-    @Autowired
-    IGameRepository gameRepository;
-
-    @Autowired
-    IUserRepository userRepository;
-
-    @Autowired
-    IRecordByGameRepository recordByGameRepository;
+    private final IGameRepository gameRepository;
+    private final IUserRepository userRepository;
+    private final IRecordByGameRepository recordByGameRepository;
 
     public List<Game> getAllGames() {
         return gameRepository.findAll();
@@ -53,10 +47,9 @@ public class GameService {
     }
 
     @Transactional
-    public RouletteBetResponseDto playRoulette(RouletteBetRequestDto rouletteBetRequestDto, String userEmail) {
-        // Obtener el usuario desde la base de datos utilizando el correo electrónico.
-        User user = userRepository.findByEmail(userEmail)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+    public RouletteBetResponseDto playRoulette(RouletteBetRequestDto rouletteBetRequestDto, int userId) {
+        // La fila queda bloqueada: dos jugadas simultáneas se resuelven una después de la otra.
+        User user = userRepository.findByIdForUpdate(userId).orElseThrow();
 
         // Obtener el crédito actual del usuario.
         int currentCredit = user.getCredits();
@@ -180,10 +173,9 @@ public class GameService {
     }
 
     @Transactional
-    public DiceBetResponseDto playDice(DiceBetRequestDto diceBetRequestDto, String userEmail) {
-        // Obtener el usuario desde la base de datos utilizando el correo electrónico.
-        User user = userRepository.findByEmail(userEmail)
-                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+    public DiceBetResponseDto playDice(DiceBetRequestDto diceBetRequestDto, int userId) {
+        // La fila queda bloqueada: dos jugadas simultáneas se resuelven una después de la otra.
+        User user = userRepository.findByIdForUpdate(userId).orElseThrow();
 
         // Obtener el crédito actual del usuario.
         int currentCredit = user.getCredits();

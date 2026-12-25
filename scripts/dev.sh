@@ -52,7 +52,7 @@ echo "· Levantando la base (docker compose up -d --wait)…"
 echo "· Backend: ./mvnw spring-boot:run (log: .dev-logs/server.log)…"
 (cd "$SERVER_DIR" && exec ./mvnw -B spring-boot:run) >"$LOGS/server.log" 2>&1 &
 PIDS+=($!)
-wait_http "http://localhost:8080/v3/api-docs" 240 "El backend"
+wait_http "http://localhost:8080/actuator/health" 240 "El backend"
 echo "  ✅ Backend arriba"
 
 if [ ! -d "$CLIENT_DIR/node_modules" ]; then

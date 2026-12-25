@@ -1,9 +1,10 @@
 package com.awaregaming.AwareGaming.auth;
 
-import jakarta.validation.constraints.NotBlank;
+import com.awaregaming.AwareGaming.validation.VisibleText;
+import jakarta.validation.constraints.NotNull;
 
 
 public record LoginRequest(
-        @NotBlank(message = "Ingresá tu email") String email,
-        @NotBlank(message = "Ingresá tu contraseña") String password) {
+        @NotNull(message = "Ingresá tu email") @VisibleText(message = "Ingresá tu email") String email,
+        @NotNull(message = "Ingresá tu contraseña") @VisibleText(message = "Ingresá tu contraseña") String password) {
 }

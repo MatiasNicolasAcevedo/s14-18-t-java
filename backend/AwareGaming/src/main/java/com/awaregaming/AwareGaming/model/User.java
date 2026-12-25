@@ -11,6 +11,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.DynamicUpdate;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -20,6 +21,8 @@ import java.util.Collection;
 import java.util.List;
 
 @Entity
+@Table(name = "\"user\"") // entre comillas porque user es una palabra reservada de PostgreSQL
+@DynamicUpdate // editar el perfil no pisa los créditos de una jugada simultánea
 @Builder
 @Data
 @AllArgsConstructor

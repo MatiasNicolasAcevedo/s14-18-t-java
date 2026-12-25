@@ -3,12 +3,9 @@
 > Próximo ID libre: T-032
 
 ## En revisión
-- T-019 · L · Poner al día la base del front → [tarea](tasks/T-019-client-foundation.md)
+- T-021 · L · Spring Boot 4, Java 21 y Flyway → [tarea](tasks/T-021-server-upgrade.md)
 
 ## Cola
-### Etapa 1 · Que funcione y sea segura
-5. T-021 · L · Spring Boot 4, Java 21 y Flyway → [tarea](tasks/T-021-server-upgrade.md)
-
 ### Etapa 2 · Que cumpla lo que promete
 6. T-022 · L · API de juego consciente → [tarea](tasks/T-022-conscious-play-api.md) · [spec](specs/conscious-play.md)
 7. T-023 · M · API del foro y del soporte → [tarea](tasks/T-023-community-api.md)
@@ -38,6 +35,7 @@
 - Formateador del back (Spotless).
 
 ## Hecho
+- T-019 · L · Poner al día la base del front → [tarea](tasks/T-019-client-foundation.md) · PR [#8](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/8)
 - T-007 · Secretos, CORS y mail por entorno (incluye T-016) → [tarea](tasks/T-007-server-security-config.md) · PR [#7](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/7)
 - T-001 · Lint del front en verde → [tarea](tasks/T-001-fix-client-lint-errors.md) · PR [#5](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/5)
 - T-018 · Plan de cierre y forma de trabajo → [tarea](tasks/T-018-portfolio-plan.md) · PR [#3](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/3)

@@ -1,5 +1,5 @@
 # T-019 · Poner al día la base del front
-- Estado: En revisión · Esfuerzo: L · Ejecuta: 🧠
+- Estado: Hecho · Esfuerzo: L · Ejecuta: 🧠
 - Rama: `build/T-019-client-foundation` · Depende de: T-018
 - Título del PR: `build(client): modernize toolchain and fix auth endpoints`
 
