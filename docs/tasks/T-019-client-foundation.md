@@ -28,3 +28,4 @@ El login está roto, no hay lockfile ni tests. Conviene resolverlo junto con las
 - Ingreso, registro y perfil siguen las reglas de la API (contraseña de 8 o más). Antes el registro dejaba pasar formularios con errores si la fecha era válida, y calculaba mal la edad.
 - El menú lateral pasa a texto y las fotos de una persona ajena servidas por daisyui.com, a iniciales. Se borraron fuentes, imágenes y componentes sin uso.
 - El panel conserva datos de ejemplo («horas en pantalla») y las imágenes siguen en Cloudinary: se resuelven de T-024 a T-026.
+- De la revisión: los cortes de pantalla van en rem, porque mezclados con px `sm` y `md` ganaban en escritorio; la última jugada se olvida al salir; volvieron el color de los bordes y el relleno de la portada.
