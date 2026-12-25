@@ -1,4 +1,6 @@
 # T-003 · Commitear el lockfile del front
+> **Reemplazada por [T-019](T-019-client-foundation.md)** (2026-12-25): sus criterios se comprueban ahí.
+
 - Estado: Lista · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
 - Fase: P0 Estabilizar
 - Rama: `build/T-003-client-lockfile` (crearla desde `main` actualizado antes del primer commit) · Depende de: — · Spec/ADR: —

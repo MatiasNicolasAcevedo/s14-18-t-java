@@ -1,4 +1,6 @@
 # T-006 · Autorizar por rol y por dueño en la API
+> **Reemplazada por [T-020](T-020-server-errors-and-access.md)** (2026-12-25): sus criterios se comprueban ahí.
+
 - Estado: Lista · Prioridad: P0 🔴 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `fix/T-006-server-authorization` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-005 · Spec/ADR: crea `docs/adr/0002-authorization-model.md`

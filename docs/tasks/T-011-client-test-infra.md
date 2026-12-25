@@ -1,4 +1,6 @@
 # T-011 · Infraestructura de tests del front (Vitest + RTL + MSW)
+> **Reemplazada por [T-019](T-019-client-foundation.md)** (2026-12-25): sus criterios se comprueban ahí.
+
 - Estado: Bloqueada (por T-003, T-004) · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `test/T-011-client-test-infra` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-003 (lockfile), T-004 (CI) · Spec/ADR: —

@@ -183,7 +183,7 @@ npm run dev
 ./scripts/verify.sh
 ```
 
-**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (1) [JDK 21] · client: ✅ lint ✅ build`. ⚠️ Hoy el lint del front falla: ver [T-001](docs/tasks/T-001-fix-client-lint-errors.md).
+**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (1) [JDK 21] · client: ✅ lint ✅ build`.
 
 8. **Apagar y limpiar:** `Ctrl+C` en las terminales del back y del front, y desde la raíz:
 
@@ -219,7 +219,7 @@ Verificado el 2026-10-10 en Ubuntu 24.04 con Java 21.0.12, Node 22.22 y 24.21, D
 
 ## Cómo se trabaja
 
-Flujo de ramas, commits y PR en [CONTRIBUTING.md](CONTRIBUTING.md). El repo está preparado para desarrollo asistido por agentes ([AGENTS.md](AGENTS.md)): 🤖 el agente gratuito de IntelliJ toma tareas chicas y bien especificadas y 🧠 un modelo de frontera (Claude Code) se encarga de lo complejo.
+Flujo de ramas, commits y PR en [CONTRIBUTING.md](CONTRIBUTING.md). El repo está preparado para desarrollo asistido por agentes ([AGENTS.md](AGENTS.md)).
 
 ## Estado y roadmap
 

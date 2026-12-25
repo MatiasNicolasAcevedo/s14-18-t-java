@@ -1,4 +1,6 @@
 # T-014 · Activar Dependabot
+> **Reemplazada por [T-018](T-018-portfolio-plan.md)** (2026-12-25): GitHub Actions no tiene minutos, así que las versiones se revisan a mano en cada etapa.
+
 - Estado: Bloqueada (por T-004) · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `ci/T-014-dependabot` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-004 (CI en verde) · Spec/ADR: —

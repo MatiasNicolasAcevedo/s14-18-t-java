@@ -1,31 +1,21 @@
-# Valida que el título del PR sea un Conventional Commit (se mergea con squash: el título es el commit).
-# Usa pull_request_target: corre recién cuando este archivo está en la rama por defecto (main).
+# Valida que un título sea un Conventional Commit (se mergea con squash: el título es el commit).
+# Solo a mano: el repo no tiene minutos de GitHub Actions (CONTRIBUTING.md §8).
 name: PR title
 
 on:
-  pull_request_target:
-    types: [opened, edited, reopened, synchronize]
+  workflow_dispatch:
+    inputs:
+      title:
+        description: Título a validar
+        required: true
 
-permissions:
-  pull-requests: read
+permissions: {}
 
 jobs:
   conventional-title:
     runs-on: ubuntu-latest
     steps:
-      - uses: amannn/action-semantic-pull-request@v5
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          types: |
-            feat
-            fix
-            test
-            refactor
-            chore
-            docs
-            ci
-            build
-            perf
-            revert
-          requireScope: false
+      - env:
+          TITLE: ${{ inputs.title }}
+        run: |
+          echo "$TITLE" | grep -qE '^(feat|fix|test|refactor|chore|docs|ci|build|perf|revert)(\([a-z0-9-]+\))?!?: .+'

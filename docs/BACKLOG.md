@@ -1,63 +1,45 @@
 # Tablero
-> Reglas: **una tarea a la vez** (máx. 1 PR de tarea abierto) · "Listas" es la **cola en orden de ejecución**: se toma siempre la primera ·
-> si la primera no te corresponde (🧠 o 👤), no saltees a la siguiente: avisá con el formato de "Traspasos" y terminá ·
-> las 👤 que no bloquean nada van al final de "Listas" con "(no bloquea la cola)" ·
-> formato: `- T-NNN · Pn · S/M/L · 🤖 gratuito|🧠 frontera|👤 dueño · Título → [tarea](tasks/T-NNN-slug.md)`
-> Próximo ID libre: T-018
+> Única cola. Se toma la primera tarea cuyas dependencias estén mergeadas o en un PR abierto (apilada). Las 👤 no frenan la cola.
+> Próximo ID libre: T-032
 
-## 🔨 En curso / en revisión (con su PR)
-- (vacío al mergear #2)
+## En revisión
+- T-001 · S · Lint del front en verde → [tarea](tasks/T-001-fix-client-lint-errors.md)
+- T-018 · S · Plan de cierre y forma de trabajo → [tarea](tasks/T-018-portfolio-plan.md)
 
-## ✅ Listas (cola en orden de ejecución, máx. 10)
-1. T-001 · P0 · S · 🤖 gratuito · Dejar el lint del front en verde → [tarea](tasks/T-001-fix-client-lint-errors.md)
-2. T-002 · P0 · S · 🤖 gratuito · Arreglar las rutas de auth del front (login UI) → [tarea](tasks/T-002-fix-client-auth-endpoints.md)
-3. T-003 · P0 · S · 🤖 gratuito · Commitear el lockfile del front → [tarea](tasks/T-003-commit-client-lockfile.md)
-4. T-004 · P0 · S · 🧠 frontera · Agregar CI que corra verify.sh → [tarea](tasks/T-004-add-ci-workflow.md)
-5. T-005 · P0 · M · 🧠 frontera · Infra de tests del back (JaCoCo, Testcontainers) → [tarea](tasks/T-005-server-test-infra.md)
-6. T-006 · P0 🔴 · M · 🧠 frontera · Autorizar por rol y por dueño → [tarea](tasks/T-006-server-authorization.md)
-7. T-007 · P0 🔴 · M · 🧠 frontera · Secreto JWT y CORS por entorno; env.properties fuera del jar → [tarea](tasks/T-007-server-security-config.md)
-8. T-009 · P0 · M · 🧠 frontera · Manejo global de errores y códigos HTTP → [tarea](tasks/T-009-server-error-handling.md)
-9. T-008 · P0 🔴 · M · 🤖 gratuito · Validar apuestas de ruleta y dados → [tarea](tasks/T-008-validate-bet-requests.md)
-10. T-010 · P0 🔴 · S · 👤 dueño · Rotar credenciales de mail filtradas (no bloquea la cola, **urgente**) → [tarea](tasks/T-010-rotate-leaked-mail-credentials.md)
+## Cola
+### Etapa 1 · Que funcione y sea segura
+1. T-005 · M · Infraestructura de tests del back (incluye T-012) → [tarea](tasks/T-005-server-test-infra.md)
+2. T-020 · L · Errores, validación y permisos del back → [tarea](tasks/T-020-server-errors-and-access.md)
+3. T-007 · M · Secretos, CORS y mail por entorno (incluye T-016) → [tarea](tasks/T-007-server-security-config.md)
+4. T-019 · L · Poner al día la base del front → [tarea](tasks/T-019-client-foundation.md)
+5. T-021 · L · Spring Boot 4, Java 21 y Flyway → [tarea](tasks/T-021-server-upgrade.md)
 
-## ⛔ Bloqueadas (en el orden en que entrarán a la cola)
-- T-012 · P0 · S · 🤖 gratuito · Caracterizar registro y comentarios por dueño → [tarea](tasks/T-012-characterize-auth-and-comments.md) · bloqueada por: T-005
-- T-016 · P0 · S · 🤖 gratuito · Host/puerto SMTP configurables; borrar `.env_example` → [tarea](tasks/T-016-externalize-mail-config.md) · bloqueada por: T-007
-- T-011 · P0 · M · 🧠 frontera · Infra de tests del front (Vitest + RTL + MSW) → [tarea](tasks/T-011-client-test-infra.md) · bloqueada por: T-003, T-004
-- T-013 · P0 · M · 🧠 frontera · Smoke E2E con Playwright → [tarea](tasks/T-013-e2e-smoke-infra.md) · bloqueada por: T-002, T-004, T-011
-- T-014 · P0 · S · 🧠 frontera · Activar Dependabot → [tarea](tasks/T-014-add-dependabot.md) · bloqueada por: T-004
-- T-015 · P0 · S · 👤 dueño · Proteger `main` y limpiar ramas → [tarea](tasks/T-015-protect-main-branch.md) · bloqueada por: T-004
-- T-017 · P0 · S · 👤 dueño · Actualizar configuración de producción → [tarea](tasks/T-017-update-prod-config.md) · bloqueada por: T-002, T-007
+### Etapa 2 · Que cumpla lo que promete
+6. T-022 · L · API de juego consciente → [tarea](tasks/T-022-conscious-play-api.md) · [spec](specs/conscious-play.md)
+7. T-023 · M · API del foro y del soporte → [tarea](tasks/T-023-community-api.md)
+8. T-024 · L · Sistema visual, portada y acceso → [tarea](tasks/T-024-client-design-landing.md)
+9. T-025 · L · Los tres juegos en la interfaz → [tarea](tasks/T-025-client-games.md)
+10. T-026 · L · Panel, límites y estadísticas → [tarea](tasks/T-026-client-wellbeing.md)
+11. T-027 · M · Foro y soporte en la interfaz → [tarea](tasks/T-027-client-community.md)
 
-## 📥 Backlog (sin refinar)
-### P0 Estabilizar
-- Testabilidad de `GameService`: inyectar `RandomGenerator` y `Clock`; caracterizar los 13 pagos de la ruleta (🧠 → luego 🤖)
-- Caracterizar `UserService.updateUser`, recarga diaria `rechargeCredits` e historial `RecordByGameService` (🤖, tras T-005)
-- Login fallido en el front: mostrar el error y no navegar (tras T-009)
-### P1 Actualizar
-- Spring Boot 3.2 → 3.5.16 → 4.1 (evaluar OpenRewrite `UpgradeSpringBoot_4_0`) · Java 21 de target · jjwt 0.13 · springdoc acorde (🧠)
-- Flyway en lugar de `ddl-auto=update` (ADR) (🧠)
-- Quitar `mysql-connector-j` y `swagger-models` sobrantes; `postgresql` sin versión fija (🤖)
-- `@Transactional` y bloqueo optimista en créditos (ruleta, dados, recarga diaria) (🧠)
-- Actuator `/actuator/health` para healthchecks (compose, CI, Render) (🧠)
-- Mailpit en el compose para probar el soporte en local (🧠)
-- Front: Vite 5 → 8 + plugin SWC 4 → React 19 → router 7 (CVE) → ESLint flat config → TypeScript; Tailwind 4 + DaisyUI 5 aparte (🧠 por pasos)
-- Dockerfile de prod con imágenes vigentes (`eclipse-temurin`) y `.dockerignore` (🧠)
-### P2 Terminar
-- Spec foro: conectar posts y comentarios a la API; recompensas por participar
-- Spec soporte: formulario en la UI y guardar `SupportContact`
-- Spec Dice Aware: UI, registro en `RecordByGame`, pago correcto según tipo (hoy 36× para `TOTAL`)
-- Estadísticas reales de tiempo jugado (hoy `TimeChart` con datos fijos)
-- Historial de jugadas en la UI (`GET /record-game`)
-- DTOs para `Game` y `SupportContact` (no exponer entidades); borrar `UserData.java`, `DemoController` y el matcher `/v1/api/render/*`
-### P3 Pulir
-- Responsive: scroll horizontal en landing (375/768 px) y login (375 px); menú mobile
-- Accesibilidad: `alt` en imágenes de la landing, `<label for>` en login y registro, foco visible, contraste
-- README con capturas actuales y GIF, badges de CI y cobertura, licencia (propuesta: MIT, decide 👤)
-- Demo online verificada y documentada; release `v1.0.0`
-- Spotless/Checkstyle en el back; logging en lugar de `printStackTrace`; typo `loggin.pattern.dateforma`
-- Headers de seguridad y rate limit en login; evaluar cookie httpOnly en lugar de `localStorage`
-- Code splitting del front (chunk de 657 kB)
+### Etapa 3 · Que se pueda mostrar
+12. T-013 · M · Pruebas de punta a punta → [tarea](tasks/T-013-e2e-smoke-infra.md)
+13. T-028 · L · Demo online con API simulada → [tarea](tasks/T-028-online-demo.md)
+14. T-029 · M · Contenedores de producción → [tarea](tasks/T-029-production-docker.md)
+15. T-030 · M · README, capturas y v1.0.0 → [tarea](tasks/T-030-portfolio-docs.md)
+16. T-031 · M · Tráiler y recorrido con voz → [tarea](tasks/T-031-guided-tour-video.md)
 
-## 🏁 Hecho reciente (máx. 10)
-- T-000 · P0 · L · 🧠 frontera · Bootstrap del harness y auditoría inicial → [tarea](tasks/T-000-agent-bootstrap.md) · PR [#2](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/2)
+### 👤 De Matias (no frenan)
+- T-010 · **Rotar la contraseña de mail filtrada** → [tarea](tasks/T-010-rotate-leaked-mail-credentials.md)
+- T-015 · Proteger `main` → [tarea](tasks/T-015-protect-main-branch.md)
+- T-017 · Decidir qué pasa con el sitio viejo de Firebase y el back de Render → [tarea](tasks/T-017-update-prod-config.md)
+
+## Bloqueadas
+- Ninguna.
+
+## Ideas sin compromiso
+- Límite de intentos en el login; cookie httpOnly en lugar de `localStorage`.
+- Formateador del back (Spotless).
+
+## Hecho
+- T-000 · Auditoría y harness inicial → [tarea](tasks/T-000-agent-bootstrap.md) · PR [#2](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/2)
