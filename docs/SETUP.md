@@ -20,6 +20,8 @@ El archivo vive fuera de `src/` y nunca entra en el jar. Se busca en la carpeta 
 | `MAIL_HOST` / `MAIL_PORT` | servidor SMTP del formulario de soporte, con STARTTLS | `smtp.gmail.com` / `587` | no (esos son los default) | variable |
 | `MAIL_USERNAME` / `MAIL_PASSWORD` | cuenta que envía y recibe el soporte | ficticios | sí (si faltan, no arranca) | variable secreta |
 
+Ojo con `DB_NAME`: si apunta a una base con tablas de otra app, el back no arranca, pero esa base queda marcada como si ya tuviera la migración V1. Para usarla después hay que borrar su tabla `flyway_schema_history`.
+
 Los tokens firmados con el secreto viejo, que estaba en el código, dejan de valer.
 
 ### Frontend (`frontend/.env.local`)

@@ -5,14 +5,14 @@ import com.awaregaming.AwareGaming.jwt.JwtService;
 import com.awaregaming.AwareGaming.model.Enum.Role;
 import com.awaregaming.AwareGaming.model.User;
 import com.awaregaming.AwareGaming.repository.IUserRepository;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.UUID;
+
 
 @Service
-@RequiredArgsConstructor
 public class AuthService {
 
     private static final int MIN_AGE = 18;
@@ -21,12 +21,21 @@ public class AuthService {
     private final IUserRepository userRepository;
     private final JwtService jwtService;
     private final PasswordEncoder passwordEncoder;
+    /** De nadie: para comparar cuando el email no existe. */
+    private final String unknownUserHash;
+
+    public AuthService(IUserRepository userRepository, JwtService jwtService, PasswordEncoder passwordEncoder) {
+        this.userRepository = userRepository;
+        this.jwtService = jwtService;
+        this.passwordEncoder = passwordEncoder;
+        this.unknownUserHash = passwordEncoder.encode(UUID.randomUUID().toString());
+    }
 
     public AuthResponse login(LoginRequest request) {
         User user = userRepository.findByEmail(request.email().strip()).orElse(null);
         if (user == null) {
             // Mismo trabajo que con una cuenta real: el tiempo de respuesta no revela qué emails existen
-            passwordEncoder.encode(request.password());
+            passwordEncoder.matches(request.password(), unknownUserHash);
             throw badCredentials();
         }
         if (!passwordEncoder.matches(request.password(), user.getPassword())) {

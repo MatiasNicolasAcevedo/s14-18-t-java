@@ -183,7 +183,7 @@ npm run dev
 ./scripts/verify.sh
 ```
 
-**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (93) ✅ cobertura [JDK 21] · client: ✅ lint ✅ build ✅ tests (23) ✅ cobertura`.
+**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (94) ✅ cobertura [JDK 21] · client: ✅ lint ✅ build ✅ tests (23) ✅ cobertura`.
 
 8. **Apagar y limpiar:** `Ctrl+C` en las terminales del back y del front, y desde la raíz:
 
@@ -203,7 +203,7 @@ docker compose down -v
 | Síntoma | Causa | Solución |
 |---|---|---|
 | `./mvnw: Permission denied` | wrapper sin bit de ejecución (clones viejos) | `chmod +x backend/AwareGaming/mvnw` o `sh ./mvnw …` |
-| `Communications link failure` (MySQL) o `Connection refused` | falta `env.properties` (usa el default MySQL) o la base no está levantada | copiar el `.example` a `backend/AwareGaming/env.properties` y `docker compose up -d --wait` |
+| `Connection refused` | la base no está levantada | `docker compose up -d --wait` |
 | `Could not resolve placeholder 'JWT_SECRET'` (o `'MAIL_USERNAME'`) | falta `env.properties`, está en la ruta anterior (`src/main/resources/`) o es de antes de T-007 | copiar otra vez el `.example`: va en `backend/AwareGaming/env.properties` |
 | `Bind for 0.0.0.0:5432 failed: port is already allocated` | hay otro PostgreSQL local | apagarlo o cambiar el puerto publicado (ver [SETUP](docs/SETUP.md#puertos)) |
 | El front llama a Render/otra URL | `VITE_API_URL` viejo o falta `.env.local` | copiar el `.example` y reiniciar `npm run dev` |
