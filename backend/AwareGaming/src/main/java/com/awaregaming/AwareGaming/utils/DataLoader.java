@@ -123,9 +123,9 @@ public class DataLoader implements CommandLineRunner {
         likes.forEach(user -> posts.like(post.getIdPost(), user.getIdUser()));
     }
 
-    /** Un mes de jugadas para que el panel y las estadísticas tengan qué mostrar. Siempre las mismas. */
+    /** Un mes de jugadas para que el panel y las estadísticas tengan qué mostrar. Siempre las mismas, con un resultado cercano al esperado. */
     private void seedPlays(User user) {
-        Random random = new Random(18);
+        Random random = new Random(331);
         List<Play> history = new ArrayList<>();
         for (int day = 29; day >= 1; day--) {
             if (random.nextInt(4) == 0) {
