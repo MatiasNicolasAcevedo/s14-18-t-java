@@ -183,7 +183,7 @@ npm run dev
 ./scripts/verify.sh
 ```
 
-**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (13) ✅ cobertura [JDK 21] · client: ✅ lint ✅ build`.
+**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (74) ✅ cobertura [JDK 21] · client: ✅ lint ✅ build`.
 
 8. **Apagar y limpiar:** `Ctrl+C` en las terminales del back y del front, y desde la raíz:
 

@@ -1,36 +1,32 @@
 package com.awaregaming.AwareGaming.controller;
 
 import com.awaregaming.AwareGaming.dto.RecordByGameResponseDTO;
+import com.awaregaming.AwareGaming.model.User;
 import com.awaregaming.AwareGaming.service.RecordByGameService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
-import org.springframework.web.bind.annotation.*;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
-
 
 
 @RestController
 @RequestMapping("v1/api/record-game")
+@RequiredArgsConstructor
 public class RecordByGameController {
 
-    @Autowired
-    private RecordByGameService recordByGameService;
-
+    private final RecordByGameService recordByGameService;
 
     @GetMapping
-    public ResponseEntity<List<RecordByGameResponseDTO>> getAllUserRecords(Authentication authentication) {
-        String userEmail = authentication.getName();
-        List<RecordByGameResponseDTO> recordGames = recordByGameService.getAllUserRecords(userEmail);
-        return ResponseEntity.ok(recordGames);
+    public List<RecordByGameResponseDTO> getUserRecords(@AuthenticationPrincipal User user) {
+        return recordByGameService.getUserRecords(user);
     }
 
     @GetMapping("/all")
-    public ResponseEntity<List<RecordByGameResponseDTO>> getAllUsersRecords() {
-        List<RecordByGameResponseDTO> recordGames = recordByGameService.getAllUsersRecords();
-        return ResponseEntity.ok(recordGames);
+    @PreAuthorize("hasRole('ADMIN')")
+    public List<RecordByGameResponseDTO> getAllRecords() {
+        return recordByGameService.getAllRecords();
     }
-
-
-
 }

@@ -2,98 +2,56 @@ package com.awaregaming.AwareGaming.service;
 
 import com.awaregaming.AwareGaming.dto.PostsRequestDTO;
 import com.awaregaming.AwareGaming.dto.PostsResponseDTO;
+import com.awaregaming.AwareGaming.exceptions.ApiException;
 import com.awaregaming.AwareGaming.model.Post;
+import com.awaregaming.AwareGaming.model.User;
 import com.awaregaming.AwareGaming.repository.IPostsRepository;
-import com.awaregaming.AwareGaming.repository.IUserRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
-import java.time.LocalDateTime;
-import java.util.ArrayList;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
-import java.util.Optional;
+
 
 @Service
-public class PostsService implements IPostsService {
+@RequiredArgsConstructor
+@Transactional
+public class PostsService {
 
-    @Autowired
-    private IPostsRepository postsRepository;
+    private final IPostsRepository postsRepository;
 
-    @Autowired
-    private IUserRepository userRepository;
-
-    @Override
+    @Transactional(readOnly = true)
     public List<PostsResponseDTO> getAllPosts() {
-        try{
-            List<Post> postList = postsRepository.findAll();
-            List<PostsResponseDTO> postsResponseDTOList = new ArrayList<>();
-            postList.forEach(post -> {
-                PostsResponseDTO postsResponseDTO = new PostsResponseDTO(post);
-                postsResponseDTOList.add(postsResponseDTO);
-            });
-            return postsResponseDTOList;
-        } catch (Exception e){
-            throw new RuntimeException("Error bringing all posts");
-        }
+        return postsRepository.findAll().stream().map(PostsResponseDTO::new).toList();
     }
 
-    @Override
-    public Optional<PostsResponseDTO> getPost(Integer idPost) {
-        try{
-            Post post = postsRepository.findById(idPost).get();
-            PostsResponseDTO postsResponseDTO = new PostsResponseDTO(post);
-            return Optional.of(postsResponseDTO);
-        } catch (Exception e){
-            throw new RuntimeException("Post not found");
-        }
+    @Transactional(readOnly = true)
+    public PostsResponseDTO getPost(int id) {
+        return new PostsResponseDTO(find(id));
     }
 
-    @Override
-    public PostsResponseDTO savePost(PostsRequestDTO postsRequestDTO) {
-
-        try {
-            Post post = new Post();
-            post.setTitle(postsRequestDTO.getTitle());
-            post.setDescription(postsRequestDTO.getDescription());
-            post.setUser(userRepository.findById(postsRequestDTO.getUser()).orElse(null));
-            post.setCreated_at(LocalDateTime.now());
-            post.setUpdated_at(null);
-            postsRepository.save(post);
-            PostsResponseDTO postsResponseDTO = new PostsResponseDTO(post);
-            return postsResponseDTO;
-        } catch (Exception e){
-            e.printStackTrace();
-            throw new RuntimeException("Error creating posts");
-        }
-
+    public PostsResponseDTO savePost(PostsRequestDTO request, User author) {
+        Post post = new Post();
+        post.setTitle(request.title().strip());
+        post.setDescription(request.description().strip());
+        post.setUser(author);
+        return new PostsResponseDTO(postsRepository.save(post));
     }
 
-    @Override
-    public void deletePost(Integer idPost) {
-        try {
-            postsRepository.deleteById(idPost);
-        } catch (Exception e){
-            e.printStackTrace();
-            throw new RuntimeException("Error deleting post");
-        }
+    public PostsResponseDTO editPost(int id, PostsRequestDTO request, User caller) {
+        Post post = find(id);
+        OwnerCheck.requireOwnerOrAdmin(post.getUser(), caller);
+        post.setTitle(request.title().strip());
+        post.setDescription(request.description().strip());
+        return new PostsResponseDTO(post);
     }
 
-    @Override
-    public PostsResponseDTO editPost(Integer idPost, PostsRequestDTO postsRequestDTO) {
-        try{
-            Post post = postsRepository.findById(idPost).orElse(null);
-            if(post==null) throw new RuntimeException("Post not found");
-            post.setDescription(postsRequestDTO.getDescription());
-            post.setTitle(postsRequestDTO.getTitle());
-            post.setUser(userRepository.findById(postsRequestDTO.getUser()).orElse(null));
-            post.setUpdated_at(LocalDateTime.now());
-            postsRepository.save(post);
-            PostsResponseDTO postsResponseDTO = new PostsResponseDTO(post);
-            return postsResponseDTO;
-        } catch (Exception e){
-            e.printStackTrace();
-            throw new RuntimeException("Error editing post");
-        }
+    public void deletePost(int id, User caller) {
+        Post post = find(id);
+        OwnerCheck.requireOwnerOrAdmin(post.getUser(), caller);
+        postsRepository.delete(post);
     }
 
+    private Post find(int id) {
+        return postsRepository.findById(id).orElseThrow(() -> ApiException.notFound("No encontramos esa publicación"));
+    }
 }

@@ -1,19 +1,11 @@
 package com.awaregaming.AwareGaming.dto;
 
-import com.awaregaming.AwareGaming.model.User;
-import lombok.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
-public class SupportContactRequestDto {
 
-    private int idSupportContact;
-    private String firstName;
-    private String lastName;
-    private String email;
-    private String subject;
-    private String description;
-    private User user;
-
+/** El nombre y el email salen de la sesión. */
+public record SupportContactRequestDto(
+        @NotBlank(message = "Escribí un asunto") @Size(max = 120, message = "Usá hasta 120 caracteres") String subject,
+        @NotBlank(message = "Escribí tu mensaje") @Size(max = 2000, message = "Usá hasta 2000 caracteres") String description) {
 }

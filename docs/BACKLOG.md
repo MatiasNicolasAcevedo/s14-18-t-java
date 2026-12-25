@@ -6,10 +6,10 @@
 - T-001 · S · Lint del front en verde → [tarea](tasks/T-001-fix-client-lint-errors.md)
 - T-018 · S · Plan de cierre y forma de trabajo → [tarea](tasks/T-018-portfolio-plan.md)
 - T-005 · M · Infraestructura de tests del back (incluye T-012) → [tarea](tasks/T-005-server-test-infra.md)
+- T-020 · L · Errores, validación y permisos del back → [tarea](tasks/T-020-server-errors-and-access.md)
 
 ## Cola
 ### Etapa 1 · Que funcione y sea segura
-2. T-020 · L · Errores, validación y permisos del back → [tarea](tasks/T-020-server-errors-and-access.md)
 3. T-007 · M · Secretos, CORS y mail por entorno (incluye T-016) → [tarea](tasks/T-007-server-security-config.md)
 4. T-019 · L · Poner al día la base del front → [tarea](tasks/T-019-client-foundation.md)
 5. T-021 · L · Spring Boot 4, Java 21 y Flyway → [tarea](tasks/T-021-server-upgrade.md)

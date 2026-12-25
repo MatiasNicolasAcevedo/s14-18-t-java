@@ -45,8 +45,9 @@ docker compose up -d --wait
 | `jwt/` | generación y filtro de JWT |
 | `config/` | Security, CORS, `PasswordEncoder` |
 | `controller/` | endpoints `/v1/api/*` |
-| `service/` | lógica (interfaz `IXService` + implementación) |
+| `service/` | lógica |
 | `repository/` | Spring Data JPA |
+| `exceptions/` | `ApiException` y formato único de errores |
 | `model/`, `dto/` | entidades y DTOs |
 | `utils/DataLoader.java` | seed al arrancar si no hay usuarios |
 

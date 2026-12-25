@@ -65,7 +65,7 @@ Persistí el avance en la tarea antes de cortar. Salida acotada: logs a archivo 
 | `docs/archive/` | histórico | **no leer** salvo que la tarea lo enlace |
 
 ## 8. Convenciones actuales (copiá el estilo de estos archivos)
-- Back: controller `controller/CommentController.java` · servicio `service/CommentService.java` (+ interfaz `ICommentService`) · DTO `dto/CommentResponseDto.java` · repositorio `repository/ICommentRepository.java`. Inyección con `@Autowired` en campo (estilo actual). Paquete base `com.awaregaming.AwareGaming`.
+- Back: controller `controller/CommentController.java` · servicio `service/CommentService.java` · DTO `dto/CommentRequestDto.java` · repositorio `repository/ICommentRepository.java`. Inyección por constructor. Paquete base `com.awaregaming.AwareGaming`.
 - Tests: referencias en `docs/TESTING.md` §3.
 - Front: componente `components/LoginForm/LoginForm.tsx` · servicio `services/user.services.ts` · hook `hooks/useUser.ts` · slice `store/users/slice.ts`. Tabs, comillas simples, alias `@/`.
 
@@ -80,6 +80,6 @@ Versiones mayores · esquema de datos/migraciones · seguridad y autenticación 
 - Los tests del back necesitan Docker corriendo (Testcontainers), no la base del compose.
 - El front arma `/auth/...` sin `/api` (roto hasta T-002): no "arregles" `VITE_API_URL`, se arregla en los services.
 - No hay lockfile del front hasta T-003: `npm install` puede resolver versiones distintas.
-- Errores del back hoy salen como 403/500 (no hay manejo global, T-009): no los tomes como bug de tu cambio.
+- Errores del back: `application/problem+json` con `code`; tabla en `docs/ARCHITECTURE.md`.
 - `mvnw` en Windows: `mvnw.cmd`. Los `.sh` necesitan Git Bash o WSL.
 - Nube: `dockerd` se arranca a mano; Docker Hub y Maven Central pueden dar 429. Ver [SETUP](docs/SETUP.md#nube).
