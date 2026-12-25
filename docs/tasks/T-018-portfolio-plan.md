@@ -1,5 +1,5 @@
 # T-018 · Plan de cierre y forma de trabajo
-- Estado: En revisión · Esfuerzo: S · Ejecuta: 🧠
+- Estado: Hecho (PR #3) · Esfuerzo: S · Ejecuta: 🧠
 - Rama: `docs/T-018-portfolio-plan` · Depende de: nada
 - Título del PR: `docs: plan portfolio closeout and streamline agent workflow`
 

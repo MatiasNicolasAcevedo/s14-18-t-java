@@ -2,7 +2,7 @@
 _Actualizado: 2026-12-25 · T-007_
 
 ## En una línea
-Auditado y con plan hasta v1.0.0. El login de la interfaz está roto y hay fallas de seguridad graves: son las primeras tareas.
+Auditado y con plan hasta v1.0.0. El back ya es seguro y está probado; falta arreglar el login de la interfaz (T-019).
 
 ## Salud
 | Control | Estado | Nota |

@@ -1,5 +1,5 @@
 # T-020 · Errores, validación y permisos del back
-- Estado: En revisión · Esfuerzo: L · Ejecuta: 🧠
+- Estado: Hecho (PR #6) · Esfuerzo: L · Ejecuta: 🧠
 - Rama: `fix/T-020-server-errors-and-access` · Depende de: T-005
 - Título del PR: `fix(server): enforce ownership, validate input and return proper errors`
 
