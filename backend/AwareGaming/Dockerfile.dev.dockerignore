@@ -1,6 +1,6 @@
-# Contexto de Dockerfile.dev: sin builds viejos ni configuración real
+# Fuera de la imagen: builds viejos y configuración real
 target/
 .idea/
 *.iml
 .env
-src/main/resources/env.properties
+**/env.properties

@@ -1,5 +1,5 @@
 # T-001 · Dejar el lint del front en verde
-- Estado: En revisión · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
+- Estado: Hecho (PR #5) · Prioridad: P0 · Esfuerzo: S · Ejecuta: 🤖 agente gratuito
 - Fase: P0 Estabilizar
 - Rama: `fix/T-001-client-lint-errors` (crearla desde `main` actualizado antes del primer commit) · Depende de: — · Spec/ADR: —
 - Revisa: 🤖 agente gratuito (chat nuevo)

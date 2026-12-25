@@ -44,7 +44,7 @@ Persistí el avance en la tarea antes de cortar. Salida acotada: logs a archivo 
 
 ## 6. Configuración
 - **Regla:** todo archivo con valores por entorno tiene su `.example` commiteado; el real está en `.gitignore`.
-- Back: `backend/AwareGaming/src/main/resources/env.properties.example` → copiar a `…/resources/env.properties` (classpath, no la raíz del módulo).
+- Back: `backend/AwareGaming/env.properties.example` → copiar a `env.properties` en la misma carpeta (fuera de `src/`, no entra en el jar).
 - Front: `frontend/.env.local.example` → `frontend/.env.local`.
 - Al agregar o renombrar una variable, en el mismo PR: `.example` (con comentario), `docker-compose.yml`, `docs/SETUP.md` y README si cambia el paso a paso. Valores de ejemplo inventados y válidos para local.
 - Nunca leas ni commitees los archivos reales (`env.properties`, `.env.local`).
@@ -76,7 +76,7 @@ Ramas `<tipo>/T-NNN-slug` desde `main` actualizado · Conventional Commits en in
 Versiones mayores · esquema de datos/migraciones · seguridad y autenticación · deploy, Dockerfile de prod y CI · secretos y configuración de producción · borrar, saltear o debilitar tests o bajar umbrales · commitear a `main` · mergear sin revisión independiente aprobada · trabajo "de paso" (va al Backlog).
 
 ## 11. Gotchas
-- `env.properties` va en `src/main/resources/`; si falta, el back intenta MySQL y falla con `Communications link failure`.
+- Sin `backend/AwareGaming/env.properties` el back no arranca: `Could not resolve placeholder 'JWT_SECRET'`.
 - Los tests del back necesitan Docker corriendo (Testcontainers), no la base del compose.
 - El front arma `/auth/...` sin `/api` (roto hasta T-002): no "arregles" `VITE_API_URL`, se arregla en los services.
 - No hay lockfile del front hasta T-003: `npm install` puede resolver versiones distintas.

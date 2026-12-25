@@ -1,0 +1,6 @@
+# Fuera de la imagen: builds viejos y configuración real
+target/
+.idea/
+*.iml
+.env
+**/env.properties

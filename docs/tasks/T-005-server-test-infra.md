@@ -1,5 +1,5 @@
 # T-005 · Infraestructura de tests del back (JaCoCo, Testcontainers, referencias)
-- Estado: En revisión · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
+- Estado: Hecho (PR #4) · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `test/T-005-server-test-infra` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-018 · Spec/ADR: crea `docs/adr/0001-testcontainers-over-h2.md`
 - Título del PR: `test(server): add test infrastructure with testcontainers and jacoco`

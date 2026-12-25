@@ -20,7 +20,7 @@ mkdir -p "$LOGS"
 copy_if_missing() {
   if [ ! -f "$2" ]; then cp "$1" "$2"; echo "· Copiado ${1#"$ROOT"/} -> ${2#"$ROOT"/}"; fi
 }
-copy_if_missing "$SERVER_DIR/src/main/resources/env.properties.example" "$SERVER_DIR/src/main/resources/env.properties"
+copy_if_missing "$SERVER_DIR/env.properties.example" "$SERVER_DIR/env.properties"
 copy_if_missing "$CLIENT_DIR/.env.local.example" "$CLIENT_DIR/.env.local"
 
 wait_http() { # url, segundos, nombre

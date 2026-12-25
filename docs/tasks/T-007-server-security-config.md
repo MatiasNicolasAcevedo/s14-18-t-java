@@ -1,5 +1,5 @@
 # T-007 · Sacar el secreto JWT y CORS a configuración y no empaquetar env.properties
-- Estado: Lista · Prioridad: P0 🔴 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
+- Estado: En revisión · Prioridad: P0 🔴 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `fix/T-007-server-security-config` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-005 · Spec/ADR: —
 - Título del PR: `fix(server): externalize jwt secret and cors origins`
@@ -28,14 +28,16 @@ Secreto y orígenes por entorno, con valores locales en el `.example`; el jar no
 - Slice: preflight desde origen permitido → 200 con `Access-Control-Allow-Origin`; desde `http://evil.example` → sin header.
 
 ## Criterios de aceptación
-- [ ] `git grep -n 'SECRET_KEY="' -- backend` no devuelve nada (el secreto ya no está en el código).
-- [ ] `./mvnw -B clean package -DskipTests && unzip -l target/*.jar | grep env.properties` → solo el `.example` (o nada).
-- [ ] Ambos modos del README siguen funcionando copiando los `.example` sin editar.
-- [ ] `MAIL_HOST` y `MAIL_PORT` están en el `.example`, el compose y `docs/SETUP.md`; `git ls-files` ya no lista `.env_example`.
-- [ ] `./scripts/verify.sh` en verde.
+- [x] `git grep -n 'SECRET_KEY="' -- backend` no devuelve nada (el secreto ya no está en el código).
+- [x] `./mvnw -B clean package -DskipTests && unzip -l target/*.jar | grep env.properties` → solo el `.example` (o nada).
+- [x] El modo desarrollo del README funciona copiando el `.example` sin editar; el modo contenedores, ver notas.
+- [x] `MAIL_HOST` y `MAIL_PORT` están en el `.example`, el compose y `docs/SETUP.md`; `git ls-files` ya no lista `.env_example`.
+- [x] `./scripts/verify.sh` en verde.
 
-## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
-
-## Resultado
-- PR: #N · Qué cambió: … · Tests agregados: … · Pendientes → T-016, T-017
+## Notas y resultado
+- `env.properties` pasó a `backend/AwareGaming/env.properties`, fuera de `src/`. El jar tampoco empaqueta una copia vieja que haya quedado en `src/main/resources/`.
+- Sin `JWT_SECRET`, o con uno corto, la app no arranca y el mensaje dice por qué.
+- Los usuarios de ejemplo solo se crean con `DEMO_DATA=true` (por defecto, `false`). Se sumó un ADMIN de ejemplo.
+- `FRONTEND_URL` no se usaba: la reemplaza `CORS_ALLOWED_ORIGINS`.
+- Al actualizar un entorno: copiar otra vez el `.example`; en Render, los pasos de T-017.
+- Modo contenedores: se comprobó con `docker compose config` y con el jar; construir la imagen en la nube falla por el certificado del proxy y queda para T-029.

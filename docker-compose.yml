@@ -2,7 +2,7 @@
 #   Solo la base:       docker compose up -d --wait
 #   Todo (db+back+front): docker compose --profile app up -d --build --wait
 #   Apagar y borrar datos: docker compose --profile app down -v
-# Credenciales SOLO para local, iguales a backend/AwareGaming/src/main/resources/env.properties.example
+# Credenciales SOLO para local, iguales a backend/AwareGaming/env.properties.example
 name: aware-gaming
 
 services:
@@ -38,9 +38,14 @@ services:
       DB_PASSWORD: aware_local_bca22f81
       DB_DRIVER_CLASS_NAME: org.postgresql.Driver
       DB_DIALECT: PostgreSQLDialect
+      JWT_SECRET: 9P8dXJinSZiFes3Sk51QrgUUoP+KmAz+75xe7H8kT7LuXM1QpAL/p08WNJC/ZK7g
+      JWT_EXPIRATION_MINUTES: 120
+      CORS_ALLOWED_ORIGINS: http://localhost:5173
+      DEMO_DATA: "true"
+      MAIL_HOST: smtp.gmail.com
+      MAIL_PORT: 587
       MAIL_USERNAME: support@awaregaming.local
       MAIL_PASSWORD: not-a-real-password
-      FRONTEND_URL: http://localhost:5173
     ports:
       - "8080:8080"
     healthcheck:

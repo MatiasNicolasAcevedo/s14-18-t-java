@@ -38,5 +38,5 @@ build/
 ### Harness y configuración local (ver AGENTS.md → Configuración) ###
 .verify-logs/
 .dev-logs/
-backend/AwareGaming/src/main/resources/env.properties
+backend/AwareGaming/**/env.properties
 frontend/.env.local

@@ -11,6 +11,7 @@ Boot 3.2 no tiene soporte y el esquema se modifica solo al arrancar.
 - Flyway con el esquema actual como V1 y `ddl-auto=validate`.
 - Actuator health para compose y despliegue.
 - Bloqueo de fila al cambiar créditos.
+- De la revisión de T-020: un texto de solo espacios Unicode da 400 y no 500; un carácter nulo da 400 y no 409; la contraseña se limita a 72 bytes, no a 72 caracteres; `POST /support` entra en la matriz de permisos.
 
 ## No incluye
 - Funciones nuevas.

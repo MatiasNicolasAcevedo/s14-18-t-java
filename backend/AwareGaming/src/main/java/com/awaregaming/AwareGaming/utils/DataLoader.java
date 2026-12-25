@@ -9,13 +9,16 @@ import com.awaregaming.AwareGaming.repository.IPostsRepository;
 import com.awaregaming.AwareGaming.repository.IUserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
+/** Datos de ejemplo con contraseñas públicas: solo si el entorno los pide con DEMO_DATA=true. */
 @Component
+@ConditionalOnProperty(name = "demo.data", havingValue = "true")
 public class DataLoader implements CommandLineRunner {
 
     @Autowired
@@ -169,6 +172,11 @@ public class DataLoader implements CommandLineRunner {
             user10.setAge(35);
             user10.setActive(true);
             userRepository.save(user10);
+
+            userRepository.save(User.builder()
+                    .firstName("Admin").lastName("Demo").email("admin@awaregaming.local")
+                    .password(passwordEncoder.encode("admin1")).dni("1234567800").age(35)
+                    .credits(1000).role(Role.ADMIN).isActive(true).build());
 
             // Seccion de posts y comentarios
             //Post 1

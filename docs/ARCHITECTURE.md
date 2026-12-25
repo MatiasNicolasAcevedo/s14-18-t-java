@@ -50,7 +50,7 @@ sequenceDiagram
   FE->>A: GET /v1/api/user (Bearer) → perfil
 ```
 
-Stateless, sin refresh token. En cada pedido se vuelve a leer el usuario: una cuenta desactivada pierde el acceso aunque su token siga vigente. Las reglas por rol y por dueño están en `@PreAuthorize` (usuarios, juegos, listados completos) y en `service/OwnerCheck` (publicaciones y comentarios). Secreto JWT en el código (T-007).
+Stateless, sin refresh token. En cada pedido se vuelve a leer el usuario: una cuenta desactivada pierde el acceso aunque su token siga vigente. Las reglas por rol y por dueño están en `@PreAuthorize` (usuarios, juegos, listados completos) y en `service/OwnerCheck` (publicaciones y comentarios). El secreto y la duración del token salen del entorno.
 
 ## Modelo de datos
 
@@ -112,7 +112,6 @@ Contrato: OpenAPI en `/v3/api-docs`, UI en `/swagger-ui/index.html`.
 
 ## Arquitectura objetivo
 
-- Configuración 100 % por entorno: secreto JWT, CORS, SMTP (T-007).
 - Migraciones con Flyway en lugar de `ddl-auto=update` (T-021).
 - Spring Boot 4 y Java 21 (T-021); front con versiones vigentes (T-019).
 - ADRs en `docs/adr/` (plantilla en `docs/agents/templates/adr.md`): [0001](adr/0001-testcontainers-over-h2.md), Testcontainers en lugar de H2.
