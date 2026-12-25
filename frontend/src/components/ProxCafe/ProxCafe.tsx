@@ -1,9 +1,9 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 export const ProxCafe = () => {
 	return (
 		<div>
-			<div className='flex flex-col justify-center items-center p-8 space-y-4 flex-shrink-0 w-full h-[241px] rounded-[17px] border border-base-base  bg-[#0c959526] backdrop-blur-md	'>
+			<div className='flex flex-col justify-center items-center p-8 space-y-4 shrink-0 w-full h-[241px] rounded-[17px] border   bg-[#0c959526] backdrop-blur-md	'>
 				<div>
 					<p className=' text-gray-900 font-semibold text-lg'>
 						Próximo Café virtual:

@@ -2,12 +2,15 @@
 
 Solo lo específico del front. Lo general está en el [AGENTS.md raíz](../AGENTS.md).
 
-- Todo comando se corre desde `frontend/`. Gate de esta parte: `../scripts/verify.sh --client` (lint + build; tests cuando exista T-019).
+- Todo comando se corre desde `frontend/`. Gate de esta parte: `../scripts/verify.sh --client` (lint, build, tests y cobertura).
 - Estilo: Prettier con tabs, comillas simples, `singleAttributePerLine` (`.prettierrc`). Alias `@/` → `src/`.
-- Llamadas a la API solo en `src/services/*.services.ts` con `fetch` y `config.apiUrl`; los componentes usan hooks (`src/hooks/`). Seguí `services/user.services.ts` + `hooks/useUser.ts`.
-- La base URL sale de `VITE_API_URL` (`src/config/index.ts`). Nunca hardcodees URLs del back.
-- Estado global con Redux Toolkit (`src/store/*/slice.ts`); token en `localStorage` (`store/token/slice.ts`).
-- Notificaciones con `react-toastify` (`toast.promise`, `toast.error`).
-- Estilos con Tailwind + DaisyUI; imágenes remotas en Cloudinary. No agregues librerías de UI nuevas sin tarea.
-- Archivos caros: `pages/RoulletePage.tsx` (669 líneas), `components/MenuIcon/MenuIcon.tsx` (SVG). Leé por rangos.
+- La API se llama solo desde `src/services/api.ts` (RTK Query): agregá ahí el endpoint y usá su hook. El token, los errores (`ApiError`) y la sesión vencida ya están resueltos en `baseQuery`.
+- Un error de la API se muestra con `message` y, si trae `fields`, al lado de cada campo (`components/Field`).
+- La base URL sale de `VITE_API_URL`. Nunca hardcodees URLs del back.
+- Redux guarda la sesión y el estado de la ruleta; los datos del servidor viven en la caché de RTK Query.
+- Rutas en `src/routes/AppRoutes.tsx`; `RequireSession` y `GuestOnly` deciden quién entra.
+- Tests: `renderApp(ruta, { token })` y MSW (`src/test/`). Un pedido sin respuesta preparada hace fallar el test.
+- Notificaciones con `react-toastify` (`toast.success`, `toast.error`).
+- Estilos con Tailwind 4 (tema en `src/index.css`); imágenes remotas en Cloudinary. No agregues librerías de UI nuevas sin tarea.
+- Archivos caros: `pages/RoulletePage.tsx` (669 líneas). Leé por rangos.
 - Cambios de UI: capturas a 375 y 1280 px en el PR.

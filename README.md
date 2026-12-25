@@ -35,7 +35,7 @@ Diseño en [Figma](https://www.figma.com/design/ynNFMZSNhqUll7grrDczVd/casino-ga
 | Parte | Tecnologías |
 |---|---|
 | Backend (`backend/AwareGaming`) | Java 17 (compila y corre con JDK 21), Spring Boot 3.2.4, Spring Security + JWT (jjwt 0.11), JPA/Hibernate, PostgreSQL, springdoc (Swagger), Maven Wrapper |
-| Frontend (`frontend`) | React 18, TypeScript, Vite 5, React Router 6, Redux Toolkit, Tailwind CSS 3 + DaisyUI, Recharts |
+| Frontend (`frontend`) | React 19, TypeScript 6, Vite 8, React Router 8, Redux Toolkit con RTK Query, Tailwind CSS 4, Recharts, Vitest + Testing Library + MSW |
 | Infra | Docker Compose (PostgreSQL 16, back y front), deploy original en Render + Firebase Hosting |
 
 Arquitectura, modelo de datos y endpoints: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -99,7 +99,7 @@ docker compose --profile app up -d --build --wait
    - Swagger: <http://localhost:8080/swagger-ui/index.html>
    - Usuario de prueba (seed): `monicavelarde@gmail.com` / `user1`
 
-   ⚠️ **Hoy el login desde la UI falla** (la UI llama a `/v1/auth/login`, que no existe): ver [T-002](docs/tasks/T-002-fix-client-auth-endpoints.md). El login por API funciona:
+   El login por API también se puede probar solo:
 
 ```bash
 curl -s -X POST http://localhost:8080/v1/api/auth/login -H 'Content-Type: application/json' -d '{"email":"monicavelarde@gmail.com","password":"user1"}'
@@ -166,7 +166,7 @@ curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/v3/api-docs
 5. **Levantar el front** (en otra terminal, desde `frontend`):
 
 ```bash
-npm install
+npm ci
 ```
 
 ```bash
@@ -175,7 +175,7 @@ npm run dev
 
 **Resultado esperado:** `Local: http://localhost:5173/`. Abrila: la landing carga y las llamadas van a `http://localhost:8080/v1` (lo define `frontend/.env.local`).
 
-6. **Iniciar sesión** con `monicavelarde@gmail.com` / `user1`. ⚠️ Hoy falla: ver [T-002](docs/tasks/T-002-fix-client-auth-endpoints.md) (usá el `curl` de la opción A para comprobar el back).
+6. **Iniciar sesión** con `monicavelarde@gmail.com` / `user1`.
 
 7. **Verificar todo** (desde la raíz):
 
@@ -183,7 +183,7 @@ npm run dev
 ./scripts/verify.sh
 ```
 
-**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (83) ✅ cobertura [JDK 21] · client: ✅ lint ✅ build`.
+**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (83) ✅ cobertura [JDK 21] · client: ✅ lint ✅ build ✅ tests (21) ✅ cobertura`.
 
 8. **Apagar y limpiar:** `Ctrl+C` en las terminales del back y del front, y desde la raíz:
 
@@ -206,7 +206,6 @@ docker compose down -v
 | `Communications link failure` (MySQL) o `Connection refused` | falta `env.properties` (usa el default MySQL) o la base no está levantada | copiar el `.example` a `backend/AwareGaming/env.properties` y `docker compose up -d --wait` |
 | `Could not resolve placeholder 'JWT_SECRET'` (o `'MAIL_USERNAME'`) | falta `env.properties`, está en la ruta anterior (`src/main/resources/`) o es de antes de T-007 | copiar otra vez el `.example`: va en `backend/AwareGaming/env.properties` |
 | `Bind for 0.0.0.0:5432 failed: port is already allocated` | hay otro PostgreSQL local | apagarlo o cambiar el puerto publicado (ver [SETUP](docs/SETUP.md#puertos)) |
-| Login desde la UI responde 403 | rutas de auth del front desactualizadas | [T-002](docs/tasks/T-002-fix-client-auth-endpoints.md) |
 | El front llama a Render/otra URL | `VITE_API_URL` viejo o falta `.env.local` | copiar el `.example` y reiniciar `npm run dev` |
 | Login con usuario demo falla justo al arrancar | el seed todavía no terminó | esperar a `Started AwareGamingApplication` |
 | `release version 17 not supported` | JDK menor a 17 | usar JDK 21 (`sdk env install`) |
@@ -215,7 +214,7 @@ Verificado el 2026-10-10 en Ubuntu 24.04 con Java 21.0.12, Node 22.22 y 24.21, D
 
 ## Tests y calidad
 
-`./scripts/verify.sh` (o `--server` / `--client`) compila con `clean`, corre lint y tests y deja el detalle en `.verify-logs/`. Los tests del back usan una PostgreSQL descartable y solo necesitan Docker corriendo; el front todavía no tiene. La estrategia y el plan están en [docs/TESTING.md](docs/TESTING.md).
+`./scripts/verify.sh` (o `--server` / `--client`) compila con `clean`, corre lint y tests y deja el detalle en `.verify-logs/`. Los tests del back usan una PostgreSQL descartable y solo necesitan Docker corriendo; los del front simulan la API. La estrategia y el plan están en [docs/TESTING.md](docs/TESTING.md).
 
 ## Cómo se trabaja
 

@@ -6,11 +6,7 @@ interface CardLanding {
 	img: string;
 }
 
-interface CardLandingList {
-	cards: CardLanding[];
-}
-
-export const ViewLanding4: React.FC<CardLandingList> = () => {
+export const ViewLanding4 = () => {
 	const cards: CardLanding[] = [
 		{
 			title: 'Slot Care',

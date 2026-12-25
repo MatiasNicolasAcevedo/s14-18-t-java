@@ -75,11 +75,10 @@ verify_client() {
   ensure_config "$CLIENT_DIR/.env.local.example" "$CLIENT_DIR/.env.local"
   echo "· Frontend: Node $(node -v 2>/dev/null || echo '?')"
 
-  if [ ! -d "$CLIENT_DIR/node_modules" ]; then
-    echo "· Instalando dependencias…"
-    local install="npm install --no-audit --no-fund"
-    [ -f "$CLIENT_DIR/package-lock.json" ] && install="npm ci --no-audit --no-fund"
-    if ! (cd "$CLIENT_DIR" && $install) >"$LOGS/client-install.log" 2>&1; then
+  # npm deja una copia del lockfile en node_modules: si el del repo es más nuevo, hay que reinstalar
+  if [ ! "$CLIENT_DIR/node_modules/.package-lock.json" -nt "$CLIENT_DIR/package-lock.json" ]; then
+    echo "· npm ci…"
+    if ! (cd "$CLIENT_DIR" && npm ci --no-audit --no-fund) >"$LOGS/client-install.log" 2>&1; then
       FAILED=1; SUMMARY+=("$s ❌ install (ver .verify-logs/client-install.log)"); return
     fi
   fi
@@ -103,16 +102,16 @@ verify_client() {
     grep -m5 -E 'error' "$LOGS/client-build.log" | sed 's/^/  /'
   fi
 
-  # Todavía no hay infraestructura de tests de front (T-019)
-  if grep -q '"test"' "$CLIENT_DIR/package.json"; then
-    echo "· npm test…"
-    if (cd "$CLIENT_DIR" && npm test -- --run) >"$LOGS/client-test.log" 2>&1; then
-      s="$s ✅ tests"
-    else
-      FAILED=1; s="$s ❌ tests (ver .verify-logs/client-test.log)"
-    fi
+  echo "· Tests con cobertura…"
+  local log="$LOGS/client-test.log" n
+  if (cd "$CLIENT_DIR" && NO_COLOR=1 npm run test:coverage) >"$log" 2>&1; then
+    n=$(grep -Eo 'Tests +[0-9]+ passed' "$log" | grep -Eo '[0-9]+')
+    s="$s ✅ tests (${n:-?}) ✅ cobertura"
+  elif grep -q 'does not meet' "$log"; then
+    FAILED=1; s="$s ❌ cobertura (ver .verify-logs/client-test.log)"
   else
-    s="$s ⚪ tests (no hay: T-019)"
+    FAILED=1; s="$s ❌ tests (ver .verify-logs/client-test.log)"
+    grep -m5 'FAIL' "$log" | sed 's/^/  /'
   fi
   SUMMARY+=("$s")
 }

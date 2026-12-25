@@ -1,5 +1,5 @@
 # T-007 · Sacar el secreto JWT y CORS a configuración y no empaquetar env.properties
-- Estado: En revisión · Prioridad: P0 🔴 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
+- Estado: Hecho (PR #7) · Prioridad: P0 🔴 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `fix/T-007-server-security-config` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-005 · Spec/ADR: —
 - Título del PR: `fix(server): externalize jwt secret and cors origins`

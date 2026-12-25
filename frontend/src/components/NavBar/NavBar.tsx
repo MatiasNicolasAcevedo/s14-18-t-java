@@ -1,28 +1,28 @@
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router';
 
 export function NavBar() {
 	return (
-		<div className='w-full bg-teal-600 bg-opacity-20 border border-zinc-500 backdrop-blur-xl sticky top-0 left-0'>
+		<div className='w-full bg-teal-600/20 border border-zinc-500 backdrop-blur-xl sticky top-0 left-0'>
 			<nav className='container mx-auto p-4 flex justify-between items-center relative top-0'>
 				{/* Links a la izquierda */}
 				<div className='w-96 h-6 justify-start items-center gap-8 inline-flex'>
 					<div className='flex-col justify-center items-start inline-flex'>
-						<div className="text-center text-gray-900 text-base font-normal font-['Nunito'] leading-normal">
+						<div className='text-center text-gray-900 text-base font-normal font-Nunito leading-normal'>
 							Home
 						</div>
 					</div>
 					<div className='flex-col justify-center items-start inline-flex'>
-						<div className="text-center text-gray-900 text-base font-normal font-['Nunito'] leading-normal">
+						<div className='text-center text-gray-900 text-base font-normal font-Nunito leading-normal'>
 							<Link to='dashboard/foro'>Foro</Link>
 						</div>
 					</div>
 					<div className='flex-col justify-center items-start inline-flex'>
-						<div className="text-center text-gray-900 text-base font-normal font-['Nunito'] leading-normal">
+						<div className='text-center text-gray-900 text-base font-normal font-Nunito leading-normal'>
 							<Link to='#juegos'>Juegos</Link>
 						</div>
 					</div>
 					<div className='flex-col justify-center items-start inline-flex'>
-						<div className="text-center text-gray-900 text-base font-normal font-['Nunito'] leading-normal">
+						<div className='text-center text-gray-900 text-base font-normal font-Nunito leading-normal'>
 							<Link to='#contacto/foro'>Contacto</Link>
 						</div>
 					</div>
@@ -30,7 +30,7 @@ export function NavBar() {
 				</div>
 
 				{/* Logo en el centro */}
-				<div className='flex flex-shrink-0 items-center'>
+				<div className='flex shrink-0 items-center'>
 					<img
 						className=' h-16 w-36'
 						src='https://res.cloudinary.com/dnxjwcku6/image/upload/v1713282432/Group_1000004231logo-min_fvzzlq.png'
@@ -45,7 +45,7 @@ export function NavBar() {
 							<Link to={'/login'}>Iniciar sesión</Link>
 						</div>
 					</div>
-					<div className="text-black text-sm font-normal font-['Nunito'] leading-tight">
+					<div className='text-black text-sm font-normal font-Nunito leading-tight'>
 						<Link to='/register'>Registrarse</Link>
 					</div>
 				</div>

@@ -1,13 +1,19 @@
-import { Link, useNavigate } from 'react-router-dom';
-import { useRoullete, useUser } from '@/hooks';
+import type { MouseEvent } from 'react';
+import { Link } from 'react-router';
+import { useRoullete } from '@/hooks/useRoullete';
+import { useGetProfileQuery } from '@/services/api';
 
 export function RoulletePage() {
-	const navigate = useNavigate();
-	const { roullete, setBetType, setBetAmount, bet, resetRoullete } =
-		useRoullete();
-	const { user } = useUser();
-
-	const { credits } = user;
+	const {
+		roullete,
+		isLoading,
+		setBetType,
+		setBetAmount,
+		bet,
+		resetRoullete,
+		leave,
+	} = useRoullete();
+	const { data: user } = useGetProfileQuery();
 
 	const {
 		selectedBetType,
@@ -19,16 +25,14 @@ export function RoulletePage() {
 	} = roullete;
 
 	const handlerOnClickSelectBetType = (
-		event: React.MouseEvent<HTMLButtonElement>,
+		event: MouseEvent<HTMLButtonElement>,
 	) => {
 		const span = event.target as HTMLSpanElement;
 		const betType = span.textContent as string;
 		setBetType(betType);
 	};
 
-	const handlerOnClickSelectMont = (
-		event: React.MouseEvent<HTMLButtonElement>,
-	) => {
+	const handlerOnClickSelectMont = (event: MouseEvent<HTMLButtonElement>) => {
 		const span = event.target as HTMLSpanElement;
 		const betAmount = span.textContent as string;
 		setBetAmount(betAmount);
@@ -38,10 +42,7 @@ export function RoulletePage() {
 
 	const handlerOnClickNewBet = () => resetRoullete();
 
-	const handlerOnClickOut = () => {
-		resetRoullete();
-		navigate('/dashboard/profile');
-	};
+	const handlerOnClickOut = () => leave();
 
 	return (
 		<div className='w-full flex justify-between relative bg-transparent px-10'>
@@ -500,13 +501,13 @@ export function RoulletePage() {
 					</section>
 					<section className='mt-28'>
 						<div className='flex flex-col w-[450px] gap-32'>
-							<div className='px-16 py-6 bg-teal-600 bg-opacity-30 rounded-2xl backdrop-blur-xl flex-col justify-center items-center gap-2.5 flex ml-14 mr-20'>
+							<div className='px-16 py-6 bg-teal-600/30 rounded-2xl backdrop-blur-xl flex-col justify-center items-center gap-2.5 flex ml-14 mr-20'>
 								<div className='pb-2 flex-col justify-center items-center gap-2 flex'>
 									<div className='text-gray-800 text-3xl font-normal'>
 										Tienes:
 									</div>
 									<div className='text-fuchsia-700 text-6xl font-black'>
-										{credits}
+										{user?.credits}
 									</div>
 									<div className='text-gray-800 text-xl font-normal'>
 										créditos
@@ -557,7 +558,7 @@ export function RoulletePage() {
 											onClick={handlerOnClickBet}
 											className='text-gray-800 text-lg font-normal leading-tight disabled:opacity-50'
 											disabled={
-												selectedBetType && selectedBetAmount ? false : true
+												isLoading || !selectedBetType || !selectedBetAmount
 											}
 										>
 											Apostar
@@ -572,7 +573,7 @@ export function RoulletePage() {
 			{result === 'WIN' && (
 				<section className='flex flex-col justify-center items-center gap-8 w-full h-full mt-10'>
 					<h2 className='text-gray-800 text-8xl font-normal'>Has ganado!</h2>
-					<div className='px-8 py-4 bg-teal-600 bg-opacity-30 rounded-2xl border border-gray-200 backdrop-blur-xl flex-col justify-center items-center gap-3 inline-flex'>
+					<div className='px-8 py-4 bg-teal-600/30 rounded-2xl border border-gray-200 backdrop-blur-xl flex-col justify-center items-center gap-3 inline-flex'>
 						<div className='py-5 flex-col justify-center items-center gap-5 flex'>
 							<div className='text-gray-800 text-3xl font-normal'>
 								El número ganador es
@@ -619,7 +620,7 @@ export function RoulletePage() {
 					<p className='text-black text-lg font-normal'>
 						Pero no te desanimes.. Y recuerda que estás aquí para divertirte!
 					</p>
-					<div className='px-14 py-4 bg-teal-600 bg-opacity-30 rounded-2xl border border-gray-200 backdrop-blur-xl flex-col justify-center items-center gap-7 inline-flex'>
+					<div className='px-14 py-4 bg-teal-600/30 rounded-2xl border border-gray-200 backdrop-blur-xl flex-col justify-center items-center gap-7 inline-flex'>
 						<div className='py-5 flex-col justify-center items-center gap-5 flex'>
 							<p className='text-gray-800 text-3xl font-normal'>
 								El número ganador es
@@ -631,7 +632,7 @@ export function RoulletePage() {
 								{numberColor}
 							</p>
 							<p className='text-gray-800 text-base font-normal'>
-								Tienes {credits} créditos restantes.
+								Tienes {user?.credits} créditos restantes.
 							</p>
 						</div>
 						<div className='self-stretch justify-center items-center gap-7 inline-flex'>
@@ -661,7 +662,7 @@ export function RoulletePage() {
 					src='https://res.cloudinary.com/dnxjwcku6/image/upload/v1713577039/Group_1000004308-min_ftaak5.png'
 				/>
 				<p className='text-black text-xl font-medium leading-tight'>
-					{credits}
+					{user?.credits}
 				</p>
 			</section>
 		</div>

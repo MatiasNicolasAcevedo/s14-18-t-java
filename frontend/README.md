@@ -10,10 +10,10 @@ SPA en React 18 + TypeScript + Vite 5. Para levantar todo el proyecto, ver el [R
 cp .env.local.example .env.local
 ```
 
-2. Instalar dependencias (Node 24 de `.nvmrc`; hoy no hay lockfile, ver [T-003](../docs/tasks/T-003-commit-client-lockfile.md)):
+2. Instalar dependencias (Node 24 de `.nvmrc`):
 
 ```bash
-npm install
+npm ci
 ```
 
 3. Correr en modo desarrollo (necesita el back en `localhost:8080`):
@@ -32,7 +32,7 @@ npm run dev
 | Build de producción (`tsc` + Vite) | `npm run build` |
 | Lint | `npm run lint` (⚠️ hoy falla: [T-001](../docs/tasks/T-001-fix-client-lint-errors.md)) |
 | Previsualizar el build | `npm run preview` |
-| Tests | todavía no hay ([T-011](../docs/tasks/T-011-client-test-infra.md)) |
+| Tests | `npm test` · con cobertura: `npm run test:coverage` |
 | Gate completo | `../scripts/verify.sh --client` |
 
 ## Estructura (`src/`)

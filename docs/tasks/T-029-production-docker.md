@@ -11,6 +11,7 @@ El Dockerfile de producción usa imágenes sin soporte y copia secretos.
 - Front servido por Nginx, con la API en el mismo origen.
 - Compose de producción con secretos por variable y sin valores por defecto.
 - Guía de despliegue.
+- De la revisión de T-007: detrás de un proxy TLS, el Swagger de la propia API recibe 403 por CORS (`server.forward-headers-strategy=framework`).
 
 ## No incluye
 - Desplegar.

@@ -1,6 +1,6 @@
 import { ProxCafe } from '@/components/ProxCafe/ProxCafe';
 import { ProxEven } from '@/components/ProxEven/ProxEven';
-import { Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router';
 
 const ForoMain: React.FC = () => {
 	return (

@@ -1,29 +1,27 @@
+import { Avatar } from '@/components/Avatar/Avatar';
 import TimeChart from '@/components/TimeChart/TimeChart';
 import { useState } from 'react';
-import EditProfileForm from '@/components/EditProfileForm/EditProfileForm';
-import { Link } from 'react-router-dom';
-import { useUser } from '@/hooks';
+import { EditProfileForm } from '@/components/EditProfileForm/EditProfileForm';
+import { Link } from 'react-router';
+import { useGetProfileQuery } from '@/services/api';
 
-const Profile: React.FC = () => {
+export const ProfilePage = () => {
 	const [showProfile2, setShowProfile2] = useState(false);
-	const { user } = useUser();
-
-	const { firstName, lastName, email, credits } = user;
+	const { data: user } = useGetProfileQuery();
 
 	const handlerOnClickShowProfile = () => setShowProfile2(!showProfile2);
 
+	if (!user) return null;
+	const { firstName, lastName, email, credits } = user;
+
 	return (
 		<>
-			<div className='w-1/3 space-x-1 space-y-2 h-full flex flex-col '>
-				<div className='w-full h-3/6 space-x-2 flex '>
+			<div className='flex w-full flex-col gap-3 xl:w-2/5'>
+				<div className='flex w-full gap-3 '>
 					<div className=' bg-[#0c959526] backdrop-blur-md flex flex-col  items-start p-8 justify-between w-1/2 rounded-[17px]'>
 						<div className='avatar online'>
 							<div className='w-20 h-20 rounded-full'>
-								<img
-									className='w-full h-full rounded-full object-cover'
-									alt='avatar'
-									src='https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg'
-								/>
+								<Avatar name={firstName} />
 							</div>
 						</div>
 						<div className='flex flex-col space-y-3 '>
@@ -31,7 +29,7 @@ const Profile: React.FC = () => {
 								<p className=' text-black  text-lg font-semibold leading-none '>
 									{firstName} {lastName}
 								</p>
-								<p className='opacity-40 text-gray-700 text-xs font-bold font-nunito leading-none'>
+								<p className='opacity-40 text-gray-700 text-xs font-bold font-Nunito leading-none'>
 									{email}
 								</p>
 							</div>
@@ -72,13 +70,13 @@ const Profile: React.FC = () => {
 					</div>
 				</div>
 
-				<div className='flex flex-col justify-around p-6 w-full h-2/3 bg-teal-600 bg-opacity-20 rounded-[20px] backdrop-blur-[30px]'>
+				<div className='flex flex-col justify-around p-6 w-full bg-teal-600/20 rounded-[20px] backdrop-blur-[30px]'>
 					<div className='flex justify-around'>
 						<div>
 							<span className="w-[200px] h-5 text-gray-700 text-xs font-medium font-['DM Sans'] leading-snug">
 								HORAS EN PANTALLA
 							</span>
-							<h2 className="text-gray-700 text-4xl font-bold font-['Nunito'] leading-[38.29px]">
+							<h2 className='text-gray-700 text-4xl font-bold font-Nunito leading-[38.29px]'>
 								2.55
 							</h2>
 						</div>
@@ -93,7 +91,7 @@ const Profile: React.FC = () => {
 								viewBox='0 0 17 17'
 								fill='none'
 							>
-								<g clip-path='url(#clip0_813_2174)'>
+								<g clipPath='url(#clip0_813_2174)'>
 									<rect
 										width='16.4108'
 										height='16.4108'
@@ -119,12 +117,12 @@ const Profile: React.FC = () => {
 						</div>
 					</div>
 
-					<div className='flex h-1/3 justify-center items-center'>
+					<div className='flex justify-center items-center'>
 						<TimeChart></TimeChart>
 					</div>
 				</div>
 
-				<div className='flex flex-col justify-end items-end p-8 space-y-4 rounded-[17px] border border-base-base-200 bg-blog-background bg-contain bg-no-repeat  bg-[#cadde0]  backdrop-blur-[15px]'>
+				<div className='flex flex-col justify-end items-end p-8 space-y-4 rounded-[17px] border  bg-blog-background bg-contain bg-no-repeat  bg-[#cadde0]  backdrop-blur-[15px]'>
 					<div className='w-auto space-y-2 flex'>
 						<div className='w-[194px] h-8 flex justify-start items-center gap-4 '>
 							<div className='flex flex-col justify-end gap-1 '>
@@ -135,7 +133,7 @@ const Profile: React.FC = () => {
 									type='button'
 									className='w-[68px] h-8 px-1 py-1.5 bg-gray-100 rounded-lg border border-gray-100 flex justify-center items-center   '
 								>
-									<span className='text-gray-800 text-sm font-bold font-nunito leading-tight'>
+									<span className='text-gray-800 text-sm font-bold font-Nunito leading-tight'>
 										Visitar
 									</span>
 								</button>
@@ -145,10 +143,15 @@ const Profile: React.FC = () => {
 				</div>
 			</div>
 
-			<div className='flex gap-3 space-y-2 w-2/3'>
-				{showProfile2 && <EditProfileForm toggleProfile={handlerOnClickShowProfile} />}
-				<div className={`space-y-1 ${showProfile2 ? 'w-1/2' : 'w-full'}`}>
-					<div className='flex items-start  p-8 space-y-4  w-full h-1/3 rounded-[17px]  bg-card-ruleta bg-contain  bg-right bg-no-repeat bg-custom-pink  backdrop-blur-[15px] '>
+			<div className='flex w-full flex-col gap-3 xl:w-3/5'>
+				{showProfile2 && (
+					<EditProfileForm
+						user={user}
+						onClose={handlerOnClickShowProfile}
+					/>
+				)}
+				<div className='flex flex-col gap-3'>
+					<div className='flex items-start  p-8 space-y-4  min-h-48 w-full rounded-[17px]  bg-card-ruleta bg-contain  bg-right bg-no-repeat bg-custom-pink  backdrop-blur-[15px] '>
 						<div className='flex w-full flex-col justify-end items-start p-8  rounded-[17px] '>
 							<h1 className='text-gray-700 text-[32px] font-black font-Nunito leading-loose'>
 								SPIN WISE
@@ -162,7 +165,7 @@ const Profile: React.FC = () => {
 						</div>
 					</div>
 
-					<div className='flex overflow-visible  flex-row justify-end items-start p-8 space-y-4  w-full h-1/3 rounded-[17px]  bg-transparent-bubble bg-no-repeat bg-contain bg-left bg-custom-purple backdrop-blur-[15px]'>
+					<div className='flex overflow-visible  flex-row justify-end items-start p-8 space-y-4  min-h-48 w-full rounded-[17px]  bg-transparent-bubble bg-no-repeat bg-contain bg-left bg-custom-purple backdrop-blur-[15px]'>
 						<img
 							className=' w-1/2 '
 							src='https://res.cloudinary.com/dnxjwcku6/image/upload/v1714012035/image_62dices_qufolc.svg'
@@ -175,7 +178,7 @@ const Profile: React.FC = () => {
 						</div>
 					</div>
 
-					<div className='flex  flex-row justify-start  items-start p-8 space-y-4  w-full h-1/3 rounded-[17px]  bg-card-roll bg-no-repeat bg-contain bg-right bg-custom-blue backdrop-blur-[15px]'>
+					<div className='flex  flex-row justify-start  items-start p-8 space-y-4  min-h-48 w-full rounded-[17px]  bg-card-roll bg-no-repeat bg-contain bg-right bg-custom-blue backdrop-blur-[15px]'>
 						<div className='flex justify-start w-3/4 p-4'>
 							<h1 className='text-gray-700 text-[32px] font-black font-Nunito leading-loose'>
 								PROXIMAMENTE SLOT CARE
@@ -187,5 +190,3 @@ const Profile: React.FC = () => {
 		</>
 	);
 };
-export default Profile;
-//

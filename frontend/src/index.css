@@ -1,15 +1,55 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+@import 'tailwindcss';
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@theme {
+	--breakpoint-lg: 1000px;
+	--breakpoint-xl: 1024px;
+	--breakpoint-2xl: 1500px;
+
+	--color-gray-400: #9ca3af;
+	--color-zinc-500: #838383;
+	--color-teal-600: #0c9595;
+	--color-custom-purple: #8d3da5;
+	--color-custom-pink: #f77fb9;
+	--color-custom-blue: #abb0eb;
+	--color-cool-gray-900: #111827;
+
+	--font-Nunito: 'Nunito', sans-serif;
+	--font-Inter: 'Inter', sans-serif;
+
+	--text-xs: 10px;
+	--text-xl: 32px;
+
+	--radius-50p: 50%;
+
+	--shadow-custom:
+		8px 8px 16px 0px rgba(107, 38, 128, 0.6), -2px -2px 16px 0px #d2b1db inset,
+		-4px -4px 10px 0px #8d3da5 inset;
+	--shadow-custom-inner: 1px 2px 7px 0px rgba(0, 0, 0, 0.25) inset;
+
+	--background-image-transparent-bubble: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1714011725/Group_1000004301_hnmyxi.svg');
+	--background-image-login-register: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713911965/Register-frame_ifhb5x.svg');
+	--background-image-roulette-dashboard: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713889478/ruleta-min_yiakyf.png');
+	--background-image-roulette-lose: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713889478/ruleta_PERDISTE-min_f5vww3.png');
+	--background-image-roulette-win: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713889478/ruleta_Ganaste-min_stmlpg.png');
+	--background-image-blog-background: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713744016/Frame_63-min_zcpmck.png');
+	--background-image-landing-1: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713486393/LANDING_14_6_-min_jiuh9i.png');
+	--background-image-landing-3: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713486825/LANDING_14_2_-min_imxvlz.png');
+	--background-image-landing-4: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713486621/LANDING_14-min_omw6b9.png');
+	--background-image-landing-5: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713487123/contacto_1_-min_u24ot9.png');
+	--background-image-card-roll: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713288751/Group_1000004326-min_weetqq.png');
+	--background-image-card-ruleta: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713281902/Group_1000004324-min_bzyrgg.png');
+	--background-image-aware-pattern: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1714005129/foro_3-min_bejggi.png');
+}
 
 html {
-  scroll-behavior: smooth;
+	scroll-behavior: smooth;
+}
+
+button:not(:disabled) {
+	cursor: pointer;
 }
 
 h1 {
-  -webkit-text-stroke-width: 1px;
-  -webkit-text-stroke-color: #FFF;
+	-webkit-text-stroke: 1px #fff;
 }

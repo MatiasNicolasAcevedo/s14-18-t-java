@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { Avatar } from '@/components/Avatar/Avatar';
+import { Link } from 'react-router';
 
 export const CardForo = () => {
 	return (
@@ -6,14 +7,11 @@ export const CardForo = () => {
 			<div className='bg-[#0c959526] backdrop-blur-[15px] h-[198px] rounded-2xl'>
 				<div className='flex justify-between '>
 					<div className='w-40 h-40 rounded-2xl shadow m-5'>
-						<img
-							className='w-40 h-40 left-0 top-0 object-cover rounded-2xl'
-							src='https://daisyui.com/images/stock/photo-1534528741775-53994a69daeb.jpg'
-						/>
+						<Avatar name='Comunidad' />
 					</div>
 					<div className='rounded-xl m-5 max-w-[500px] flex flex-col justify-between'>
 						<div className=' justify-start items-start gap-2 flex'>
-							<p className="grow shrink basis-0 text-gray-800 text-md font-bold font-['Nunito'] leading-8">
+							<p className='grow shrink basis-0 text-gray-800 text-md font-bold font-Nunito leading-8'>
 								El uso de videojuegos en adolescentes. Un problema de Salud
 								Pública
 							</p>

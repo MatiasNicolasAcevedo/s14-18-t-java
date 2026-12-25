@@ -6,7 +6,7 @@ const initialState: Roullete = {
 	selectedBetAmount: '',
 	selectedBetNumber: '',
 	result: '',
-	winningNumber: '',
+	winningNumber: null,
 	winningAmount: 0,
 	numberColor: '',
 };
@@ -33,12 +33,12 @@ export const roulleteSlice = createSlice({
 		},
 		setResult: (
 			state,
-			action: PayloadAction<{
-				result: Roullete['result'];
-				winningNumber: Roullete['winningNumber'];
-				winningAmount: Roullete['winningAmount'];
-				numberColor: Roullete['numberColor'];
-			}>,
+			action: PayloadAction<
+				Pick<
+					Roullete,
+					'result' | 'winningNumber' | 'winningAmount' | 'numberColor'
+				>
+			>,
 		) => {
 			const { payload } = action;
 			state.result = payload.result;
@@ -47,13 +47,9 @@ export const roulleteSlice = createSlice({
 			state.numberColor = payload.numberColor;
 			return state;
 		},
-		reset: state => {
-			state = initialState;
-			return state;
-		},
+		reset: () => initialState,
 	},
 });
 
-export default roulleteSlice.reducer;
 export const { setSelectedBetType, setSelectedBetAmount, setResult, reset } =
 	roulleteSlice.actions;
