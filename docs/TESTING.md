@@ -50,4 +50,4 @@ Sin H2: ver [ADR 0001](adr/0001-testcontainers-over-h2.md). Los tests del back n
 | Front (líneas) | 92,4 % | 92 % | 2026-12-25 |
 
 ## 6. Opcional
-Mutation testing puntual en auditorías: PIT (`pitest-maven`) sobre `GameService`; Stryker en el front.
+Mutation testing puntual en auditorías: PIT (`pitest-maven`) sobre `games/` y `PlayLimitsService`; Stryker en el front.

@@ -254,6 +254,13 @@ class ConsciousPlayTest extends IntegrationTest {
         send(get("/v1/api/stats?days=8")).andExpect(status().isBadRequest());
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"-1", "200000000", "x"})
+    void impossiblePage_answers400(String page) throws Exception {
+        send(get("/v1/api/plays?page=" + page)).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("INVALID_REQUEST"));
+    }
+
     @Test
     void everythingIsPersonal() throws Exception {
         bet(10, LOSE);
