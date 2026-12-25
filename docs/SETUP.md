@@ -4,9 +4,9 @@ Complementa el [README](../README.md) (no lo repite). Comandos desde la raíz sa
 
 ## Variables de configuración
 
-### Backend (`backend/AwareGaming/src/main/resources/env.properties`, o variables de entorno)
+### Backend (`backend/AwareGaming/env.properties`, o variables de entorno)
 
-`application.properties` hace `spring.config.import=optional:env.properties`, que se resuelve **relativo al archivo que lo importa: el classpath** (`src/main/resources/`), no la raíz del módulo. Las variables de entorno tienen prioridad sobre el archivo (así las pasa el compose).
+El archivo vive fuera de `src/` y nunca entra en el jar. Se busca en la carpeta desde la que arranca la app y en `backend/AwareGaming/` (para IntelliJ, que arranca desde la raíz). Las variables de entorno tienen prioridad: así las pasan el compose y producción.
 
 | Nombre | Para qué | Valor local | Obligatoria | En prod (Render) |
 |---|---|---|---|---|
@@ -16,10 +16,14 @@ Complementa el [README](../README.md) (no lo repite). Comandos desde la raíz sa
 | `DB_USER` / `DB_PASSWORD` | credenciales | `aware` / `aware_local_bca22f81` (solo local) | sí | variable secreta |
 | `DB_DRIVER_CLASS_NAME` | driver JDBC | `org.postgresql.Driver` | sí (default MySQL) | variable |
 | `DB_DIALECT` | dialecto Hibernate | `PostgreSQLDialect` | sí | variable |
-| `MAIL_USERNAME` / `MAIL_PASSWORD` | SMTP (Gmail fijo) del formulario de soporte | ficticios | sí (si faltan, no arranca) | variable secreta |
-| `FRONTEND_URL` | reservado (hoy sin uso) | `http://localhost:5173` | sí (si falta, no arranca) | variable |
+| `JWT_SECRET` | firma de las sesiones: Base64 de 32 bytes o más (`openssl rand -base64 48`) | uno inventado | sí (si falta o es corto, no arranca) | variable secreta, distinta de la local |
+| `JWT_EXPIRATION_MINUTES` | cuánto dura una sesión | `120` | no (default 120) | variable |
+| `CORS_ALLOWED_ORIGINS` | orígenes que pueden usar la API, separados por comas | `http://localhost:5173` | no (default local) | la dirección del front |
+| `DEMO_DATA` | crea usuarios de ejemplo con contraseñas públicas | `true` | no (default `false`) | solo en una demo sin datos reales |
+| `MAIL_HOST` / `MAIL_PORT` | servidor SMTP del formulario de soporte, con STARTTLS | `smtp.gmail.com` / `587` | no (esos son los default) | variable |
+| `MAIL_USERNAME` / `MAIL_PASSWORD` | cuenta que envía y recibe el soporte | ficticios | sí (si faltan, no arranca) | variable secreta |
 
-`.env_example` (en la misma carpeta) es el ejemplo viejo con valores que no funcionan: se elimina en [T-016](tasks/T-016-externalize-mail-config.md). El secreto JWT está en el código: [T-007](tasks/T-007-server-security-config.md).
+Los tokens firmados con el secreto viejo, que estaba en el código, dejan de valer.
 
 ### Frontend (`frontend/.env.local`)
 
@@ -33,7 +37,7 @@ Complementa el [README](../README.md) (no lo repite). Comandos desde la raíz sa
 |---|---|---|
 | PostgreSQL | 5432 | en `docker-compose.yml` `ports: "5433:5432"` y `DB_URL=localhost:5433` en `env.properties` |
 | Back | 8080 | `SERVER_PORT=8081 ./mvnw spring-boot:run` (y `VITE_API_URL`) |
-| Front (dev) | 5173 | `npm run dev -- --port 5174` (CORS hoy acepta cualquier origen) |
+| Front (dev) | 5173 | `npm run dev -- --port 5174` (y sumar ese origen a `CORS_ALLOWED_ORIGINS`) |
 | Front (contenedor) | 5173 → 80 | `ports` del servicio `client` |
 
 ## Sin Docker
@@ -42,13 +46,13 @@ Instalá PostgreSQL 16, creá usuario y base (`createuser -P aware`, `createdb -
 
 ## IDE
 
-- **IntelliJ IDEA:** abrir la raíz del repo; importar `backend/AwareGaming/pom.xml` como proyecto Maven (SDK 21). Run configuration: `AwareGamingApplication` (lee `env.properties` del classpath, no hace falta cargar variables). Habilitar *annotation processing* (Lombok).
+- **IntelliJ IDEA:** abrir la raíz del repo; importar `backend/AwareGaming/pom.xml` como proyecto Maven (SDK 21). Run configuration: `AwareGamingApplication` (encuentra `backend/AwareGaming/env.properties`, no hace falta cargar variables). Habilitar *annotation processing* (Lombok).
 - **VS Code:** Extension Pack for Java + ESLint + Prettier. El front usa tabs y comillas simples (`frontend/.prettierrc`).
 - **Debug del back:** `./mvnw spring-boot:run -Dspring-boot.run.jvmArguments="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"` y adjuntar el debugger al 5005.
 
 ## Resetear los datos seed
 
-El seed (`utils/DataLoader.java`) corre solo si no hay usuarios. Para empezar de cero: `docker compose down -v`, después `docker compose up -d --wait` y reiniciar el back. Usuarios: `monicavelarde@gmail.com` … contraseñas `user1` … `user10` (ver `DataLoader.java:46-171`).
+El seed (`utils/DataLoader.java`) corre solo con `DEMO_DATA=true` y sin usuarios en la base. Para empezar de cero: `docker compose down -v`, después `docker compose up -d --wait` y reiniciar el back. Usuarios: `monicavelarde@gmail.com` … con contraseñas `user1` … `user10`, y el ADMIN `admin@awaregaming.local` / `admin1`.
 
 ## Agentes
 

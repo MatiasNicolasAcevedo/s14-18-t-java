@@ -59,20 +59,20 @@ Cada parte tiene un archivo de ejemplo commiteado con valores **que sirven tal c
 
 | Archivo de ejemplo | Copiar a | Quién lo lee | Qué contiene |
 |---|---|---|---|
-| `backend/AwareGaming/src/main/resources/env.properties.example` | `backend/AwareGaming/src/main/resources/env.properties` | Spring (`spring.config.import`, desde el classpath) | conexión a PostgreSQL, SMTP ficticio |
+| `backend/AwareGaming/env.properties.example` | `backend/AwareGaming/env.properties` | Spring (`spring.config.import`) | conexión a PostgreSQL, secreto de sesión, CORS, SMTP ficticio |
 | `frontend/.env.local.example` | `frontend/.env.local` | Vite | `VITE_API_URL` del back local |
 
 Desde la raíz del repo:
 
 ```bash
-cp backend/AwareGaming/src/main/resources/env.properties.example backend/AwareGaming/src/main/resources/env.properties
+cp backend/AwareGaming/env.properties.example backend/AwareGaming/env.properties
 ```
 
 ```bash
 cp frontend/.env.local.example frontend/.env.local
 ```
 
-En producción hay que definir en el proveedor (solo nombres): `DB_DBMS`, `DB_URL`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_DRIVER_CLASS_NAME`, `DB_DIALECT`, `MAIL_USERNAME`, `MAIL_PASSWORD`, `FRONTEND_URL` (back) y `VITE_API_URL` (front, al compilar). Detalle de cada variable en [docs/SETUP.md](docs/SETUP.md).
+En producción hay que definir en el proveedor (solo nombres): `DB_DBMS`, `DB_URL`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `DB_DRIVER_CLASS_NAME`, `DB_DIALECT`, `JWT_SECRET`, `CORS_ALLOWED_ORIGINS`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` (back) y `VITE_API_URL` (front, al compilar). Detalle de cada variable en [docs/SETUP.md](docs/SETUP.md).
 
 ### Opción A · Todo en contenedores (la más simple)
 
@@ -161,7 +161,7 @@ docker compose up -d --wait
 curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/v3/api-docs
 ```
 
-→ `200`. El seed (10 usuarios, posts y comentarios) se carga al arrancar si la base está vacía.
+→ `200`. El seed (10 usuarios, un ADMIN, posts y comentarios) se carga al arrancar si la base está vacía.
 
 5. **Levantar el front** (en otra terminal, desde `frontend`):
 
@@ -183,7 +183,7 @@ npm run dev
 ./scripts/verify.sh
 ```
 
-**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (74) ✅ cobertura [JDK 21] · client: ✅ lint ✅ build`.
+**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (83) ✅ cobertura [JDK 21] · client: ✅ lint ✅ build`.
 
 8. **Apagar y limpiar:** `Ctrl+C` en las terminales del back y del front, y desde la raíz:
 
@@ -203,8 +203,8 @@ docker compose down -v
 | Síntoma | Causa | Solución |
 |---|---|---|
 | `./mvnw: Permission denied` | wrapper sin bit de ejecución (clones viejos) | `chmod +x backend/AwareGaming/mvnw` o `sh ./mvnw …` |
-| `Communications link failure` (MySQL) o `Connection refused` | falta `env.properties` (usa el default MySQL) o la base no está levantada | copiar el `.example` a `src/main/resources/` y `docker compose up -d --wait` |
-| `Could not resolve placeholder 'MAIL_USERNAME'` | `env.properties` en otra ruta (p. ej. la raíz del módulo) | tiene que estar en `backend/AwareGaming/src/main/resources/` |
+| `Communications link failure` (MySQL) o `Connection refused` | falta `env.properties` (usa el default MySQL) o la base no está levantada | copiar el `.example` a `backend/AwareGaming/env.properties` y `docker compose up -d --wait` |
+| `Could not resolve placeholder 'JWT_SECRET'` (o `'MAIL_USERNAME'`) | falta `env.properties`, está en la ruta anterior (`src/main/resources/`) o es de antes de T-007 | copiar otra vez el `.example`: va en `backend/AwareGaming/env.properties` |
 | `Bind for 0.0.0.0:5432 failed: port is already allocated` | hay otro PostgreSQL local | apagarlo o cambiar el puerto publicado (ver [SETUP](docs/SETUP.md#puertos)) |
 | Login desde la UI responde 403 | rutas de auth del front desactualizadas | [T-002](docs/tasks/T-002-fix-client-auth-endpoints.md) |
 | El front llama a Render/otra URL | `VITE_API_URL` viejo o falta `.env.local` | copiar el `.example` y reiniciar `npm run dev` |

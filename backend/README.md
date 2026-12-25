@@ -7,7 +7,7 @@ API REST en `backend/AwareGaming/` (Java 17, compila con JDK 21; Spring Boot 3.2
 1. Copiar la configuración local (valores válidos tal cual):
 
 ```bash
-cp src/main/resources/env.properties.example src/main/resources/env.properties
+cp env.properties.example env.properties
 ```
 
 2. Levantar PostgreSQL (desde la raíz del repo):

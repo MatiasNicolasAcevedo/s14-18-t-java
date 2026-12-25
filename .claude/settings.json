@@ -33,6 +33,7 @@
       "Bash(git push origin HEAD:main:*)",
       "Bash(git reset --hard:*)",
       "Bash(docker compose down -v:*)",
+      "Read(./backend/AwareGaming/env.properties)",
       "Read(./backend/AwareGaming/src/main/resources/env.properties)",
       "Read(./frontend/.env.local)",
       "Read(./**/.env)"

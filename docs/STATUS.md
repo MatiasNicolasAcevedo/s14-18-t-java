@@ -1,5 +1,5 @@
 # Estado del proyecto
-_Actualizado: 2026-12-25 · T-020_
+_Actualizado: 2026-12-25 · T-007_
 
 ## En una línea
 Auditado y con plan hasta v1.0.0. El login de la interfaz está roto y hay fallas de seguridad graves: son las primeras tareas.
@@ -7,14 +7,14 @@ Auditado y con plan hasta v1.0.0. El login de la interfaz está roto y hay falla
 ## Salud
 | Control | Estado | Nota |
 |---|---|---|
-| `verify.sh` | ✅ | back 74 tests, cobertura 87 % · front lint y build, sin tests → T-019 |
-| Seguridad | 🔴 | permisos, validación y errores resueltos (T-020) · secreto JWT → T-007 · contraseña de mail filtrada → T-010 (👤) |
+| `verify.sh` | ✅ | back 83 tests, cobertura 87 % · front lint y build, sin tests → T-019 |
+| Seguridad | 🔴 | código resuelto (T-020, T-007) · contraseña de mail filtrada → T-010 (👤) |
 | Pruebas de punta a punta | no hay | T-013 |
 | CI en GitHub | apagada a propósito | sin minutos: vale `verify.sh` en local, con el resultado en el PR |
 | Última auditoría | 2026-10-10 | [inicial](audits/2026-10-10-initial.md); el código no cambió desde entonces |
 
 ## Próximo paso
-T-007 y después la cola de [BACKLOG](BACKLOG.md), en orden.
+T-019 y después la cola de [BACKLOG](BACKLOG.md), en orden.
 
 ## Decisiones
 - 2026-12-25 · Matias: avanzar de forma autónoma, consultar al final y mergear con pruebas locales.

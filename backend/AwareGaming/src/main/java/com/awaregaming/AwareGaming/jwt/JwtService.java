@@ -1,69 +1,51 @@
 package com.awaregaming.AwareGaming.jwt;
 
-import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
+import io.jsonwebtoken.io.DecodingException;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import io.jsonwebtoken.security.WeakKeyException;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
-import java.security.Key;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.function.Function;
-import io.jsonwebtoken.Jwts;
 
-//esta clase es para generar el token
+import java.security.Key;
+import java.time.Duration;
+import java.util.Date;
+
+/** Crea y lee los tokens de sesión. El email viaja en {@code sub} y en {@code email}. */
 @Service
 public class JwtService {
 
-    private static final String SECRET_KEY="586E3272357538782F413F4428472B4B6250655368566B597033733676397924";
+    private final Key key;
+    private final Duration expiration;
+
+    public JwtService(@Value("${jwt.secret}") String secret, @Value("${jwt.expiration}") Duration expiration) {
+        this.key = readKey(secret);
+        this.expiration = expiration;
+    }
 
     public String getToken(UserDetails user) {
-        return getToken(new HashMap<>(), user); //hashmap porque vamos a trabajar con clave-valor
-    }
-
-    private String getToken(Map<String, Object> extraClaims, UserDetails user) { //los extraclaims son los que llevan informacion adicional en el token
-        //escribimos extraClaims.put para que en el username se guarde el email
-        extraClaims.put("email", user.getUsername());
-        //generamos el token a traves de la libreria jwts
-        return Jwts
-                .builder()
-                //seteamos los datos que requiera
-                .setClaims(extraClaims)
+        long now = System.currentTimeMillis();
+        return Jwts.builder()
+                .claim("email", user.getUsername())
                 .setSubject(user.getUsername())
-                .setIssuedAt(new Date(System.currentTimeMillis())) //fecha en la que se crea
-                .setExpiration(new Date(System.currentTimeMillis()+1000*60*60*2)) //fecha expiracion, que es el dia y hora que se genero el token y en este caso que a las dos horas expire
-                .signWith(getKey(), SignatureAlgorithm.HS256) //le pasamos el algoritmo de encriptacion
-                .compact(); //para que cree el objeto y lo serialice
-    }
-
-    private Key getKey() {
-        byte[] keyBytes= Decoders.BASE64.decode(SECRET_KEY); //esto es para codificar nuestra clave key
-        return Keys.hmacShaKeyFor(keyBytes); //el metodo hmacShaKeyFor nos permite crear una nueva instancia de nuestra secret key
+                .setIssuedAt(new Date(now))
+                .setExpiration(new Date(now + expiration.toMillis()))
+                .signWith(key, SignatureAlgorithm.HS256)
+                .compact();
     }
 
     public String getEmailFromToken(String token) {
-        return getClaim(token, Claims::getSubject); //el subject es donde vamos a tener agendado el email para poder loguearse
+        return Jwts.parserBuilder().setSigningKey(key).build().parseClaimsJws(token).getBody().getSubject();
     }
 
-    //creamos un metodo privado para obtener todos los claims de mi token
-    private Claims getAllClaims(String token){
-        //accedemos a los clains
-        return Jwts
-                .parserBuilder()
-                .setSigningKey(getKey())
-                .build()
-                .parseClaimsJws(token)
-                .getBody();
+    private static Key readKey(String secret) {
+        try {
+            return Keys.hmacShaKeyFor(Decoders.BASE64.decode(secret));
+        } catch (WeakKeyException | DecodingException e) {
+            throw new IllegalStateException("JWT_SECRET tiene que ser Base64 de al menos 32 bytes. Ver docs/SETUP.md", e);
+        }
     }
-
-    //metodo generico para obtener un claim en particular
-    public <T> T getClaim(String token, Function<Claims, T> claimsTFunction){ //va a recibir el token como parametro y una funcion, esta funcion va a especificar el claim y el tipo de datos generico
-        //primero obtenemos todos los claims
-        final Claims claims = getAllClaims(token);
-        //luego aplicamos la funcion y retornamos el resultado, con este metodo ya podemos obtener el username
-        return claimsTFunction.apply(claims);
-    }
-
 }
