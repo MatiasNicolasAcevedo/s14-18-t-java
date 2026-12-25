@@ -94,4 +94,4 @@ Contrato: OpenAPI en `/v3/api-docs`, UI en `/swagger-ui/index.html`.
 - Configuración 100 % por entorno: secreto JWT, CORS, SMTP (T-007, T-016).
 - Migraciones con Flyway en lugar de `ddl-auto=update` (Backlog P1, con ADR).
 - Spring Boot 3.5 → 4.x y Java 21 de target; front con React 19 y Vite actual (P1).
-- ADRs en `docs/adr/` (plantilla en `docs/agents/templates/adr.md`): el primero lo escribe T-005 (Testcontainers en vez de H2).
+- ADRs en `docs/adr/` (plantilla en `docs/agents/templates/adr.md`): [0001](adr/0001-testcontainers-over-h2.md), Testcontainers en lugar de H2.

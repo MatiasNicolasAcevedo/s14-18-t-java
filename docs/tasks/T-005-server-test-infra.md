@@ -1,5 +1,5 @@
 # T-005 · Infraestructura de tests del back (JaCoCo, Testcontainers, referencias)
-- Estado: Lista · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
+- Estado: En revisión · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `test/T-005-server-test-infra` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-018 · Spec/ADR: crea `docs/adr/0001-testcontainers-over-h2.md`
 - Título del PR: `test(server): add test infrastructure with testcontainers and jacoco`
@@ -27,14 +27,16 @@ Un solo test (`AwareGamingApplicationTests`) que necesita PostgreSQL en `localho
 - Integración: registrar y loguear contra PostgreSQL en contenedor.
 
 ## Criterios de aceptación
-- [ ] Con la DB del compose **apagada**: `cd backend/AwareGaming && ./mvnw -B clean verify` en verde.
-- [ ] `target/site/jacoco/index.html` generado y `jacoco:check` falla si se baja el umbral (probado y revertido).
-- [ ] `docs/TESTING.md` lista los 3 archivos de referencia, el umbral y el comando para un test.
-- [ ] Registro y comentarios por dueño tienen tests, y cambiar `>= 18` por `> 18` en `AuthService` hace fallar uno.
-- [ ] `./scripts/verify.sh` en verde.
+- [x] Con la DB del compose **apagada**: `cd backend/AwareGaming && ./mvnw -B clean verify` en verde.
+- [x] `target/site/jacoco/index.html` generado y `jacoco:check` falla si se baja el umbral (probado y revertido).
+- [x] `docs/TESTING.md` lista los 3 archivos de referencia, el umbral y el comando para un test.
+- [x] Registro y comentarios por dueño tienen tests, y cambiar `>= 18` por `> 18` en `AuthService` hace fallar uno.
+- [x] `./scripts/verify.sh` en verde.
 
-## Notas de implementación
-- Hecho: … · Pendiente: … · Próximo paso: …
-
-## Resultado
-- PR: #N · Qué cambió: … · Tests agregados: … · Umbral: …% · Pendientes → T-012
+## Notas y resultado
+- Incluye lo que pedía T-012 (registro y dueño de los comentarios).
+- En lugar de un `@WebMvcTest` por tipo, los tests de API usan la app completa con un solo contexto: prueban también la seguridad real.
+- El azar de la ruleta no se puede fijar hasta T-022; mientras tanto se comprueba que cada jugada cierre.
+- `DataLoader` no cuenta para la cobertura.
+- Comprobado: con `> 18` en lugar de `>= 18` falla `register_exactly18`; con el umbral más alto falla `jacoco:check`.
+- JaCoCo 0.8.14, la misma versión que Clonair, en lugar de la 0.8.15 prevista: ninguna diferencia hace falta acá.

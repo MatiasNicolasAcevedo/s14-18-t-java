@@ -30,11 +30,11 @@ docker compose up -d --wait
 
 | Qué | Comando (desde `backend/AwareGaming`) |
 |---|---|
-| Build + tests (necesita la DB) | `./mvnw -B clean verify` |
+| Build + tests + umbral de cobertura (necesita Docker corriendo) | `./mvnw -B clean verify` |
 | Solo tests | `./mvnw test` |
-| Un test (clase) | `./mvnw test -Dtest=AwareGamingApplicationTests` |
-| Un test (método) | `./mvnw test -Dtest=AwareGamingApplicationTests#contextLoads` |
-| Cobertura (sin tocar el pom) | `./mvnw clean org.jacoco:jacoco-maven-plugin:0.8.15:prepare-agent verify org.jacoco:jacoco-maven-plugin:0.8.15:report` → `target/site/jacoco/index.html` |
+| Un test (clase) | `./mvnw test -Dtest=AuthServiceTest` |
+| Un test (método) | `./mvnw test -Dtest=AuthServiceTest#register_exactly18_savesAndReturnsToken` |
+| Cobertura | queda en `target/site/jacoco/index.html` después de `verify` |
 | Gate completo | `../../scripts/verify.sh --server` |
 
 ## Estructura (`src/main/java/com/awaregaming/AwareGaming`)

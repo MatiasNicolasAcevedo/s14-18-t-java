@@ -1,3 +1,3 @@
 # adr
 
-Vacío por ahora. Ver `docs/agents/templates/` y `AGENTS.md` → Mapa de documentación.
+- [0001 · Testcontainers en lugar de H2](0001-testcontainers-over-h2.md)
