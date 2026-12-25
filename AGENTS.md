@@ -26,7 +26,7 @@ Ejecutores: 🧠 modelo de frontera en la nube · 👤 dueño (Matias). El agent
 - Desarrollo: `./scripts/dev.sh` (Ctrl+C corta; `--down` apaga la DB)
 - **Gate:** `./scripts/verify.sh` (`--server` / `--client`). Detalle en `.verify-logs/`.
 - Un test del back (desde `backend/AwareGaming`): `./mvnw test -Dtest=Clase#metodo`
-- Un test del front: todavía no hay infraestructura (T-011); cuando exista: `npx vitest run ruta/al/archivo.test.tsx`
+- Un test del front: todavía no hay infraestructura (T-019); cuando exista: `npx vitest run ruta/al/archivo.test.tsx`
 - E2E: `scripts/e2e.sh` todavía no existe (T-013).
 - **App levantada sin bloquear la terminal** (para verificar con `curl`), desde la raíz:
   `mkdir -p .dev-logs; ./scripts/dev.sh > .dev-logs/dev.out 2>&1 & DEV_PID=$!` → esperar `until grep -qs "Todo arriba\|❌" .dev-logs/dev.out; do sleep 2; done` → probar → `kill -TERM $DEV_PID` (corta back y front; la DB queda: `./scripts/dev.sh --down`).
@@ -66,7 +66,7 @@ Persistí el avance en la tarea antes de cortar. Salida acotada: logs a archivo 
 
 ## 8. Convenciones actuales (copiá el estilo de estos archivos)
 - Back: controller `controller/CommentController.java` · servicio `service/CommentService.java` (+ interfaz `ICommentService`) · DTO `dto/CommentResponseDto.java` · repositorio `repository/ICommentRepository.java`. Inyección con `@Autowired` en campo (estilo actual). Paquete base `com.awaregaming.AwareGaming`.
-- Tests back: hoy solo `AwareGamingApplicationTests.java`. Las referencias por tipo (unitario, `@WebMvcTest`, integración) llegan con T-005 y se listan en `docs/TESTING.md`.
+- Tests: referencias en `docs/TESTING.md` §3.
 - Front: componente `components/LoginForm/LoginForm.tsx` · servicio `services/user.services.ts` · hook `hooks/useUser.ts` · slice `store/users/slice.ts`. Tabs, comillas simples, alias `@/`.
 
 ## 9. Git
@@ -77,7 +77,7 @@ Versiones mayores · esquema de datos/migraciones · seguridad y autenticación 
 
 ## 11. Gotchas
 - `env.properties` va en `src/main/resources/`; si falta, el back intenta MySQL y falla con `Communications link failure`.
-- El único test del back levanta todo el contexto contra PostgreSQL: necesita la DB (`verify.sh` la levanta).
+- Los tests del back necesitan Docker corriendo (Testcontainers), no la base del compose.
 - El front arma `/auth/...` sin `/api` (roto hasta T-002): no "arregles" `VITE_API_URL`, se arregla en los services.
 - No hay lockfile del front hasta T-003: `npm install` puede resolver versiones distintas.
 - Errores del back hoy salen como 403/500 (no hay manejo global, T-009): no los tomes como bug de tu cambio.

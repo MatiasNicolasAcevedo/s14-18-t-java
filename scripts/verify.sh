@@ -35,17 +35,8 @@ ensure_config() {
 
 verify_server() {
   local log="$LOGS/server.log" s="server:"
-  ensure_config "$SERVER_DIR/src/main/resources/env.properties.example" \
-                "$SERVER_DIR/src/main/resources/env.properties"
-
-  # Los tests levantan el contexto completo contra PostgreSQL (hasta que haya Testcontainers: T-005)
-  if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
-    echo "· Levantando la base (docker compose up -d --wait db)…"
-    if ! (cd "$ROOT" && docker compose up -d --wait db) >"$LOGS/db.log" 2>&1; then
-      echo "  ❌ No se pudo levantar la base. Ver .verify-logs/db.log"
-    fi
-  else
-    echo "  ⚠️  Docker no está disponible: los tests van a fallar si no hay PostgreSQL en localhost:5432"
+  if ! docker info >/dev/null 2>&1; then
+    echo "  ⚠️  Docker no responde: los tests usan una PostgreSQL descartable (Testcontainers) y van a fallar"
   fi
 
   local jdk
@@ -54,15 +45,18 @@ verify_server() {
   if (cd "$SERVER_DIR" && ./mvnw -B clean verify) >"$log" 2>&1; then
     local tests
     tests=$(grep -E 'Tests run: [0-9]+, Failures' "$log" | tail -1 | grep -Eo 'Tests run: [0-9]+' | grep -Eo '[0-9]+')
-    s="$s ✅ build ✅ tests (${tests:-0}) [JDK $jdk]"
+    s="$s ✅ build ✅ tests (${tests:-0}) ✅ cobertura [JDK $jdk]"
   else
     FAILED=1
-    if grep -q 'Tests run:.*\(Failures: [1-9]\|Errors: [1-9]\)' "$log"; then
+    if grep -q 'Coverage checks have not been met' "$log"; then
+      s="$s ✅ build ✅ tests ❌ cobertura [JDK $jdk]"
+      grep -m3 'Rule violated' "$log" | sed 's/^/  /'
+    elif grep -q 'Tests run:.*\(Failures: [1-9]\|Errors: [1-9]\)' "$log"; then
       local failing
       failing=$(grep -E '^\[ERROR\]   [A-Za-z]' "$log" | head -3 | sed 's/^\[ERROR\] *//' | tr '\n' ';')
       s="$s ✅ build ❌ tests (${failing:-ver log}) [JDK $jdk]"
-      if grep -q 'Connection refused\|Connection to localhost:5432' "$log"; then
-        echo "  Pista: la base no responde. Probá: docker compose up -d --wait"
+      if grep -q 'Could not find a valid Docker environment' "$log"; then
+        echo "  Pista: los tests de integración necesitan Docker corriendo (docker info)."
       fi
     else
       s="$s ❌ build [JDK $jdk]"

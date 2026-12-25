@@ -2,7 +2,7 @@
 
 Solo lo específico del front. Lo general está en el [AGENTS.md raíz](../AGENTS.md).
 
-- Todo comando se corre desde `frontend/`. Gate de esta parte: `../scripts/verify.sh --client` (lint + build; tests cuando exista T-011).
+- Todo comando se corre desde `frontend/`. Gate de esta parte: `../scripts/verify.sh --client` (lint + build; tests cuando exista T-019).
 - Estilo: Prettier con tabs, comillas simples, `singleAttributePerLine` (`.prettierrc`). Alias `@/` → `src/`.
 - Llamadas a la API solo en `src/services/*.services.ts` con `fetch` y `config.apiUrl`; los componentes usan hooks (`src/hooks/`). Seguí `services/user.services.ts` + `hooks/useUser.ts`.
 - La base URL sale de `VITE_API_URL` (`src/config/index.ts`). Nunca hardcodees URLs del back.
