@@ -20,4 +20,4 @@ Matias pidió cerrar el proyecto con el método de Clonair: autónomo, en la nub
 - [x] `verify.sh` da el mismo resultado que antes, en menos tiempo, y sale con error si una parte falla o se corta.
 
 ## Notas y resultado
-- `verify.sh` con cachés calientes: 11 s, con el mismo resultado que en `main` (back en verde, front con los 5 errores de lint que arregla T-019) y salida 1.
+- `verify.sh` con cachés calientes: 11 s, con el mismo resultado que en `main` (back en verde, front con los errores de lint que arregla T-001) y salida 1. Con T-001 incorporada queda en verde.

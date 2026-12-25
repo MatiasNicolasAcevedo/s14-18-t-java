@@ -183,7 +183,7 @@ npm run dev
 ./scripts/verify.sh
 ```
 
-**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (1) [JDK 21] · client: ✅ lint ✅ build`. ⚠️ Hoy el lint del front falla: ver [T-001](docs/tasks/T-001-fix-client-lint-errors.md).
+**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (74) ✅ cobertura [JDK 21] · client: ✅ lint ✅ build`.
 
 8. **Apagar y limpiar:** `Ctrl+C` en las terminales del back y del front, y desde la raíz:
 
@@ -215,7 +215,7 @@ Verificado el 2026-10-10 en Ubuntu 24.04 con Java 21.0.12, Node 22.22 y 24.21, D
 
 ## Tests y calidad
 
-`./scripts/verify.sh` (o `--server` / `--client`) compila con `clean`, corre lint y tests y deja el detalle en `.verify-logs/`. Hoy hay **1 test** en el back y ninguno en el front: la estrategia y el plan están en [docs/TESTING.md](docs/TESTING.md).
+`./scripts/verify.sh` (o `--server` / `--client`) compila con `clean`, corre lint y tests y deja el detalle en `.verify-logs/`. Los tests del back usan una PostgreSQL descartable y solo necesitan Docker corriendo; el front todavía no tiene. La estrategia y el plan están en [docs/TESTING.md](docs/TESTING.md).
 
 ## Cómo se trabaja
 

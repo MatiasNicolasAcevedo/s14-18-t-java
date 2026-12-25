@@ -103,7 +103,7 @@ verify_client() {
     grep -m5 -E 'error' "$LOGS/client-build.log" | sed 's/^/  /'
   fi
 
-  # Todavía no hay infraestructura de tests de front (T-011)
+  # Todavía no hay infraestructura de tests de front (T-019)
   if grep -q '"test"' "$CLIENT_DIR/package.json"; then
     echo "· npm test…"
     if (cd "$CLIENT_DIR" && npm test -- --run) >"$LOGS/client-test.log" 2>&1; then
@@ -112,7 +112,7 @@ verify_client() {
       FAILED=1; s="$s ❌ tests (ver .verify-logs/client-test.log)"
     fi
   else
-    s="$s ⚪ tests (no hay: T-011)"
+    s="$s ⚪ tests (no hay: T-019)"
   fi
   SUMMARY+=("$s")
 }

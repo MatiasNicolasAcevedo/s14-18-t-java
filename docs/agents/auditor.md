@@ -1,7 +1,7 @@
 # Protocolo · Auditor (auditoría periódica)
 **Lo puede usar:** 🧠 modelo de frontera.
 
-**Cuándo:** cada 5–10 PR mergeados, antes de un cambio grande (migración de versión, deploy) o con 2+ tareas `requiere 🧠` en Bloqueadas.
+**Cuándo:** cada 5–10 PR mergeados, antes de un cambio grande (migración de versión, deploy).
 Trabajá **por bloques**; al terminar cada bloque, commit y push. Entre bloques podés sugerir `/compact Conservar: auditoría AAAA-MM-DD, bloque N terminado, hallazgos ya volcados en el archivo y próximo bloque. Descartar: salidas y archivos ya procesados.`
 
 ## 0. Rama
@@ -26,7 +26,7 @@ Trabajá **por bloques**; al terminar cada bloque, commit y push. Entre bloques 
 ## 4. Resolver y replanificar
 - Decisiones del dueño ya tomadas → ADR en `docs/adr/`.
 - Tareas 🧠 prioritarias: **de a una**, cada una en su rama y PR (no en el de la auditoría).
-- Relevamiento liviano de lo que cambió; reordená la cola y refiná 5–10 tareas en "Listas" en orden de ejecución (Definición de Listo: S/M, < ~400 líneas y < ~8 archivos, sin decisiones de diseño, test de referencia, contexto < 40 % del 🤖).
+- Relevamiento liviano de lo que cambió; reordená la cola y escribí las tareas que falten con la plantilla.
 - Ajustá `AGENTS.md`, plantillas o protocolos si algo falla repetidamente.
 
 ## 5. Cerrar
@@ -36,4 +36,4 @@ Trabajá **por bloques**; al terminar cada bloque, commit y push. Entre bloques 
 
 ## 6. Respuesta final (máx. 5 líneas) + traspaso
 > **Próximo paso:** T-NNN · <título> · **ejecuta: 🧠 modelo de frontera** | **👤 dueño**
-> **Qué hacer:** abrí <un chat nuevo del agente de IntelliJ | una sesión nueva de Claude Code | GitHub → …> y escribí: «Leé `AGENTS.md` y seguí `docs/agents/implementer.md`»
+> **Qué hacer:** abrí <una sesión nueva de Claude Code | GitHub → …> y escribí: «Leé `AGENTS.md` y seguí `docs/agents/implementer.md`»

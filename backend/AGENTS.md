@@ -3,7 +3,7 @@
 Solo lo específico del back. Lo general está en el [AGENTS.md raíz](../AGENTS.md).
 
 - Todo comando se corre desde `backend/AwareGaming/`. Gate de esta parte: `../../scripts/verify.sh --server`.
-- Un test: `./mvnw test -Dtest=Clase#metodo`. Necesita la DB: `docker compose up -d --wait` desde la raíz.
+- Un test: `./mvnw test -Dtest=Clase#metodo`. Los tests de integración necesitan Docker corriendo (Testcontainers), no la base del compose.
 - Rutas bajo `v1/api/<recurso>`. Todo pide sesión salvo lo público de `config/SecurityConfig.java`; los permisos van con `@PreAuthorize` o `service/OwnerCheck`. Endpoint nuevo = fila nueva en `security/AccessMatrixTest`.
 - El usuario de la sesión se recibe con `@AuthenticationPrincipal User user`.
 - Cuerpos: `record` con Bean Validation y `@Valid`. Rechazos previstos: `ApiException`. No armes `ResponseEntity` de error a mano. Inyección por constructor (`@RequiredArgsConstructor`).
