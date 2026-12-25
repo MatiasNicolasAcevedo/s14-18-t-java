@@ -46,7 +46,7 @@ cleanup() {
 }
 trap cleanup INT TERM EXIT
 
-echo "· Levantando la base (docker compose up -d --wait)…"
+echo "· Levantando la base y el mail (docker compose up -d --wait)…"
 (cd "$ROOT" && docker compose up -d --wait)
 
 echo "· Backend: ./mvnw spring-boot:run (log: .dev-logs/server.log)…"
@@ -70,7 +70,8 @@ cat <<EOF
   Front:    http://localhost:5173
   API:      http://localhost:8080/v1/api
   Swagger:  http://localhost:8080/swagger-ui/index.html
-  Usuario demo (seed): monicavelarde@gmail.com / user1
+  Mails:    http://localhost:8025
+  Usuario demo (seed): mora@awaregaming.local / Demo1234!
   Ctrl+C para cortar back y front.
 EOF
 wait

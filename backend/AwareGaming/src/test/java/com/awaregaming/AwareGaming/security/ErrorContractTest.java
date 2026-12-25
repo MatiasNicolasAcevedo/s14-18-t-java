@@ -22,10 +22,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 /** Los errores salen con el código correcto y en application/problem+json (RFC 9457). */
 class ErrorContractTest extends IntegrationTest {
 
-    @Test
-    void login_wrongPasswordOrUnknownEmail_answersTheSame401() throws Exception {
-        String wrongPassword = login(newUser().getEmail(), "otra-clave").andReturn().getResponse().getContentAsString();
-        String unknownEmail = login("nadie@awaregaming.test", "otra-clave")
+    /** La segunda pasa los 72 bytes que admite BCrypt para guardar una contraseña. */
+    @ParameterizedTest
+    @ValueSource(strings = {"otra-clave", "ññññññññññññññññññññññññññññññññññññññññ"})
+    void login_wrongPasswordOrUnknownEmail_answersTheSame401(String password) throws Exception {
+        String wrongPassword = login(newUser().getEmail(), password)
+                .andExpect(status().isUnauthorized())
+                .andReturn().getResponse().getContentAsString();
+        String unknownEmail = login("nadie@awaregaming.test", password)
                 .andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.code").value("BAD_CREDENTIALS"))
                 .andReturn().getResponse().getContentAsString();

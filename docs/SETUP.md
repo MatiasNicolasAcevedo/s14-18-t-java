@@ -17,8 +17,11 @@ El archivo vive fuera de `src/` y nunca entra en el jar. Se busca en la carpeta 
 | `JWT_EXPIRATION_MINUTES` | cuánto dura una sesión | `120` | no (default 120) | variable |
 | `CORS_ALLOWED_ORIGINS` | orígenes que pueden usar la API, separados por comas | `http://localhost:5173` | no (default local) | la dirección del front |
 | `DEMO_DATA` | crea usuarios de ejemplo con contraseñas públicas | `true` | no (default `false`) | solo en una demo sin datos reales |
-| `MAIL_HOST` / `MAIL_PORT` | servidor SMTP del formulario de soporte, con STARTTLS | `smtp.gmail.com` / `587` | no (esos son los default) | variable |
+| `MAIL_HOST` / `MAIL_PORT` | servidor SMTP que avisa los pedidos de soporte | `localhost` / `1025` (Mailpit) | no (default `smtp.gmail.com` / `587`) | variable |
+| `MAIL_SECURE` | exige usuario, contraseña y STARTTLS | `false` | no (default `true`) | no definirla |
 | `MAIL_USERNAME` / `MAIL_PASSWORD` | cuenta que envía y recibe el soporte | ficticios | sí (si faltan, no arranca) | variable secreta |
+
+Ojo con `DB_NAME`: si apunta a una base con tablas de otra app, el back no arranca, pero esa base queda marcada como si ya tuviera la migración V1. Para Aware Gaming hace falta una base vacía.
 
 Los tokens firmados con el secreto viejo, que estaba en el código, dejan de valer.
 
@@ -33,6 +36,7 @@ Los tokens firmados con el secreto viejo, que estaba en el código, dejan de val
 | Servicio | Puerto | Cómo cambiarlo |
 |---|---|---|
 | PostgreSQL | 5432 | en `docker-compose.yml` `ports: "5433:5432"` y `DB_URL=localhost:5433` en `env.properties` |
+| Mail (Mailpit) | 1025; los mails se ven en 8025 | en `docker-compose.yml` y `MAIL_PORT` |
 | Back | 8080 | `SERVER_PORT=8081 ./mvnw spring-boot:run` (y `VITE_API_URL`) |
 | Front (dev) | 5173 | `npm run dev -- --port 5174` (y sumar ese origen a `CORS_ALLOWED_ORIGINS`) |
 | Front (contenedor) | 5173 → 80 | `ports` del servicio `client` |

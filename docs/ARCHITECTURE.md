@@ -61,14 +61,15 @@ erDiagram
   POST ||--o{ COMMENT : tiene
   USER ||--o{ PLAY : juega
   USER ||--o| PLAY_LIMITS : "se pone"
+  USER }o--o{ POST : "le gusta (post_like)"
   USER ||--o{ SUPPORT_CONTACT : envia
   USER { int idUser PK; string email UK; string dni UK; string password; int credits; int age; string role; bool isActive }
-  POST { int idPost PK; string title; string description; datetime created_at; datetime updated_at }
+  POST { int idPost PK; string title; string description; string category; datetime createdAt; datetime updatedAt }
   COMMENT { int idComment PK; string comment; bool isDeleted; datetime createdAt; datetime updatedAt }
   PLAY { long id PK; string game; string bet; string outcome; int amount; int payout; double expectedPayout; datetime playedAt }
   PLAY_LIMITS { int userId PK; int dailyLoss; int maxBet; int sessionMinutes; datetime breakUntil }
   GAME { int id PK; string name; list features; list rules }
-  SUPPORT_CONTACT { int idSupportContact PK; string email; string subject; string description }
+  SUPPORT_CONTACT { int idSupportContact PK; string email; string subject; string description; datetime createdAt; datetime notifiedAt }
 ```
 
 El esquema cambia solo con migraciones de Flyway (`src/main/resources/db/migration`); Hibernate comprueba que coincida y, si no, la app no arranca. V1 es el esquema de 2024: una base que ya lo tenía se toma como punto de partida, sin perder datos.
@@ -91,13 +92,14 @@ Los créditos se cambian con la fila del usuario bloqueada (`findByIdForUpdate`)
 | `GET /stats?days=7` | sesión | 7 o 30 días: total, por día y por juego, con el resultado esperado |
 | `GET, PUT /limits` | sesión | bajar rige ya; subir, en 24 horas |
 | `POST /limits/break` | sesión | pausa de 1, 7 o 30 días |
-| `GET /posts/get[/{id}]`, `POST /posts/save` | sesión | el autor es quien tiene la sesión |
-| `PUT /posts/edit/{id}`, `DELETE /posts/delete/{id}` | dueño o ADMIN | |
-| `GET /comment[/{id}]`, `POST /comment/add` | sesión | |
-| `PUT /comment/update/{id}` | dueño | |
-| `DELETE /comment/delete/{id}` | dueño o ADMIN | |
-| `GET /comment/all` | ADMIN | incluye borrados |
-| `POST /support` | sesión | manda un mail |
+| `GET /posts?category=&page=0`, `GET /posts/{id}` | sesión | de a 10, las nuevas primero, con cantidad de comentarios y me gusta |
+| `POST /posts` | sesión | el autor es quien tiene la sesión |
+| `PUT, DELETE /posts/{id}` | dueño o ADMIN | |
+| `PUT, DELETE /posts/{id}/like` | sesión | repetirlos no cambia nada |
+| `GET, POST /posts/{id}/comments` | sesión | |
+| `PUT /comments/{id}` | dueño | |
+| `DELETE /comments/{id}` | dueño o ADMIN | se oculta, no se borra |
+| `POST /support` | sesión | queda guardado; el mail es un aviso y, si falla, `notifiedAt` queda vacío |
 
 Los pagos viven en `games/` (sin base ni Spring) y las reglas de juego en `PlayLimitsService`; el diseño está en la [spec](specs/conscious-play.md). El azar y la hora se inyectan desde `config/PlayConfig`.
 
@@ -116,7 +118,7 @@ Siempre `application/problem+json` (RFC 9457) con `status`, `detail` (texto para
 | 403 | sin permiso o cuenta desactivada | `FORBIDDEN`, `ACCOUNT_DISABLED` |
 | 404 | no existe | `NOT_FOUND` |
 | 409 | choca con el estado actual | `EMAIL_TAKEN`, `DNI_TAKEN`, `INSUFFICIENT_CREDITS`, `BET_ABOVE_LIMIT`, `DAILY_LOSS_LIMIT`, `SESSION_LIMIT`, `ON_BREAK`, `CONFLICT` |
-| 500, 503 | falla interna o del mail, sin detalles | `INTERNAL_ERROR`, `MAIL_UNAVAILABLE` |
+| 500 | falla interna, sin detalles | `INTERNAL_ERROR` |
 
 Para rechazar algo previsto se lanza `ApiException`; el resto lo traduce `GlobalExceptionHandler`.
 
