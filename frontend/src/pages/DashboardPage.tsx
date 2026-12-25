@@ -11,6 +11,8 @@ const DashboardPage: React.FC = () => {
 
 	useEffect(() => {
 		getProfile();
+		// Solo al entrar al panel: getProfile cambia en cada render y repetiría el pedido sin fin
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	useEffect(() => {

@@ -1,5 +1,3 @@
-/* eslint-disable no-unused-vars */
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import { CardJuego } from '@/components/CardJuego/CardJuego';
 
 interface CardLanding {
