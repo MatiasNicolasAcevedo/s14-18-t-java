@@ -1,19 +1,17 @@
 package com.awaregaming.AwareGaming.service;
 
 import com.awaregaming.AwareGaming.dto.CommentRequestDto;
-import com.awaregaming.AwareGaming.dto.CommentResponseDto;
+import com.awaregaming.AwareGaming.dto.CommentResponse;
 import com.awaregaming.AwareGaming.exceptions.ApiException;
 import com.awaregaming.AwareGaming.model.Comment;
-import com.awaregaming.AwareGaming.model.Post;
 import com.awaregaming.AwareGaming.model.User;
 import com.awaregaming.AwareGaming.repository.ICommentRepository;
-import com.awaregaming.AwareGaming.repository.IPostsRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import java.time.LocalDateTime;
-import java.util.List;
 
+import java.time.Clock;
+import java.util.List;
 
 @Service
 @RequiredArgsConstructor
@@ -21,48 +19,35 @@ import java.util.List;
 public class CommentService {
 
     private final ICommentRepository commentRepository;
-    private final IPostsRepository postsRepository;
-
-    /** Incluye los borrados. */
-    @Transactional(readOnly = true)
-    public List<CommentResponseDto> getAllComments() {
-        return commentRepository.findAll().stream().map(CommentResponseDto::new).toList();
-    }
+    private final PostsService postsService;
+    private final Clock clock;
 
     @Transactional(readOnly = true)
-    public List<CommentResponseDto> getActiveComments() {
-        return commentRepository.findByIsDeletedFalse().stream().map(CommentResponseDto::new).toList();
+    public List<CommentResponse> list(int postId) {
+        postsService.find(postId);
+        return commentRepository.findVisible(postId).stream().map(CommentResponse::new).toList();
     }
 
-    @Transactional(readOnly = true)
-    public CommentResponseDto getCommentById(int id) {
-        return new CommentResponseDto(find(id));
-    }
-
-    public CommentResponseDto addComment(CommentRequestDto request, User author) {
-        if (request.idPost() == null) {
-            throw ApiException.badRequest("Falta la publicación");
-        }
-        Post post = postsRepository.findById(request.idPost())
-                .orElseThrow(() -> ApiException.notFound("No encontramos esa publicación"));
-        return new CommentResponseDto(commentRepository.save(
-                new Comment(0, request.comment().strip(), author, post, false, LocalDateTime.now(), null)));
+    public CommentResponse add(int postId, CommentRequestDto request, User author) {
+        return new CommentResponse(commentRepository.save(Comment.builder()
+                .comment(request.comment().strip()).user(author).post(postsService.find(postId))
+                .createdAt(clock.instant()).build()));
     }
 
     /** Nadie edita las palabras de otro, tampoco un ADMIN. */
-    public CommentResponseDto updateComment(int id, CommentRequestDto request, User caller) {
+    public CommentResponse edit(int id, CommentRequestDto request, User caller) {
         Comment comment = find(id);
         OwnerCheck.requireOwner(comment.getUser(), caller);
         comment.setComment(request.comment().strip());
-        comment.setUpdatedAt(LocalDateTime.now());
-        return new CommentResponseDto(comment);
+        comment.setUpdatedAt(clock.instant());
+        return new CommentResponse(comment);
     }
 
-    public void deleteComment(int id, User caller) {
+    /** Deja de verse, pero no se borra. */
+    public void delete(int id, User caller) {
         Comment comment = find(id);
         OwnerCheck.requireOwnerOrAdmin(comment.getUser(), caller);
         comment.setDeleted(true);
-        comment.setUpdatedAt(LocalDateTime.now());
     }
 
     private Comment find(int id) {

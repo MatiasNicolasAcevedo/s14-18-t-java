@@ -1,6 +1,7 @@
 package com.awaregaming.AwareGaming.security;
 
 import com.awaregaming.AwareGaming.model.Comment;
+import com.awaregaming.AwareGaming.model.Enum.PostCategory;
 import com.awaregaming.AwareGaming.model.Enum.Role;
 import com.awaregaming.AwareGaming.model.Game;
 import com.awaregaming.AwareGaming.model.Post;
@@ -16,7 +17,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 
@@ -29,8 +30,8 @@ class AccessMatrixTest extends IntegrationTest {
     private static final Map<String, String> BODIES = Map.of(
             "user", "{\"firstName\":\"Nuevo\"}",
             "game", "{\"name\":\"Juego\",\"features\":[],\"rules\":[]}",
-            "post", "{\"title\":\"Título\",\"description\":\"Texto\"}",
-            "comment", "{\"comment\":\"Texto\",\"idPost\":{post}}",
+            "post", "{\"title\":\"Título\",\"description\":\"Texto\",\"category\":\"GAMES\"}",
+            "comment", "{\"comment\":\"Texto\"}",
             "roulette", "{\"betTypeRoulette\":\"COLOR\",\"betAmount\":1}",
             "slot", "{\"betAmount\":1}",
             "limits", "{\"maxBet\":10}",
@@ -68,17 +69,17 @@ class AccessMatrixTest extends IntegrationTest {
             GET,    /limits,                     -,        401, 200, 200, 200
             PUT,    /limits,                     limits,   401, 200, 200, 200
             POST,   /limits/break,               break,    401, 200, 200, 200
-            GET,    /posts/get,                  -,        401, 200, 200, 200
-            GET,    /posts/get/{post},           -,        401, 200, 200, 200
-            POST,   /posts/save,                 post,     401, 201, 201, 201
-            PUT,    /posts/edit/{post},          post,     401, 403, 200, 200
-            DELETE, /posts/delete/{post},        -,        401, 403, 204, 204
-            GET,    /comment,                    -,        401, 200, 200, 200
-            GET,    /comment/all,                -,        401, 403, 403, 200
-            GET,    /comment/{comment},          -,        401, 200, 200, 200
-            POST,   /comment/add,                comment,  401, 201, 201, 201
-            PUT,    /comment/update/{comment},   comment,  401, 403, 200, 403
-            DELETE, /comment/delete/{comment},   -,        401, 403, 204, 204
+            GET,    /posts,                      -,        401, 200, 200, 200
+            GET,    /posts/{post},               -,        401, 200, 200, 200
+            POST,   /posts,                      post,     401, 201, 201, 201
+            PUT,    /posts/{post},               post,     401, 403, 200, 200
+            DELETE, /posts/{post},               -,        401, 403, 204, 204
+            PUT,    /posts/{post}/like,          -,        401, 204, 204, 204
+            DELETE, /posts/{post}/like,          -,        401, 204, 204, 204
+            GET,    /posts/{post}/comments,      -,        401, 200, 200, 200
+            POST,   /posts/{post}/comments,      comment,  401, 201, 201, 201
+            PUT,    /comments/{comment},         comment,  401, 403, 200, 403
+            DELETE, /comments/{comment},         -,        401, 403, 204, 204
             POST,   /support,                    support,  401, 204, 204, 204
             GET,    /ruta-que-no-existe,         -,        401, 404, 404, 404
             """)
@@ -97,12 +98,9 @@ class AccessMatrixTest extends IntegrationTest {
     /** Datos nuevos en cada pedido: un borrado no cambia el resultado del siguiente. */
     private int call(String method, String path, String body, Who who) throws Exception {
         User owner = newUser();
-        Post post = new Post();
-        post.setTitle("Título");
-        post.setDescription("Texto");
-        post.setUser(owner);
-        post = posts.save(post);
-        Comment comment = comments.save(new Comment(0, "Texto", owner, post, false, LocalDateTime.now(), null));
+        Post post = posts.save(Post.builder().title("Título").description("Texto").category(PostCategory.GAMES).user(owner)
+                .createdAt(Instant.now()).updatedAt(Instant.now()).build());
+        Comment comment = comments.save(Comment.builder().comment("Texto").user(owner).post(post).createdAt(Instant.now()).build());
         Game game = games.save(Game.builder().name("Juego").features(List.of()).rules(List.of()).build());
 
         Map<String, Object> ids = Map.of("{user}", owner.getIdUser(), "{post}", post.getIdPost(),

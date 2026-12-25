@@ -29,9 +29,9 @@ class TextValidationTest extends IntegrationTest {
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.errors.firstName").exists());
         send(put("/v1/api/user/" + user.getIdUser()), user, "{\"lastName\":\"%s\"}".formatted(blank))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.errors.lastName").exists());
-        send(post("/v1/api/posts/save"), user, "{\"title\":\"%s\",\"description\":\"Texto\"}".formatted(blank))
+        send(post("/v1/api/posts"), user, "{\"title\":\"%s\",\"description\":\"Texto\",\"category\":\"GAMES\"}".formatted(blank))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.errors.title").exists());
-        send(post("/v1/api/comment/add"), user, "{\"comment\":\"%s\",\"idPost\":1}".formatted(blank))
+        send(post("/v1/api/posts/1/comments"), user, "{\"comment\":\"%s\"}".formatted(blank))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.errors.comment").exists());
     }
 
@@ -39,7 +39,7 @@ class TextValidationTest extends IntegrationTest {
     void nullCharacter_answers400AndNotConflict() throws Exception {
         User user = newUser();
 
-        send(post("/v1/api/posts/save"), user, "{\"title\":\"%s\",\"description\":\"Texto\"}".formatted(NUL))
+        send(post("/v1/api/posts"), user, "{\"title\":\"%s\",\"description\":\"Texto\",\"category\":\"GAMES\"}".formatted(NUL))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("INVALID_REQUEST"));
         send(post("/v1/api/auth/login"), user, "{\"email\":\"%s\",\"password\":\"x\"}".formatted(NUL))
                 .andExpect(status().isBadRequest()).andExpect(jsonPath("$.code").value("INVALID_REQUEST"));
@@ -60,8 +60,8 @@ class TextValidationTest extends IntegrationTest {
 
     @Test
     void theApiOnlySpeaksJson() throws Exception {
-        mvc.perform(post("/v1/api/posts/save").header("Authorization", bearer(newUser()))
-                        .contentType("application/yaml").content("title: Hola\ndescription: Texto"))
+        mvc.perform(post("/v1/api/posts").header("Authorization", bearer(newUser()))
+                        .contentType("application/yaml").content("title: Hola\ndescription: Texto\ncategory: GAMES"))
                 .andExpect(status().isUnsupportedMediaType());
     }
 

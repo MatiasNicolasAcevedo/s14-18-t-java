@@ -20,7 +20,7 @@ class EnvironmentConfigTest extends IntegrationTest {
 
     @Test
     void anAllowedOriginCanCallTheApi() throws Exception {
-        mvc.perform(options("/v1/api/posts/save")
+        mvc.perform(options("/v1/api/posts")
                         .header(HttpHeaders.ORIGIN, "http://localhost:5173")
                         .header(HttpHeaders.ACCESS_CONTROL_REQUEST_METHOD, "POST")
                         .header(HttpHeaders.ACCESS_CONTROL_REQUEST_HEADERS, "authorization,content-type"))
@@ -30,7 +30,7 @@ class EnvironmentConfigTest extends IntegrationTest {
 
     @Test
     void anotherOriginIsRejected() throws Exception {
-        mvc.perform(options("/v1/api/posts/save")
+        mvc.perform(options("/v1/api/posts")
                         .header(HttpHeaders.ORIGIN, "http://evil.example")
                         .header(HttpHeaders.ACCESS_CONTROL_REQUEST_METHOD, "POST"))
                 .andExpect(status().isForbidden())
