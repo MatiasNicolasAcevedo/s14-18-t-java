@@ -22,10 +22,12 @@ interface Props {
 	/** Número que queda arriba. */
 	landed: number;
 	round: number;
+	/** Mientras gira, no se cuenta dónde va a parar. */
+	moving: boolean;
 }
 
 /** Rueda europea. La bola queda arriba y la rueda gira hasta llevar ahí el número que salió. */
-export function Wheel({ landed, round }: Props) {
+export function Wheel({ landed, round, moving }: Props) {
 	const rotation = round * TURNS - WHEEL.indexOf(landed) * STEP;
 	const spin = {
 		transition: `transform ${WHEEL_MS}ms cubic-bezier(0.12, 0.7, 0.16, 1)`,
@@ -35,7 +37,11 @@ export function Wheel({ landed, round }: Props) {
 			viewBox='-200 -200 400 400'
 			role='img'
 			aria-label={
-				round ? `Rueda detenida en el ${landed}` : 'Rueda de ruleta europea'
+				moving
+					? 'Rueda girando'
+					: round
+						? `Rueda detenida en el ${landed}`
+						: 'Rueda de ruleta europea'
 			}
 			className='mx-auto w-full max-w-88'
 		>

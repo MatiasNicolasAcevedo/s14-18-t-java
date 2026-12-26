@@ -40,7 +40,7 @@ function Die({
 }) {
 	const [x, y] = FACING[value];
 	return (
-		<div className='size-24 perspective-[40rem]'>
+		<div className='size-24 max-[23rem]:scale-85 perspective-[40rem]'>
 			<div
 				className='size-full transform-3d'
 				style={{ transform: 'rotateX(-18deg) rotateY(22deg)' }}
@@ -79,13 +79,17 @@ function Die({
 interface Props {
 	values: [number, number];
 	round: number;
+	/** Mientras ruedan, no se cuenta qué salió. */
+	moving: boolean;
 }
 
-export const DicePair = ({ values, round }: Props) => (
+export const DicePair = ({ values, round, moving }: Props) => (
 	<div
 		role='img'
-		aria-label={`Dados: ${values[0]} y ${values[1]}`}
-		className='flex min-h-64 items-center justify-center gap-10 rounded-2xl bg-linear-to-br from-brand-soft to-[#ffe3cf]'
+		aria-label={
+			moving ? 'Dados en el aire' : `Dados: ${values[0]} y ${values[1]}`
+		}
+		className='flex min-h-64 items-center justify-center gap-6 sm:gap-10 rounded-2xl bg-linear-to-br from-brand-soft to-[#ffe3cf]'
 	>
 		{values.map((value, index) => (
 			<Die

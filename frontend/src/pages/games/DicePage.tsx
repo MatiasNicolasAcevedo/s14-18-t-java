@@ -13,7 +13,7 @@ const FACES = [1, 2, 3, 4, 5, 6];
 export default function DicePage() {
 	const [send] = usePlayDiceMutation();
 	const { phase, round, rejection, play } = useGame(send, DICE_MS);
-	const { limits, maxBet, blocked, oddsOf } = useTable('DICE');
+	const { limits, failure, maxBet, blocked, oddsOf } = useTable('DICE');
 	const [mode, setMode] = useState<'TOTAL' | 'INDIVIDUAL'>('TOTAL');
 	const [total, setTotal] = useState(7);
 	const [pair, setPair] = useState<[number, number]>([1, 1]);
@@ -25,6 +25,7 @@ export default function DicePage() {
 			title='Dice Aware'
 			subtitle='Dos dados. Cuanto más fácil es una suma, menos paga.'
 			limits={limits}
+			failure={failure}
 			phase={phase}
 			round={round}
 			rejection={rejection}
@@ -36,6 +37,7 @@ export default function DicePage() {
 				<DicePair
 					values={result ? [result.dice1, result.dice2] : [6, 5]}
 					round={round?.number ?? 0}
+					moving={phase === 'moving'}
 				/>
 			}
 		>

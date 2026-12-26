@@ -29,6 +29,9 @@ La ruleta no tiene rueda, no entra en un celular, y los otros dos juegos dicen �
 - El resultado se cuenta neto («Ganaste 350»), y aparte lo cobrado.
 - Slot Care no arma casi aciertos: los símbolos que pasan no dependen del que sale.
 - Las opciones son `radio` comunes: Tab entra al grupo y las flechas eligen. Un test juega las 13 apuestas solo con teclado.
+- El botón conserva el foco mientras se juega: cada Enter es una jugada, y dejarlo apretado no encadena otras.
+- Mientras se mueve, el nombre de la rueda, los dados y los rodillos no cuenta el resultado.
+- Si fallan las cuentas o los límites, se dice y se puede reintentar. Si se corta la red al jugar, avisa que la jugada pudo haberse hecho.
 - La ruleta, los dados y los símbolos se dibujan con SVG y CSS, sin librerías ni imágenes nuevas.
 - Las pantallas con sesión se bajan al entrar: la portada ya no carga el código de los juegos.
 - El panel y el foro siguen con el diseño viejo y se desbordan en el celular: los rehacen T-026 y T-027.

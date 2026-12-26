@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useRef } from 'react';
 import { Link } from 'react-router';
+import { QueryError } from '@/components/Notice/QueryError';
 import type { ApiError } from '@/services/apiError';
 import type { Limits, PlayResult } from '@/types/play';
 import { formatNumber } from '@/utils/numbers';
@@ -11,6 +12,8 @@ interface Props {
 	title: string;
 	subtitle: string;
 	limits?: Limits;
+	/** Por qué no se puede jugar todavía. */
+	failure?: { error: unknown; retry: () => void };
 	phase: Phase;
 	round?: Round<{ betAmount: number }, PlayResult>;
 	rejection?: ApiError;
@@ -51,6 +54,7 @@ export function GameLayout({
 	title,
 	subtitle,
 	limits,
+	failure,
 	phase,
 	round,
 	rejection,
@@ -78,7 +82,16 @@ export function GameLayout({
 			</Link>
 			<h1 className='text-4xl font-black sm:text-5xl'>{title}</h1>
 			<p className='mt-1 mb-5 text-lg'>{subtitle}</p>
-			{limits && <PlayStatus limits={limits} />}
+			{/* Si la jugada chocó con un descanso o una pausa, ya lo dice el rechazo */}
+			{limits && !(rejection && (limits.breakUntil ?? limits.restUntil)) && (
+				<PlayStatus limits={limits} />
+			)}
+			{failure && (
+				<QueryError
+					error={failure.error}
+					onRetry={failure.retry}
+				/>
+			)}
 			<div className='mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)]'>
 				<section
 					ref={sceneRef}
