@@ -33,7 +33,7 @@ export function validateRegistration(values: Record<string, string>) {
 	if (Number.isNaN(age)) errors.birthDate = 'Ingresá tu fecha de nacimiento';
 	else if (age < 18) errors.birthDate = 'Tenés que ser mayor de 18 años';
 	if (!values.accepted)
-		errors.accepted = 'Tenés que aceptar los términos y condiciones';
+		errors.accepted = 'Tenés que aceptar las condiciones de uso';
 	return errors;
 }
 

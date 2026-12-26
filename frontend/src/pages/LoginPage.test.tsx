@@ -51,8 +51,10 @@ describe('ingreso', () => {
 
 		await submit(user);
 
-		expect(await screen.findByRole('alert')).toHaveTextContent(
-			'El email o la contraseña no son correctos',
+		await waitFor(() =>
+			expect(screen.getByRole('alert')).toHaveTextContent(
+				'El email o la contraseña no son correctos',
+			),
 		);
 		expect(
 			screen.getByRole('heading', { name: 'Ingreso' }),
@@ -86,5 +88,6 @@ describe('ingreso', () => {
 			'Ingresá un email válido',
 		);
 		expect(screen.getByLabelText('Contraseña')).toBeInvalid();
+		expect(screen.getByLabelText('Email')).toHaveFocus();
 	});
 });

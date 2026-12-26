@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router';
 import { Posts } from '@/components/Posts/Posts';
 import DashboardPage from '@/pages/DashboardPage';
+import { TermsPage } from '@/pages/TermsPage';
 import ForoMain from '@/pages/ForoMain';
 import LandingPage from '@/pages/LandingPage';
 import { LoginPage } from '@/pages/LoginPage';
@@ -63,6 +64,10 @@ export const AppRoutes = () => (
 				</Route>
 			</Route>
 		</Route>
+		<Route
+			path='condiciones'
+			element={<TermsPage />}
+		/>
 		<Route
 			path='*'
 			element={

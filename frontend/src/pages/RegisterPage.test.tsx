@@ -19,7 +19,7 @@ const fill = async (user: User, changes: Record<string, string> = {}) => {
 	};
 	for (const [label, value] of Object.entries(values))
 		await user.type(screen.getByLabelText(label), value);
-	await user.click(screen.getByLabelText(/Acepto los términos/));
+	await user.click(screen.getByLabelText(/Acepto las condiciones/));
 	await user.click(screen.getByRole('button', { name: 'Crear cuenta' }));
 };
 

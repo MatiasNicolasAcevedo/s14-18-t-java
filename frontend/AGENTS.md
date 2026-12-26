@@ -11,6 +11,6 @@ Solo lo específico del front. Lo general está en el [AGENTS.md raíz](../AGENT
 - Rutas en `src/routes/AppRoutes.tsx`; `RequireSession` y `GuestOnly` deciden quién entra.
 - Tests: `renderApp(ruta, { token })` y MSW (`src/test/`). Un pedido sin respuesta preparada hace fallar el test.
 - Notificaciones con `react-toastify` (`toast.success`, `toast.error`).
-- Estilos con Tailwind 4 (tema en `src/index.css`); imágenes remotas en Cloudinary. No agregues librerías de UI nuevas sin tarea.
+- Estilos con Tailwind 4: colores, sombras y `gutter` (ancho y margen de las secciones) en `src/index.css`. Botones: `Button`, o `buttonStyles()` en un enlace. Imágenes en `src/assets/images`, en WebP. Nada se carga de otros sitios. No agregues librerías de UI nuevas sin tarea.
 - Archivos caros: `pages/RoulletePage.tsx` (669 líneas). Leé por rangos.
 - Cambios de UI: capturas a 375 y 1280 px en el PR.

@@ -1,55 +1,50 @@
 import { Link } from 'react-router';
+import { buttonStyles } from '@/components/Button/styles';
+import { Logo } from '@/components/Logo/Logo';
+
+const SECTIONS = [
+	{ href: '#cuentas', label: 'Las cuentas' },
+	{ href: '#limites', label: 'Límites' },
+	{ href: '#juegos', label: 'Juegos' },
+	{ href: '#comunidad', label: 'Comunidad' },
+];
 
 export function NavBar() {
 	return (
-		<div className='w-full bg-teal-600/20 border border-zinc-500 backdrop-blur-xl sticky top-0 left-0'>
-			<nav className='container mx-auto p-4 flex justify-between items-center relative top-0'>
-				{/* Links a la izquierda */}
-				<div className='w-96 h-6 justify-start items-center gap-8 inline-flex'>
-					<div className='flex-col justify-center items-start inline-flex'>
-						<div className='text-center text-gray-900 text-base font-normal font-Nunito leading-normal'>
-							Home
-						</div>
-					</div>
-					<div className='flex-col justify-center items-start inline-flex'>
-						<div className='text-center text-gray-900 text-base font-normal font-Nunito leading-normal'>
-							<Link to='dashboard/foro'>Foro</Link>
-						</div>
-					</div>
-					<div className='flex-col justify-center items-start inline-flex'>
-						<div className='text-center text-gray-900 text-base font-normal font-Nunito leading-normal'>
-							<Link to='#juegos'>Juegos</Link>
-						</div>
-					</div>
-					<div className='flex-col justify-center items-start inline-flex'>
-						<div className='text-center text-gray-900 text-base font-normal font-Nunito leading-normal'>
-							<Link to='#contacto/foro'>Contacto</Link>
-						</div>
-					</div>
-					<div />
+		<header className='sticky top-0 z-20 border-b bg-white/90 backdrop-blur-lg'>
+			<div className='gutter flex h-18 items-center justify-between gap-4'>
+				<Link to='/'>
+					<Logo className='w-28 sm:w-32' />
+				</Link>
+				<nav
+					aria-label='Secciones'
+					className='hidden gap-8 font-semibold lg:flex'
+				>
+					{SECTIONS.map(({ href, label }) => (
+						<a
+							key={href}
+							href={href}
+							className='py-3 hover:text-brand-deep hover:underline'
+						>
+							{label}
+						</a>
+					))}
+				</nav>
+				<div className='flex items-center gap-1 sm:gap-3'>
+					<Link
+						to='/login'
+						className='px-3 py-3 font-bold hover:underline'
+					>
+						Ingresar
+					</Link>
+					<Link
+						to='/register'
+						className={buttonStyles('glow', 'max-sm:hidden')}
+					>
+						Crear cuenta
+					</Link>
 				</div>
-
-				{/* Logo en el centro */}
-				<div className='flex shrink-0 items-center'>
-					<img
-						className=' h-16 w-36'
-						src='https://res.cloudinary.com/dnxjwcku6/image/upload/v1713282432/Group_1000004231logo-min_fvzzlq.png'
-						alt='Your Company'
-					/>
-				</div>
-
-				{/* Botones a la derecha */}
-				<div className='flex items-center gap-8'>
-					<div className='bg-white w-36 h-12 px-7 py-3 rounded-3xl text-black text-sm font-normal leading-tight shadow-custom'>
-						<div className='flex flex-col items-center'>
-							<Link to={'/login'}>Iniciar sesión</Link>
-						</div>
-					</div>
-					<div className='text-black text-sm font-normal font-Nunito leading-tight'>
-						<Link to='/register'>Registrarse</Link>
-					</div>
-				</div>
-			</nav>
-		</div>
+			</div>
+		</header>
 	);
 }

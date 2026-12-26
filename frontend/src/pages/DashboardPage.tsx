@@ -1,3 +1,4 @@
+import logo from '@/assets/images/logo.webp';
 import { Link, Outlet, useLocation } from 'react-router';
 import MenuIcon from '@/components/MenuIcon/MenuIcon';
 import { useGetProfileQuery } from '@/services/api';
@@ -29,7 +30,7 @@ const DashboardPage = () => {
 					className='w-36'
 				>
 					<img
-						src='https://res.cloudinary.com/dnxjwcku6/image/upload/v1713282432/Group_1000004231logo-min_fvzzlq.png'
+						src={logo}
 						alt='Aware Gaming, ir al panel'
 					/>
 				</Link>

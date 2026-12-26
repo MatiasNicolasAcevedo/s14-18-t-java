@@ -1,30 +1,43 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
+import chips from '@/assets/images/chips.webp';
+import gradient from '@/assets/images/gradient.webp';
+import { Logo } from '@/components/Logo/Logo';
 
 interface Props {
+	title: string;
 	children: ReactNode;
 }
 
-export function AuthLayout({ children }: Props) {
+export function AuthLayout({ title, children }: Props) {
 	return (
-		<div className='relative flex min-h-screen w-full justify-end bg-login-register bg-cover bg-fixed bg-center'>
+		<div
+			className='relative isolate min-h-svh overflow-hidden bg-[#fbe3ec] bg-cover bg-left-top'
+			style={{ backgroundImage: `url(${gradient})` }}
+		>
+			<title>{`${title} · Aware Gaming`}</title>
 			<img
-				className='pointer-events-none absolute left-0 top-20 h-[550px] w-full'
-				src='https://res.cloudinary.com/dnxjwcku6/image/upload/v1713911970/Fichas_i9l8c6.svg'
+				src={chips}
 				alt=''
+				width={640}
+				height={812}
+				className='pointer-events-none absolute -top-10 -left-24 -z-10 w-64 md:top-24 md:left-0 md:w-[42vw] md:max-w-xl'
 			/>
-			<Link
-				to='/'
-				className='absolute left-6 top-6 z-10 hidden w-36 md:block'
-			>
-				<img
-					src='https://res.cloudinary.com/dnxjwcku6/image/upload/v1713282432/Group_1000004231logo-min_fvzzlq.png'
-					alt='Aware Gaming, ir a la portada'
-				/>
-			</Link>
-			<section className='relative w-full md:mr-[8%] md:w-[480px]'>
-				{children}
-			</section>
+			<header className='gutter flex justify-end py-5 md:justify-start'>
+				<Link
+					to='/'
+					aria-label='Aware Gaming, ir a la portada'
+					className='rounded-2xl bg-white/85 px-4 py-2'
+				>
+					<Logo className='w-28' />
+				</Link>
+			</header>
+			<main className='gutter flex justify-center pb-12 md:justify-end lg:pr-24'>
+				<div className='w-full max-w-md rounded-3xl bg-white p-5 shadow-card sm:p-8'>
+					<h1 className='mb-6 text-4xl font-black'>{title}</h1>
+					{children}
+				</div>
+			</main>
 		</div>
 	);
 }

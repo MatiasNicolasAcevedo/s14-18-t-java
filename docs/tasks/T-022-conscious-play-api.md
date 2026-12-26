@@ -1,5 +1,5 @@
 # T-022 · API de juego consciente
-- Estado: En revisión · Esfuerzo: L · Ejecuta: 🧠
+- Estado: Hecha · Esfuerzo: L · Ejecuta: 🧠
 - Rama: `feat/T-022-conscious-play-api` · Depende de: T-021
 - Título del PR: `feat(server): add play limits, breaks, odds and real statistics`
 

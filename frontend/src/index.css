@@ -1,64 +1,94 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+@import '@fontsource-variable/nunito/wght.css';
 @import 'tailwindcss';
 
 @theme {
-	/* En rem, como los de Tailwind: si se mezclan con px, salen desordenados y sm y md ganan en escritorio */
-	--breakpoint-lg: 62.5rem;
-	--breakpoint-xl: 64rem;
-	--breakpoint-2xl: 93.75rem;
+	--font-sans: 'Nunito Variable', 'Nunito', system-ui, sans-serif;
 
-	--color-gray-400: #9ca3af;
-	--color-zinc-500: #838383;
-	--color-teal-600: #0c9595;
+	/* Marca: violeta y naranja de la W. Los tonos «deep» son los que se leen como texto sobre blanco */
+	--color-ink: #26122f;
+	--color-ink-soft: #5c4a66;
+	--color-brand: #8d3da5;
+	--color-brand-deep: #6b2680;
+	--color-brand-soft: #f6ecf9;
+	--color-ember: #fc9a53;
+	--color-ember-deep: #a34a0b;
+	--color-blush: #f77fb9;
+	--color-line: #e6d6ec;
+	--color-danger: #b3172b;
+
+	--shadow-glow:
+		0 10px 24px -8px rgb(107 38 128 / 0.55), inset -2px -2px 12px 0 #d2b1db,
+		inset -3px -3px 8px 0 rgb(141 61 165 / 0.75);
+	--shadow-card: 0 24px 48px -24px rgb(107 38 128 / 0.45);
+
+	/* Nombres de 2024: los usan las pantallas internas hasta T-025, T-026 y T-027 */
 	--color-custom-purple: #8d3da5;
 	--color-custom-pink: #f77fb9;
 	--color-custom-blue: #abb0eb;
 	--color-cool-gray-900: #111827;
-
-	--font-Nunito: 'Nunito', sans-serif;
-	--font-Inter: 'Inter', sans-serif;
-
-	--text-xs: 10px;
-	--text-xl: 32px;
-
-	--radius-50p: 50%;
-
-	--shadow-custom:
-		8px 8px 16px 0px rgba(107, 38, 128, 0.6), -2px -2px 16px 0px #d2b1db inset,
-		-4px -4px 10px 0px #8d3da5 inset;
-	--shadow-custom-inner: 1px 2px 7px 0px rgba(0, 0, 0, 0.25) inset;
-
-	--background-image-transparent-bubble: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1714011725/Group_1000004301_hnmyxi.svg');
-	--background-image-login-register: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713911965/Register-frame_ifhb5x.svg');
-	--background-image-roulette-dashboard: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713889478/ruleta-min_yiakyf.png');
-	--background-image-roulette-lose: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713889478/ruleta_PERDISTE-min_f5vww3.png');
-	--background-image-roulette-win: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713889478/ruleta_Ganaste-min_stmlpg.png');
-	--background-image-blog-background: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713744016/Frame_63-min_zcpmck.png');
-	--background-image-landing-1: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713486393/LANDING_14_6_-min_jiuh9i.png');
-	--background-image-landing-3: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713486825/LANDING_14_2_-min_imxvlz.png');
-	--background-image-landing-4: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713486621/LANDING_14-min_omw6b9.png');
-	--background-image-landing-5: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713487123/contacto_1_-min_u24ot9.png');
-	--background-image-card-roll: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713288751/Group_1000004326-min_weetqq.png');
-	--background-image-card-ruleta: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1713281902/Group_1000004324-min_bzyrgg.png');
-	--background-image-aware-pattern: url('https://res.cloudinary.com/dnxjwcku6/image/upload/v1714005129/foro_3-min_bejggi.png');
+	--font-Nunito: var(--font-sans);
+	--font-Inter: var(--font-sans);
+	--shadow-custom: var(--shadow-glow);
+	--shadow-custom-inner: 1px 2px 7px 0 rgb(0 0 0 / 0.25) inset;
+	--background-image-transparent-bubble: url('@/assets/images/bubbles.svg');
+	--background-image-roulette-dashboard: url('@/assets/images/roulette-table.webp');
+	--background-image-roulette-lose: url('@/assets/images/roulette-lose.webp');
+	--background-image-roulette-win: url('@/assets/images/roulette-win.webp');
+	--background-image-blog-background: url('@/assets/images/comments.webp');
+	--background-image-card-roll: url('@/assets/images/slot.webp');
+	--background-image-card-ruleta: url('@/assets/images/roulette.webp');
+	--background-image-aware-pattern: url('@/assets/images/pattern.webp');
 }
 
 @layer base {
+	html {
+		scroll-behavior: smooth;
+		scroll-padding-top: 5rem;
+	}
+
+	body {
+		background: #fff;
+		color: var(--color-ink);
+	}
+
 	*,
 	::before,
 	::after {
-		border-color: var(--color-gray-200);
+		border-color: var(--color-line);
+	}
+
+	:focus-visible {
+		outline: 3px solid var(--focus, var(--color-brand-deep));
+		outline-offset: 3px;
+	}
+
+	button:not(:disabled) {
+		cursor: pointer;
+	}
+
+	h1,
+	h2,
+	h3 {
+		text-wrap: balance;
+	}
+
+	input[type='range'],
+	input[type='checkbox'],
+	input[type='radio'] {
+		accent-color: var(--color-brand);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
 	}
 }
 
-html {
-	scroll-behavior: smooth;
-}
-
-button:not(:disabled) {
-	cursor: pointer;
-}
-
-h1 {
-	-webkit-text-stroke: 1px #fff;
+/* Ancho de lectura y margen lateral de todas las secciones */
+@utility gutter {
+	width: 100%;
+	max-width: 78rem;
+	margin-inline: auto;
+	padding-inline: clamp(1rem, 4vw, 2.5rem);
 }
