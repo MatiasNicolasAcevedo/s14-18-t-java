@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useId, useRef } from 'react';
+import { type ReactNode, useLayoutEffect, useId, useRef } from 'react';
 
 interface Props {
 	title: string;
@@ -12,7 +12,8 @@ export function Dialog({ title, onClose, children }: Props) {
 	const ref = useRef<HTMLDialogElement>(null);
 	const id = useId();
 
-	useEffect(() => {
+	// Antes de que se vaya de la pantalla: al cerrarse, devuelve el foco al botón que la abrió
+	useLayoutEffect(() => {
 		const dialog = ref.current;
 		dialog?.showModal();
 		return () => dialog?.close();

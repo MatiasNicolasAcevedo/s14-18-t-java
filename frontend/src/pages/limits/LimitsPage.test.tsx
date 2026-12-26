@@ -44,7 +44,8 @@ describe('límites', () => {
 			dailyLoss: { value: dailyLoss, next: null, nextAt: null },
 		}));
 		const { user, loss } = await open();
-		expect(loss.getByRole('button')).toBeDisabled();
+		expect(loss.getByRole('button')).toHaveAttribute('aria-disabled', 'true');
+		await user.click(loss.getByRole('button'));
 
 		fireEvent.change(loss.getByRole('slider'), { target: { value: '100' } });
 		expect(loss.getByText('Bajarlo vale en el momento.')).toBeInTheDocument();
@@ -54,6 +55,7 @@ describe('límites', () => {
 
 		expect(await screen.findByText(/de 100 créditos/)).toBeInTheDocument();
 		expect(bodies).toEqual([{ dailyLoss: 100 }]);
+		expect(loss.getByRole('button', { name: 'Guardar' })).toHaveFocus();
 	});
 
 	it('subirlo queda en espera y se puede cancelar', async () => {
@@ -81,6 +83,11 @@ describe('límites', () => {
 			expect(loss.queryByText(/Pasa a/)).not.toBeInTheDocument(),
 		);
 		expect(bodies).toEqual([{ dailyLoss: 300 }, { dailyLoss: 200 }]);
+		await waitFor(() =>
+			expect(
+				screen.getByRole('region', { name: 'Pérdida por día' }),
+			).toHaveFocus(),
+		);
 	});
 
 	it('si la API no guarda el cambio, lo dice', async () => {

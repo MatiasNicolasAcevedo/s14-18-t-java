@@ -1,5 +1,5 @@
 # T-024 · Sistema visual, portada y acceso
-- Estado: En revisión · Esfuerzo: L · Ejecuta: 🧠
+- Estado: Hecho · PR [#12](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/12) · Esfuerzo: L · Ejecuta: 🧠
 - Rama: `feat/T-024-client-design-landing` · Depende de: T-019
 - Título del PR: `feat(client): rebuild landing and access with a responsive design system`
 

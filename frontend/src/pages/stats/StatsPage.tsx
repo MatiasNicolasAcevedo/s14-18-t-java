@@ -84,7 +84,7 @@ export default function StatsPage() {
 							<thead className='text-sm text-ink-soft'>
 								<tr>
 									<th className='pb-1 font-semibold'>Juego</th>
-									<th className='pb-1 pl-2 text-right font-semibold'>
+									<th className='pb-1 pl-2 text-right font-semibold max-sm:hidden'>
 										Apostado
 									</th>
 									<th className='pb-1 pl-2 text-right font-semibold'>
@@ -102,7 +102,7 @@ export default function StatsPage() {
 										className='border-t'
 									>
 										<th className='py-3 pr-2 font-bold'>{GAME_NAMES[game]}</th>
-										<td className='text-right'>
+										<td className='text-right max-sm:hidden'>
 											{formatNumber(totals.wagered)}
 										</td>
 										<td className='text-right font-extrabold'>

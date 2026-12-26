@@ -63,8 +63,7 @@ export default function LimitsPage() {
 					<div className='grid gap-5 md:grid-cols-3'>
 						{LIMITS.map(({ name, ...rest }) => (
 							<LimitForm
-								// Al regir otro valor, el control vuelve a empezar desde ahí
-								key={`${name}-${limits[name].value}`}
+								key={name}
 								name={name}
 								limit={limits[name]}
 								{...rest}

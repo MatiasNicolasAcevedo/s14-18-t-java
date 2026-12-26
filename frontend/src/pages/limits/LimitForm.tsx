@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Button } from '@/components/Button/Button';
 import { FormError } from '@/components/Field/FormError';
 import { Slider } from '@/components/Slider/Slider';
@@ -20,13 +20,28 @@ interface Props {
 }
 
 export function LimitForm({ name, title, text, unit, limit, ...range }: Props) {
+	const section = useRef<HTMLElement>(null);
+	const [current, setCurrent] = useState(limit.value);
 	const [wanted, setWanted] = useState(limit.value);
+	// Al regir otro valor, el control vuelve a empezar desde ahí
+	if (current !== limit.value) {
+		setCurrent(limit.value);
+		setWanted(limit.value);
+	}
 	const [change, { isLoading, error }] = useChangeLimitsMutation();
 	const raising = wanted > limit.value;
 	const amount = (value: number) => `${formatNumber(value)} ${unit}`;
 
+	const cancel = async () => {
+		await change({ [name]: limit.value });
+		// El botón desaparece: el foco se queda en este límite
+		section.current?.focus();
+	};
+
 	return (
 		<section
+			ref={section}
+			tabIndex={-1}
 			aria-label={title}
 			className='flex flex-col rounded-3xl bg-white p-5 shadow-card sm:p-6'
 		>
@@ -55,7 +70,7 @@ export function LimitForm({ name, title, text, unit, limit, ...range }: Props) {
 				<Button
 					variant='solid'
 					className='w-full'
-					disabled={wanted === limit.value}
+					unavailable={wanted === limit.value}
 					busy={isLoading && 'Guardando…'}
 					onClick={() => change({ [name]: wanted })}
 				>
@@ -70,8 +85,7 @@ export function LimitForm({ name, title, text, unit, limit, ...range }: Props) {
 						</p>
 						<button
 							type='button'
-							disabled={isLoading}
-							onClick={() => change({ [name]: limit.value })}
+							onClick={cancel}
 							className='min-h-11 font-bold text-brand-deep underline'
 						>
 							Cancelar el cambio

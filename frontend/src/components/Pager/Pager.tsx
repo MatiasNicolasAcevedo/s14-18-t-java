@@ -16,7 +16,8 @@ export function Pager({ page, totalPages, onChange }: Props) {
 		>
 			<Button
 				variant='outline'
-				disabled={page === 0}
+				className='max-sm:px-4'
+				unavailable={page === 0}
 				onClick={() => onChange(page - 1)}
 			>
 				Anterior
@@ -26,7 +27,8 @@ export function Pager({ page, totalPages, onChange }: Props) {
 			</span>
 			<Button
 				variant='outline'
-				disabled={page + 1 >= totalPages}
+				className='max-sm:px-4'
+				unavailable={page + 1 >= totalPages}
 				onClick={() => onChange(page + 1)}
 			>
 				Siguiente
