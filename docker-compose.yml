@@ -1,5 +1,5 @@
 # Stack local de Aware Gaming.
-#   Solo la base:       docker compose up -d --wait
+#   Base y mail:        docker compose up -d --wait
 #   Todo (db+back+front): docker compose --profile app up -d --build --wait
 #   Apagar y borrar datos: docker compose --profile app down -v
 # Credenciales SOLO para local, iguales a backend/AwareGaming/env.properties.example
@@ -22,6 +22,13 @@ services:
       timeout: 3s
       retries: 20
 
+  # Recibe los mails de la app y los muestra en http://localhost:8025. No le envía nada a nadie.
+  mail:
+    image: axllent/mailpit:v1.27
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
   server:
     profiles: ["app"]
     build:
@@ -39,8 +46,9 @@ services:
       JWT_EXPIRATION_MINUTES: 120
       CORS_ALLOWED_ORIGINS: http://localhost:5173
       DEMO_DATA: "true"
-      MAIL_HOST: smtp.gmail.com
-      MAIL_PORT: 587
+      MAIL_HOST: mail
+      MAIL_PORT: 1025
+      MAIL_SECURE: "false"
       MAIL_USERNAME: support@awaregaming.local
       MAIL_PASSWORD: not-a-real-password
     ports:

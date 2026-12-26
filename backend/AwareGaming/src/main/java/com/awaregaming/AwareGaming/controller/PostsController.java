@@ -1,24 +1,18 @@
 package com.awaregaming.AwareGaming.controller;
 
-import com.awaregaming.AwareGaming.dto.PostsRequestDTO;
-import com.awaregaming.AwareGaming.dto.PostsResponseDTO;
+import com.awaregaming.AwareGaming.dto.*;
+import com.awaregaming.AwareGaming.model.Enum.PostCategory;
 import com.awaregaming.AwareGaming.model.User;
+import com.awaregaming.AwareGaming.service.CommentService;
 import com.awaregaming.AwareGaming.service.PostsService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.hibernate.validator.constraints.Range;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
-import org.springframework.web.bind.annotation.RestController;
-import java.util.List;
+import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 
 @RestController
 @RequestMapping("v1/api/posts")
@@ -26,32 +20,57 @@ import java.util.List;
 public class PostsController {
 
     private final PostsService postsService;
+    private final CommentService commentService;
 
-    @GetMapping("/get")
-    public List<PostsResponseDTO> getAllPosts() {
-        return postsService.getAllPosts();
+    @GetMapping
+    public PostPageResponse list(@RequestParam(required = false) PostCategory category,
+                                 @RequestParam(defaultValue = "0") @Range(min = 0, max = 10_000) int page, @AuthenticationPrincipal User user) {
+        return postsService.list(category, page, user);
     }
 
-    @GetMapping("/get/{idPost}")
-    public PostsResponseDTO getPostById(@PathVariable int idPost) {
-        return postsService.getPost(idPost);
+    @GetMapping("/{id}")
+    public PostResponse get(@PathVariable int id, @AuthenticationPrincipal User user) {
+        return postsService.get(id, user);
     }
 
-    @PostMapping("/save")
+    @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public PostsResponseDTO savePost(@Valid @RequestBody PostsRequestDTO request, @AuthenticationPrincipal User user) {
-        return postsService.savePost(request, user);
+    public PostResponse create(@Valid @RequestBody PostRequest request, @AuthenticationPrincipal User user) {
+        return postsService.create(request, user);
     }
 
-    @PutMapping("/edit/{idPost}")
-    public PostsResponseDTO editPost(@PathVariable int idPost, @Valid @RequestBody PostsRequestDTO request,
-                                     @AuthenticationPrincipal User user) {
-        return postsService.editPost(idPost, request, user);
+    @PutMapping("/{id}")
+    public PostResponse edit(@PathVariable int id, @Valid @RequestBody PostRequest request, @AuthenticationPrincipal User user) {
+        return postsService.edit(id, request, user);
     }
 
-    @DeleteMapping("/delete/{idPost}")
+    @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deletePost(@PathVariable int idPost, @AuthenticationPrincipal User user) {
-        postsService.deletePost(idPost, user);
+    public void delete(@PathVariable int id, @AuthenticationPrincipal User user) {
+        postsService.delete(id, user);
+    }
+
+    @PutMapping("/{id}/like")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void like(@PathVariable int id, @AuthenticationPrincipal User user) {
+        postsService.like(id, user);
+    }
+
+    @DeleteMapping("/{id}/like")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void unlike(@PathVariable int id, @AuthenticationPrincipal User user) {
+        postsService.unlike(id, user);
+    }
+
+    @GetMapping("/{id}/comments")
+    public List<CommentResponse> comments(@PathVariable int id) {
+        return commentService.list(id);
+    }
+
+    @PostMapping("/{id}/comments")
+    @ResponseStatus(HttpStatus.CREATED)
+    public CommentResponse comment(@PathVariable int id, @Valid @RequestBody CommentRequestDto request,
+                                   @AuthenticationPrincipal User user) {
+        return commentService.add(id, request, user);
     }
 }

@@ -122,7 +122,7 @@ class ConsciousPlayTest extends IntegrationTest {
                     .andExpect(jsonPath("$.code").value("ON_BREAK"))
                     .andExpect(jsonPath("$.availableAt").value("2027-03-11T15:00:00Z"));
         }
-        for (String path : new String[]{"stats", "plays", "limits", "posts/get"}) {
+        for (String path : new String[]{"stats", "plays", "limits", "posts"}) {
             send(get("/v1/api/" + path)).andExpect(status().isOk());
         }
 

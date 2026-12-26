@@ -1,12 +1,15 @@
 package com.awaregaming.AwareGaming.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
+import java.time.Instant;
+
+/** Un pedido de ayuda. Queda guardado aunque el aviso por mail no salga. */
 @Entity
-@Data
+@Getter
+@Setter
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class SupportContact {
@@ -21,8 +24,12 @@ public class SupportContact {
     private String subject;
     private String description;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idUser")
     private User user;
 
+    private Instant createdAt;
+
+    /** Cuándo salió el mail; {@code null} si no salió. */
+    private Instant notifiedAt;
 }

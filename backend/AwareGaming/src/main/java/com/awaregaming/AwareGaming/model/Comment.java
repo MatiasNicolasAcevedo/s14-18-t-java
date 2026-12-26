@@ -1,40 +1,36 @@
 package com.awaregaming.AwareGaming.model;
 
-import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Size;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 @Entity
-@Data
-@AllArgsConstructor
+@Getter
+@Setter
+@Builder
 @NoArgsConstructor
+@AllArgsConstructor
 public class Comment {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int idComment;
 
-    @Size(min = 1, max = 500)
     private String comment;
 
-    @ManyToOne
-    @JoinColumn(name = "idUser", nullable = false, updatable = false)
-    @JsonBackReference
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idUser")
     private User user;
 
-    @ManyToOne
-    @JoinColumn(name = "idPost", nullable = false, updatable = false)
-    @JsonBackReference
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idPost")
     private Post post;
 
     private boolean isDeleted;
 
-    private LocalDateTime createdAt;
-    private LocalDateTime updatedAt;
+    private Instant createdAt;
 
+    /** {@code null} si nunca se editó. */
+    private Instant updatedAt;
 }

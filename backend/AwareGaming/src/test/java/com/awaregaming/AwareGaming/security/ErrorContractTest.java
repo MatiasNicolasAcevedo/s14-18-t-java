@@ -80,7 +80,7 @@ class ErrorContractTest extends IntegrationTest {
     }
 
     @ParameterizedTest
-    @ValueSource(strings = {"/user/999999", "/posts/get/999999", "/game/999999", "/comment/999999"})
+    @ValueSource(strings = {"/user/999999", "/posts/999999", "/game/999999", "/posts/999999/comments"})
     void missingResource_answers404(String path) throws Exception {
         mvc.perform(get("/v1/api" + path).header("Authorization", bearer(newUser(Role.ADMIN))))
                 .andExpect(status().isNotFound())

@@ -1,5 +1,5 @@
 # T-021 · Spring Boot 4, Java 21 y Flyway
-- Estado: En revisión · Esfuerzo: L · Ejecuta: 🧠
+- Estado: Hecho · Esfuerzo: L · Ejecuta: 🧠
 - Rama: `build/T-021-server-upgrade` · Depende de: T-020, T-007
 - Título del PR: `build(server): upgrade to spring boot 4.2, java 21 and flyway`
 

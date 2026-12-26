@@ -7,7 +7,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
-import org.springframework.mail.MailException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -52,12 +51,6 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         }
         log.warn("Conflicto de datos: {}", e.getMostSpecificCause().getClass().getSimpleName());
         return Problems.of(HttpStatus.CONFLICT, "CONFLICT", "Los datos chocan con otros ya guardados");
-    }
-
-    @ExceptionHandler
-    ProblemDetail mail(MailException e) {
-        log.error("No se pudo enviar el mail", e);
-        return Problems.of(HttpStatus.SERVICE_UNAVAILABLE, "MAIL_UNAVAILABLE", "No pudimos enviar el mensaje. Probá más tarde");
     }
 
     @ExceptionHandler

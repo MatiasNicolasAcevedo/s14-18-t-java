@@ -72,7 +72,7 @@ cp backend/AwareGaming/env.properties.example backend/AwareGaming/env.properties
 cp frontend/.env.local.example frontend/.env.local
 ```
 
-En producción hay que definir en el proveedor (solo nombres): `DB_URL`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, `CORS_ALLOWED_ORIGINS`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD` (back) y `VITE_API_URL` (front, al compilar). Detalle de cada variable en [docs/SETUP.md](docs/SETUP.md).
+En producción hay que definir en el proveedor (solo nombres): `DB_URL`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, `CORS_ALLOWED_ORIGINS`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_SECURE` (sin definir vale `true`), `MAIL_USERNAME`, `MAIL_PASSWORD` (back) y `VITE_API_URL` (front, al compilar). Detalle de cada variable en [docs/SETUP.md](docs/SETUP.md).
 
 ### Opción A · Todo en contenedores (la más simple)
 
@@ -97,12 +97,13 @@ docker compose --profile app up -d --build --wait
 3. Abrir:
    - Front: <http://localhost:5173>
    - Swagger: <http://localhost:8080/swagger-ui/index.html>
-   - Usuario de prueba (seed): `monicavelarde@gmail.com` / `user1`
+   - Mails que manda la app (Mailpit): <http://localhost:8025>
+   - Usuario de prueba (seed): `mora@awaregaming.local` / `Demo1234!`
 
    El login por API también se puede probar solo:
 
 ```bash
-curl -s -X POST http://localhost:8080/v1/api/auth/login -H 'Content-Type: application/json' -d '{"email":"monicavelarde@gmail.com","password":"user1"}'
+curl -s -X POST http://localhost:8080/v1/api/auth/login -H 'Content-Type: application/json' -d '{"email":"mora@awaregaming.local","password":"Demo1234!"}'
 ```
 
 **Resultado esperado:** `{"data":{"token":"eyJ..."},"message":"Welcome to AwareGaming"}`
@@ -161,7 +162,7 @@ docker compose up -d --wait
 curl -s http://localhost:8080/actuator/health
 ```
 
-→ `"status":"UP"`. El seed (10 usuarios, un ADMIN, posts y comentarios) se carga al arrancar si la base está vacía.
+→ `"status":"UP"`. Los datos de ejemplo (cinco personas inventadas, el foro y un mes de jugadas de Mora) se cargan al arrancar si la base está vacía. Todas entran con `Demo1234!`; la ADMIN es `admin@awaregaming.local`.
 
 5. **Levantar el front** (en otra terminal, desde `frontend`):
 
@@ -175,7 +176,7 @@ npm run dev
 
 **Resultado esperado:** `Local: http://localhost:5173/`. Abrila: la landing carga y las llamadas van a `http://localhost:8080/v1` (lo define `frontend/.env.local`).
 
-6. **Iniciar sesión** con `monicavelarde@gmail.com` / `user1`.
+6. **Iniciar sesión** con `mora@awaregaming.local` / `Demo1234!`.
 
 7. **Verificar todo** (desde la raíz):
 
@@ -183,7 +184,7 @@ npm run dev
 ./scripts/verify.sh
 ```
 
-**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (159) ✅ cobertura [JDK 21] · client: ✅ lint ✅ build ✅ tests (23) ✅ cobertura`.
+**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (165) ✅ cobertura [JDK 21] · client: ✅ lint ✅ build ✅ tests (23) ✅ cobertura`.
 
 8. **Apagar y limpiar:** `Ctrl+C` en las terminales del back y del front, y desde la raíz:
 
