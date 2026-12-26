@@ -1,5 +1,6 @@
 import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
+import type { Limits, Odds, OddsByGame } from '@/types/play';
 import type { User } from '@/types/user';
 
 export const API = 'http://api.test/v1/api';
@@ -27,6 +28,63 @@ export const problem = (
 		{ status, headers: { 'Content-Type': 'application/problem+json' } },
 	);
 
+export const limits: Limits = {
+	dailyLoss: { value: 200, next: null, nextAt: null },
+	maxBet: { value: 50, next: null, nextAt: null },
+	sessionMinutes: { value: 30, next: null, nextAt: null },
+	lostToday: 40,
+	sessionPlayed: 12,
+	restUntil: null,
+	breakUntil: null,
+};
+
+const oneIn = (bet: string, wins: number, of: number, pays: number): Odds => ({
+	bet,
+	winChance: wins / of,
+	returnRate: (wins * pays) / of,
+	lossPer100: Math.round((1 - (wins * pays) / of) * 1000) / 10,
+	prizes: [{ multiplier: pays, chance: wins / of }],
+});
+
+export const odds: OddsByGame = {
+	ROULETTE: [
+		oneIn('NUMBER', 1, 37, 36),
+		...['COLOR', 'WHITE', 'EVEN', 'ODD', 'LOWER_NUMBERS', 'HIGH_NUMBERS'].map(
+			bet => oneIn(bet, 18, 37, 2),
+		),
+		...[
+			'FIRST_DOZEN',
+			'SECOND_DOZEN',
+			'THIRD_DOZEN',
+			'FIRST_ROW',
+			'SECOND_ROW',
+			'THIRD_ROW',
+		].map(bet => oneIn(bet, 12, 37, 3)),
+	],
+	DICE: [
+		...[35, 17, 11, 8, 7, 5, 7, 8, 11, 17, 35].map((pays, index) =>
+			oneIn(`TOTAL:${index + 2}`, 6 - Math.abs(5 - index), 36, pays),
+		),
+		oneIn('PAIR', 1, 36, 35),
+	],
+	SLOT: [
+		{
+			bet: 'LINE',
+			winChance: 0.1,
+			returnRate: 0.916,
+			lossPer100: 8.4,
+			prizes: [
+				{ multiplier: 150, chance: 0.001 },
+				{ multiplier: 30, chance: 0.008 },
+				{ multiplier: 10, chance: 0.027 },
+				{ multiplier: 4, chance: 0.064 },
+			],
+		},
+	],
+};
+
 export const server = setupServer(
 	http.get(`${API}/user`, () => HttpResponse.json(ana)),
+	http.get(`${API}/limits`, () => HttpResponse.json(limits)),
+	http.get(`${API}/game/odds`, () => HttpResponse.json(odds)),
 );

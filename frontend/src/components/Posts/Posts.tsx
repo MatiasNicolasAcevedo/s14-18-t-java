@@ -1,6 +1,6 @@
 import { CardForo } from '../CardForo/CardForo';
 
-export const Posts = () => {
+const Posts = () => {
 	return (
 		<>
 			<CardForo />
@@ -9,3 +9,4 @@ export const Posts = () => {
 		</>
 	);
 };
+export default Posts;

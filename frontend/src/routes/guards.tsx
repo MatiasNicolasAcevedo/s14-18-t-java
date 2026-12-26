@@ -20,7 +20,7 @@ export function GuestOnly() {
 	return token ? (
 		<Navigate
 			replace
-			to='/dashboard/profile'
+			to='/panel'
 		/>
 	) : (
 		<Outlet />

@@ -6,7 +6,7 @@ import { EditProfileForm } from '@/components/EditProfileForm/EditProfileForm';
 import { Link } from 'react-router';
 import { useGetProfileQuery } from '@/services/api';
 
-export const ProfilePage = () => {
+const ProfilePage = () => {
 	const [showProfile2, setShowProfile2] = useState(false);
 	const { data: user } = useGetProfileQuery();
 
@@ -16,7 +16,8 @@ export const ProfilePage = () => {
 	const { firstName, lastName, email, credits } = user;
 
 	return (
-		<>
+		<div className='flex flex-col gap-3 xl:flex-row'>
+			<title>Panel · Aware Gaming</title>
 			<div className='flex w-full flex-col gap-3 xl:w-2/5'>
 				<div className='flex w-full gap-3 '>
 					<div className=' bg-[#0c959526] backdrop-blur-md flex flex-col  items-start p-8 justify-between w-1/2 rounded-[17px]'>
@@ -158,7 +159,7 @@ export const ProfilePage = () => {
 								SPIN WISE
 							</h1>
 							<Link
-								to='/dashboard/roullete'
+								to='/juegos/ruleta'
 								className='w-[86px] h-8 px-3 py-1.5 text-gray-800 text-sm font-bold font-Nunito leading-tight bg-gray-100 rounded-lg border border-gray-100 flex justify-center items-center gap-2 hover:bg-gray-200 focus:bg-gray-300 active:bg-gray-400'
 							>
 								jugar
@@ -188,6 +189,8 @@ export const ProfilePage = () => {
 					</div>
 				</div>
 			</div>
-		</>
+		</div>
 	);
 };
+
+export default ProfilePage;

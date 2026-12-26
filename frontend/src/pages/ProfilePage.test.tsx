@@ -5,7 +5,7 @@ import { renderApp } from '@/test/renderApp';
 import { ana, API, problem, server } from '@/test/server';
 
 const openForm = async () => {
-	const { user } = renderApp('/dashboard/profile', { token: 'vigente' });
+	const { user } = renderApp('/panel', { token: 'vigente' });
 	await user.click(await screen.findByRole('button', { name: 'Ver Perfil' }));
 	return user;
 };

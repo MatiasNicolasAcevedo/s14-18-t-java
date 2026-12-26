@@ -6,7 +6,15 @@ import {
 } from '@reduxjs/toolkit/query/react';
 import { sessionExpired, type Session } from '@/store/session/slice';
 import type { Credentials, Registration } from '@/types/session';
-import type { PlayRoulleteDTO, RoulleteResult } from '@/types/roullete';
+import type {
+	DiceBet,
+	DiceResult,
+	Limits,
+	OddsByGame,
+	RouletteBet,
+	RouletteResult,
+	SlotResult,
+} from '@/types/play';
 import type { User, UserUpdate } from '@/types/user';
 import { type ApiError, toApiError } from './apiError';
 
@@ -53,7 +61,7 @@ const readToken = (response: AuthResponse) => response.data.token;
 
 export const api = createApi({
 	baseQuery,
-	tagTypes: ['Profile'],
+	tagTypes: ['Profile', 'Play'],
 	endpoints: build => ({
 		login: build.mutation<string, Credentials>({
 			query: body => ({ url: '/auth/login', method: 'POST', body }),
@@ -75,9 +83,20 @@ export const api = createApi({
 			}),
 			invalidatesTags: (_result, error) => (error ? [] : ['Profile']),
 		}),
-		playRoulette: build.mutation<RoulleteResult, PlayRoulleteDTO>({
+		getOdds: build.query<OddsByGame, void>({ query: () => '/game/odds' }),
+		getLimits: build.query<Limits, void>({
+			query: () => '/limits',
+			providesTags: ['Play'],
+		}),
+		// Sin invalidar nada: los créditos se actualizan cuando termina la animación (games/useGame.ts)
+		playRoulette: build.mutation<RouletteResult, RouletteBet>({
 			query: body => ({ url: '/game/play-roulette', method: 'POST', body }),
-			invalidatesTags: ['Profile'],
+		}),
+		playDice: build.mutation<DiceResult, DiceBet>({
+			query: body => ({ url: '/game/play-dice', method: 'POST', body }),
+		}),
+		playSlot: build.mutation<SlotResult, { betAmount: number }>({
+			query: body => ({ url: '/game/play-slot', method: 'POST', body }),
 		}),
 	}),
 });
@@ -87,5 +106,9 @@ export const {
 	useRegisterMutation,
 	useGetProfileQuery,
 	useUpdateProfileMutation,
+	useGetOddsQuery,
+	useGetLimitsQuery,
 	usePlayRouletteMutation,
+	usePlayDiceMutation,
+	usePlaySlotMutation,
 } = api;
