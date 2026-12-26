@@ -25,7 +25,7 @@ type Selection = Omit<RouletteBet, 'betAmount'>;
 export default function RoulettePage() {
 	const [send] = usePlayRouletteMutation();
 	const { phase, round, rejection, play } = useGame(send, WHEEL_MS);
-	const { limits, maxBet, blocked, oddsOf } = useTable('ROULETTE');
+	const { limits, failure, maxBet, blocked, oddsOf } = useTable('ROULETTE');
 	const [bet, setBet] = useState<Selection>();
 	const landed = round?.result.winningNumber ?? 0;
 	const busy = phase === 'sending' || phase === 'moving';
@@ -48,6 +48,7 @@ export default function RoulettePage() {
 			title='Spin Wise'
 			subtitle='Ruleta europea: 37 números y un solo cero.'
 			limits={limits}
+			failure={failure}
 			phase={phase}
 			round={round}
 			rejection={rejection}
@@ -56,6 +57,7 @@ export default function RoulettePage() {
 				<Wheel
 					landed={landed}
 					round={round?.number ?? 0}
+					moving={phase === 'moving'}
 				/>
 			}
 		>
@@ -92,6 +94,7 @@ export default function RoulettePage() {
 				</div>
 			</fieldset>
 			<BetPanel
+				picked={Boolean(bet)}
 				odds={bet && oddsOf(bet.betTypeRoulette)}
 				maxBet={maxBet}
 				phase={phase}

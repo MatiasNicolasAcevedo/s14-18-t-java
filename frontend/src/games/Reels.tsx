@@ -29,12 +29,18 @@ const strip = (final: SlotSymbol, reel: number, round: number) => {
 interface Props {
 	symbols: SlotSymbol[];
 	round: number;
+	/** Mientras giran, no se cuenta qué salió. */
+	moving: boolean;
 }
 
-export const Reels = ({ symbols, round }: Props) => (
+export const Reels = ({ symbols, round, moving }: Props) => (
 	<div
 		role='img'
-		aria-label={`Rodillos: ${symbols.map(symbol => SYMBOL_NAMES[symbol]).join(', ')}`}
+		aria-label={
+			moving
+				? 'Rodillos girando'
+				: `Rodillos: ${symbols.map(symbol => SYMBOL_NAMES[symbol]).join(', ')}`
+		}
 		className='rounded-3xl bg-linear-to-b from-[#ffd3a3] via-[#c9763a] to-[#8a4316] p-3 shadow-card'
 	>
 		<div className='grid grid-cols-3 gap-2 rounded-2xl bg-[#3d1249] p-2'>

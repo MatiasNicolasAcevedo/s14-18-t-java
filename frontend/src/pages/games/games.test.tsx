@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it, vi } from 'vitest';
 import { renderApp } from '@/test/renderApp';
@@ -101,6 +101,41 @@ describe('ruleta', () => {
 		});
 	});
 
+	it('con el foco en el botón, cada Enter es una jugada', async () => {
+		const bets = answerPlay('play-roulette', {
+			result: 'LOSE',
+			winningNumber: 0,
+			winningAmount: 0,
+			numberColor: 'WHITE',
+			newCredit: 990,
+		});
+		const { user } = await open('/juegos/ruleta');
+		await user.click(screen.getByRole('radio', { name: 'Par' }));
+		await user.tab();
+		await user.tab();
+
+		for (const played of [1, 2, 3]) {
+			await user.keyboard('{Enter}');
+			await waitFor(() => expect(bets).toHaveLength(played));
+			expect(
+				await screen.findByRole('button', { name: /Apostar/ }),
+			).toHaveFocus();
+		}
+	});
+
+	it('dejar apretado Enter no encadena jugadas', async () => {
+		const { user } = await open('/juegos/ruleta');
+		await user.click(screen.getByRole('radio', { name: 'Par' }));
+		const button = screen.getByRole('button', { name: /Apostar/ });
+		await waitFor(() => expect(button).toBeEnabled());
+
+		// El navegador hace clic solo si nadie frena la tecla
+		expect(fireEvent.keyDown(button, { key: 'Enter' })).toBe(true);
+		expect(fireEvent.keyDown(button, { key: 'Enter', repeat: true })).toBe(
+			false,
+		);
+	});
+
 	it.each([
 		['INSUFFICIENT_CREDITS', 'No te alcanzan los créditos'],
 		['BET_ABOVE_LIMIT', 'Pasa tu apuesta máxima'],
@@ -138,6 +173,27 @@ describe('ruleta', () => {
 });
 
 describe('límites en la mesa', () => {
+	it.each(['/limits', '/game/odds'])(
+		'si falla %s lo explica y se puede reintentar',
+		async path => {
+			server.use(
+				http.get(`${API}${path}`, () => HttpResponse.error(), { once: true }),
+			);
+			const { user } = renderApp('/juegos/ruleta', { token: 'vigente' });
+			const retry = await screen.findByRole('button', { name: 'Reintentar' });
+			await user.click(screen.getByRole('radio', { name: 'Par' }));
+			expect(screen.getByRole('button', { name: /Apostar/ })).toBeDisabled();
+			expect(screen.queryByText(/Elegí una apuesta/)).not.toBeInTheDocument();
+
+			await user.click(retry);
+
+			await waitFor(() =>
+				expect(screen.getByRole('button', { name: /Apostar/ })).toBeEnabled(),
+			);
+			expect(retry).not.toBeInTheDocument();
+		},
+	);
+
 	it.each([
 		['breakUntil', 'Estás en una pausa'],
 		['restUntil', 'Hora de descansar'],
@@ -228,7 +284,7 @@ describe('tragamonedas', () => {
 		vi.spyOn(window, 'matchMedia').mockImplementation(
 			query => ({ matches: query.includes('no-preference') }) as MediaQueryList,
 		);
-		answerPlay('play-slot', {
+		const bets = answerPlay('play-slot', {
 			result: 'LOSE',
 			reels: ['W', 'CHIP', 'STAR'],
 			winningAmount: 0,
@@ -240,8 +296,13 @@ describe('tragamonedas', () => {
 			await screen.findByRole('button', { name: 'Girar por 25 créditos' }),
 		);
 
-		await screen.findByRole('img', { name: 'Rodillos: W, ficha, estrella' });
-		expect(screen.getByRole('button', { name: 'Girando…' })).toBeDisabled();
+		expect(
+			await screen.findByRole('img', { name: 'Rodillos girando' }),
+		).toBeInTheDocument();
+		const moving = screen.getByRole('button', { name: 'Girando…' });
+		expect(moving).toHaveAttribute('aria-disabled', 'true');
+		expect(moving).toHaveFocus();
+		await user.keyboard('{Enter}');
 		expect(screen.queryByText('Perdiste 25')).not.toBeInTheDocument();
 		expect(screen.getByText('1.000')).toBeInTheDocument();
 
@@ -249,6 +310,10 @@ describe('tragamonedas', () => {
 			await screen.findByText('Perdiste 25', {}, { timeout: 4000 }),
 		).toBeInTheDocument();
 		expect(await screen.findByText('975')).toBeInTheDocument();
+		expect(
+			screen.getByRole('img', { name: 'Rodillos: W, ficha, estrella' }),
+		).toBeInTheDocument();
+		expect(bets).toHaveLength(1);
 	});
 
 	it('muestra lo que paga cada símbolo y lo que salió', async () => {

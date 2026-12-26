@@ -15,7 +15,7 @@ const SYMBOLS: SlotSymbol[] = ['W', 'CHIP', 'STAR', 'HEART'];
 export default function SlotPage() {
 	const [send] = usePlaySlotMutation();
 	const { phase, round, rejection, play } = useGame(send, REELS_MS);
-	const { limits, maxBet, blocked, oddsOf } = useTable('SLOT');
+	const { limits, failure, maxBet, blocked, oddsOf } = useTable('SLOT');
 	const odds = oddsOf('LINE');
 	const symbols = round?.result.reels ?? ['W', 'W', 'W'];
 
@@ -24,6 +24,7 @@ export default function SlotPage() {
 			title='Slot Care'
 			subtitle='Tres rodillos y una línea. Cobran tres iguales, nada más.'
 			limits={limits}
+			failure={failure}
 			phase={phase}
 			round={round}
 			rejection={rejection}
@@ -34,6 +35,7 @@ export default function SlotPage() {
 					<Reels
 						symbols={symbols}
 						round={round?.number ?? 0}
+						moving={phase === 'moving'}
 					/>
 				</>
 			}

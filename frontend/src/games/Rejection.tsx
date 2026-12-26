@@ -15,6 +15,8 @@ const REASONS: Record<string, { title: string; hint?: string }> = {
 };
 
 export function Rejection({ error }: { error: ApiError }) {
+	// Sin respuesta no se sabe si la jugada llegó a hacerse
+	const lost = error.code === 'OFFLINE';
 	const reason = REASONS[error.code];
 	return (
 		<Notice
@@ -23,7 +25,9 @@ export function Rejection({ error }: { error: ApiError }) {
 			title={reason?.title}
 		>
 			<p>
-				{error.message}
+				{lost
+					? 'No pudimos conectarnos. La jugada pudo haberse hecho igual: mirá tu saldo antes de probar de nuevo.'
+					: error.message}
 				{reason && '.'} {reason?.hint}
 				{error.availableAt &&
 					`${error.code === 'DAILY_LOSS_LIMIT' ? 'El límite se renueva' : 'Podés volver a jugar'} ${formatMoment(error.availableAt)}.`}

@@ -11,7 +11,9 @@ const creditsLabel = (amount: number) =>
 	`${formatNumber(amount)} ${amount === 1 ? 'crédito' : 'créditos'}`;
 
 interface Props {
-	/** Las cuentas de la apuesta elegida; sin apuesta elegida no se puede jugar. */
+	/** Si ya hay una apuesta elegida. */
+	picked?: boolean;
+	/** Las cuentas de la apuesta elegida; sin ellas no se puede jugar. */
 	odds?: Odds;
 	maxBet: number;
 	phase: Phase;
@@ -22,6 +24,7 @@ interface Props {
 }
 
 export function BetPanel({
+	picked = true,
 	odds,
 	maxBet,
 	phase,
@@ -85,7 +88,9 @@ export function BetPanel({
 				</dl>
 			) : (
 				<p className='my-5 text-ink-soft'>
-					Elegí una apuesta y te mostramos sus cuentas.
+					{picked
+						? 'Todavía no tenemos sus cuentas, y sin ellas no se juega.'
+						: 'Elegí una apuesta y te mostramos sus cuentas.'}
 				</p>
 			)}
 			<Button
@@ -93,6 +98,8 @@ export function BetPanel({
 				disabled={!odds || blocked}
 				busy={busy && movingLabel}
 				onClick={() => onPlay(amount)}
+				// Dejar apretado Enter no encadena jugadas
+				onKeyDown={event => event.repeat && event.preventDefault()}
 			>
 				{verb} {creditsLabel(amount)}
 			</Button>
