@@ -23,7 +23,19 @@ export function focusFirstError(
 	errors: Record<string, string>,
 ) {
 	const field = [...form.elements].find(
-		element => element instanceof HTMLInputElement && element.name in errors,
+		element =>
+			(element instanceof HTMLInputElement ||
+				element instanceof HTMLTextAreaElement) &&
+			element.name in errors,
 	);
-	(field as HTMLInputElement | undefined)?.focus();
+	(field as HTMLElement | undefined)?.focus();
 }
+
+/** Mensaje de cada campo que quedó vacío o con solo espacios. */
+export const missingFields = (
+	values: Record<string, string>,
+	messages: Record<string, string>,
+) =>
+	Object.fromEntries(
+		Object.entries(messages).filter(([name]) => !values[name]?.trim()),
+	);

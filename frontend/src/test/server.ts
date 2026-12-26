@@ -127,6 +127,9 @@ export const server = setupServer(
 			statsFor(Number(new URL(request.url).searchParams.get('days'))),
 		),
 	),
+	http.get(`${API}/posts`, () =>
+		HttpResponse.json({ posts: [], page: 0, totalPages: 0 }),
+	),
 	http.get(`${API}/plays`, () => HttpResponse.json(plays)),
 	http.get(`${API}/game/odds`, () => HttpResponse.json(odds)),
 );

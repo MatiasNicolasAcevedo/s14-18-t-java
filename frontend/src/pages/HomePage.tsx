@@ -4,6 +4,7 @@ import { GameCards } from '@/games/GameCards';
 import { PlayStatus } from '@/games/PlayStatus';
 import {
 	useGetOddsQuery,
+	useGetPostsQuery,
 	useGetProfileQuery,
 	useGetStatsQuery,
 } from '@/services/api';
@@ -11,6 +12,7 @@ import { useLimits } from '@/games/useLimits';
 import { QueryError } from '@/components/Notice/QueryError';
 import { failureOf } from '@/services/failure';
 import { countPlays, formatNet } from '@/utils/numbers';
+import { PostList } from './forum/PostList';
 import { DayChart } from './stats/DayChart';
 
 export default function HomePage() {
@@ -19,7 +21,14 @@ export default function HomePage() {
 	const statsQuery = useGetStatsQuery(7);
 	const limits = limitsQuery.data;
 	const stats = statsQuery.data;
-	const failure = failureOf(limitsQuery, statsQuery, useGetOddsQuery());
+	const forumQuery = useGetPostsQuery({ page: 0 });
+	const forum = forumQuery.data;
+	const failure = failureOf(
+		limitsQuery,
+		statsQuery,
+		forumQuery,
+		useGetOddsQuery(),
+	);
 
 	return (
 		<>
@@ -62,6 +71,20 @@ export default function HomePage() {
 						<DayChart days={stats.days} />
 					</div>
 				</section>
+			)}
+			{forum && forum.posts.length > 0 && (
+				<>
+					<div className='mt-8 mb-3 flex items-baseline justify-between gap-4'>
+						<h2 className='text-2xl font-black'>En el foro</h2>
+						<Link
+							to='/foro'
+							className='py-1 font-bold text-brand-deep underline'
+						>
+							Ver todos los temas
+						</Link>
+					</div>
+					<PostList posts={forum.posts.slice(0, 3)} />
+				</>
 			)}
 		</>
 	);

@@ -229,12 +229,20 @@ const LandingPage = () => (
 							juego dejó de ser un juego, hay un equipo de soporte y líneas
 							oficiales de ayuda.
 						</p>
-						<Link
-							to='/register'
-							className={buttonStyles('solid', 'mt-6 max-sm:w-full')}
-						>
-							Crear cuenta
-						</Link>
+						<div className='mt-6 flex flex-wrap gap-3'>
+							<Link
+								to='/register'
+								className={buttonStyles('solid', 'max-sm:w-full')}
+							>
+								Crear cuenta
+							</Link>
+							<Link
+								to='/ayuda'
+								className={buttonStyles('outline', 'max-sm:w-full')}
+							>
+								Dónde pedir ayuda
+							</Link>
+						</div>
 					</div>
 				</div>
 			</section>

@@ -1,5 +1,5 @@
 # T-026 · Panel, límites y estadísticas
-- Estado: En revisión · Esfuerzo: L · Ejecuta: 🧠
+- Estado: Hecho · PR [#14](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/14) · Esfuerzo: L · Ejecuta: 🧠
 - Rama: `feat/T-026-client-wellbeing` · Depende de: T-022, T-024
 - Título del PR: `feat(client): add dashboard, limits and real statistics`
 
