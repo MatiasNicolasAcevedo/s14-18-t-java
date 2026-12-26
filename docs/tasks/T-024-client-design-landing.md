@@ -25,7 +25,7 @@ La portada, el login y el registro se rompen en el celular y dependen de imágen
 - La portada muestra lo que hace la app: una calculadora de lo que cuesta jugar, los límites con sus valores, los tres juegos y la comunidad.
 - Se sacó lo que no funcionaba: el formulario de contacto que no enviaba nada, las redes sin enlace y los tres juegos con el mismo nombre. El soporte llega en T-027.
 - Página nueva de condiciones de uso: el registro pedía aceptarlas y no se podían leer.
-- Los diálogos pasan a T-025, donde se usa el primero.
+- Los diálogos quedan para cuando se use el primero (T-026).
 - 27 archivos de Cloudinary (más de 12 MB) pasaron a WebP en el repo: 1,8 MB.
 - Lighthouse en celular: accesibilidad 100 en portada, ingreso, registro y condiciones; rendimiento 83 a 93. Lo que falta es partir el JavaScript, que se hace al rehacer las pantallas internas.
 

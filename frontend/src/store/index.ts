@@ -6,13 +6,11 @@ import {
 } from '@reduxjs/toolkit';
 import { useDispatch, useSelector } from 'react-redux';
 import { api } from '@/services/api';
-import { roulleteSlice } from './roullete/slice';
 import { sessionExpired, sessionSlice, signedOut } from './session/slice';
 
 const rootReducer = combineReducers({
 	[api.reducerPath]: api.reducer,
 	session: sessionSlice.reducer,
-	roullete: roulleteSlice.reducer,
 });
 
 export function createStore() {
