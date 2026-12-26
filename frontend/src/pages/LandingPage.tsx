@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import chat from '@/assets/images/chat.webp';
+import chipsRainMobile from '@/assets/images/chips-rain-mobile.webp';
 import chipsRain from '@/assets/images/chips-rain.webp';
 import chipsSide from '@/assets/images/chips-side.webp';
 import dice from '@/assets/images/dice-scene.webp';
@@ -63,10 +64,10 @@ const LandingPage = () => (
 		<title>Aware Gaming · Jugá sabiendo cuánto cuesta</title>
 		<NavBar />
 		<main>
-			<section className='relative isolate overflow-hidden md:flex md:min-h-[min(46rem,calc(100svh-4.5rem))] md:items-center'>
+			<section className='relative isolate overflow-hidden lg:flex lg:min-h-[min(46rem,calc(100svh-4.5rem))] lg:items-center'>
 				<picture>
 					<source
-						media='(min-width: 48rem)'
+						media='(min-width: 64rem)'
 						srcSet={hero}
 						width={1440}
 						height={1024}
@@ -77,10 +78,10 @@ const LandingPage = () => (
 						width={720}
 						height={840}
 						fetchPriority='high'
-						className='-z-10 h-[46svh] w-full object-cover object-[50%_20%] max-md:mask-b-from-80% md:absolute md:inset-0 md:h-full md:object-right'
+						className='-z-10 h-[46svh] w-full object-cover object-[50%_20%] md:h-[58svh] md:object-[50%_28%] max-lg:mask-b-from-80% lg:absolute lg:inset-0 lg:h-full lg:object-right'
 					/>
 				</picture>
-				<div className='gutter pt-2 pb-10 md:py-16'>
+				<div className='gutter pt-2 pb-10 lg:py-16'>
 					<div className='max-w-xl'>
 						<h1 className='text-[clamp(2.5rem,6vw,4.5rem)] leading-[1.02] font-black'>
 							Jugá sabiendo cuánto cuesta
@@ -104,7 +105,7 @@ const LandingPage = () => (
 								Hacer la cuenta
 							</a>
 						</div>
-						<p className='mt-6 text-base font-semibold text-ink-soft md:max-w-sm'>
+						<p className='mt-6 text-base font-semibold text-ink-soft lg:max-w-sm'>
 							Sin dinero real. Solo para mayores de 18.
 						</p>
 					</div>
@@ -115,12 +116,18 @@ const LandingPage = () => (
 				id='cuentas'
 				className='relative isolate bg-brand'
 			>
-				<img
-					src={chipsRain}
-					alt=''
-					loading='lazy'
-					className='absolute inset-0 -z-10 size-full object-cover object-left-top'
-				/>
+				<picture>
+					<source
+						media='(min-width: 48rem)'
+						srcSet={chipsRain}
+					/>
+					<img
+						src={chipsRainMobile}
+						alt=''
+						loading='lazy'
+						className='absolute inset-0 -z-10 size-full object-cover object-left-top'
+					/>
+				</picture>
 				<div className='gutter pt-40 pb-16 sm:pt-56 sm:pb-24'>
 					<div className='rounded-3xl bg-white p-5 shadow-card sm:p-10'>
 						<h2 className={H2}>Antes de jugar, la cuenta</h2>
@@ -143,8 +150,8 @@ const LandingPage = () => (
 					Los límites los ponés vos, y se cumplen
 				</h2>
 				<p className='mt-4 max-w-2xl text-lg'>
-					Cada cuenta empieza con estos valores y se pueden cambiar cuando
-					quieras.
+					Cada cuenta empieza con estos tres límites, que se pueden cambiar
+					cuando quieras. Y si hace falta frenar, está la pausa.
 				</p>
 				<dl className='mt-10 grid gap-x-12 gap-y-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-8'>
 					{LIMITS.map(({ title, value, text }) => (

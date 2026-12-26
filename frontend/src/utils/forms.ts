@@ -16,3 +16,14 @@ export function ageAt(birthDate: string, today = new Date()): number {
 		(today.getMonth() + 1 === month && today.getDate() >= day);
 	return today.getFullYear() - year - (hadBirthday ? 0 : 1);
 }
+
+/** Lleva el foco al primer campo con error: en el celular puede haber quedado fuera de la vista. */
+export function focusFirstError(
+	form: HTMLFormElement,
+	errors: Record<string, string>,
+) {
+	const field = [...form.elements].find(
+		element => element instanceof HTMLInputElement && element.name in errors,
+	);
+	(field as HTMLInputElement | undefined)?.focus();
+}

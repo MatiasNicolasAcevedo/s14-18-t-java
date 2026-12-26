@@ -54,11 +54,11 @@ export function LossCalculator() {
 			<div className='flex flex-col gap-5'>
 				<fieldset>
 					<legend className='mb-2 font-semibold'>Juego</legend>
-					<div className='grid grid-cols-3 gap-1 rounded-2xl bg-brand-soft p-1'>
+					<div className='grid grid-cols-[1fr_1fr_auto] gap-1 sm:grid-cols-3 rounded-2xl bg-brand-soft p-1'>
 						{GAMES.map(({ id, name }) => (
 							<label
 								key={id}
-								className='flex min-h-11 items-center justify-center rounded-xl px-1 text-center text-[13px] font-bold text-brand-deep has-checked:bg-brand-deep has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-deep sm:text-base'
+								className='flex min-h-11 items-center justify-center rounded-xl px-2 text-center text-[13px] font-bold text-brand-deep has-checked:bg-brand-deep has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand-deep sm:text-base'
 							>
 								<input
 									type='radio'

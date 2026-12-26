@@ -88,5 +88,6 @@ describe('ingreso', () => {
 			'Ingresá un email válido',
 		);
 		expect(screen.getByLabelText('Contraseña')).toBeInvalid();
+		expect(screen.getByLabelText('Email')).toHaveFocus();
 	});
 });
