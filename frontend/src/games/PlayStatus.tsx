@@ -1,10 +1,18 @@
+import { Link } from 'react-router';
 import { Meter } from '@/components/Meter/Meter';
 import { Notice } from '@/components/Notice/Notice';
 import type { Limits } from '@/types/play';
 import { formatMoment } from '@/utils/dates';
 
 /** Lo que va del día y de la sesión contra los límites propios, y si hoy no se puede jugar. */
-export function PlayStatus({ limits }: { limits: Limits }) {
+export function PlayStatus({
+	limits,
+	link = true,
+}: {
+	limits: Limits;
+	/** Enlace para cambiarlos. */
+	link?: boolean;
+}) {
 	const { breakUntil, restUntil, lostToday, sessionPlayed } = limits;
 	const minutesLeft = limits.sessionMinutes.value - sessionPlayed;
 
@@ -44,6 +52,14 @@ export function PlayStatus({ limits }: { limits: Limits }) {
 					unit='minutos'
 				/>
 			</div>
+			{link && (
+				<Link
+					to='/limites'
+					className='mt-2 inline-block py-1 font-bold text-brand-deep underline'
+				>
+					Cambiar mis límites
+				</Link>
+			)}
 			{sessionPlayed > 0 && minutesLeft <= 5 && (
 				<p
 					role='status'

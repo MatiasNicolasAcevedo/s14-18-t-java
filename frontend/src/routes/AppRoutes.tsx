@@ -9,7 +9,10 @@ import { GuestOnly, RequireSession } from './guards';
 
 // Lo que se ve con sesión se baja recién al entrar: la portada carga liviana
 const Shell = lazy(() => import('@/components/Shell/Shell'));
-const ProfilePage = lazy(() => import('@/pages/ProfilePage'));
+const HomePage = lazy(() => import('@/pages/HomePage'));
+const StatsPage = lazy(() => import('@/pages/stats/StatsPage'));
+const LimitsPage = lazy(() => import('@/pages/limits/LimitsPage'));
+const AccountPage = lazy(() => import('@/pages/account/AccountPage'));
 const GamesPage = lazy(() => import('@/pages/games/GamesPage'));
 const RoulettePage = lazy(() => import('@/pages/games/RoulettePage'));
 const DicePage = lazy(() => import('@/pages/games/DicePage'));
@@ -39,7 +42,19 @@ export const AppRoutes = () => (
 				<Route element={<Shell />}>
 					<Route
 						path='panel'
-						element={<ProfilePage />}
+						element={<HomePage />}
+					/>
+					<Route
+						path='estadisticas'
+						element={<StatsPage />}
+					/>
+					<Route
+						path='limites'
+						element={<LimitsPage />}
+					/>
+					<Route
+						path='cuenta'
+						element={<AccountPage />}
 					/>
 					<Route path='juegos'>
 						<Route

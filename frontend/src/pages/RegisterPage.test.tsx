@@ -36,7 +36,7 @@ describe('registro', () => {
 
 		await fill(user);
 
-		expect(await screen.findByText('Ana Prueba')).toBeInTheDocument();
+		expect(await screen.findByText('Hola, Ana')).toBeInTheDocument();
 		expect(body).toMatchObject({ lastName: 'Li', dni: '30111222' });
 		expect(body.age).toBeGreaterThanOrEqual(18);
 	});

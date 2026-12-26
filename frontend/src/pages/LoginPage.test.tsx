@@ -32,7 +32,7 @@ describe('ingreso', () => {
 
 		await submit(user);
 
-		expect(await screen.findByText('Ana Prueba')).toBeInTheDocument();
+		expect(await screen.findByText('Hola, Ana')).toBeInTheDocument();
 		expect(body).toEqual({ email: ana.email, password: 'una clave larga' });
 		expect(localStorage.getItem('token_awaregaming_v1')).toBe('nuevo');
 	});

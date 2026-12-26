@@ -1,26 +1,23 @@
 import { Suspense } from 'react';
 import { Link, NavLink, Outlet } from 'react-router';
 import pattern from '@/assets/images/pattern.webp';
-import { Button } from '@/components/Button/Button';
 import { Icon, type IconName } from '@/components/Icon/Icon';
 import { Loading } from '@/components/Loading/Loading';
 import { Logo } from '@/components/Logo/Logo';
-import { Notice } from '@/components/Notice/Notice';
+import { QueryError } from '@/components/Notice/QueryError';
 import { useGetProfileQuery } from '@/services/api';
-import { isApiError } from '@/services/apiError';
-import { useAppDispatch } from '@/store';
-import { signedOut } from '@/store/session/slice';
 import { formatNumber } from '@/utils/numbers';
 
 const LINKS: { to: string; label: string; icon: IconName }[] = [
 	{ to: '/panel', label: 'Panel', icon: 'home' },
 	{ to: '/juegos', label: 'Juegos', icon: 'games' },
+	{ to: '/estadisticas', label: 'Números', icon: 'chart' },
+	{ to: '/limites', label: 'Límites', icon: 'limits' },
 	{ to: '/foro', label: 'Foro', icon: 'forum' },
 ];
 
 /** Marco de las pantallas con sesión: navegación arriba en escritorio y abajo en celular. */
 export default function Shell() {
-	const dispatch = useAppDispatch();
 	const { data: user, error, refetch } = useGetProfileQuery();
 
 	return (
@@ -46,7 +43,7 @@ export default function Shell() {
 						aria-label='Secciones'
 						className='fixed inset-x-0 bottom-0 border-t bg-white pb-[env(safe-area-inset-bottom)] md:static md:border-0'
 					>
-						<ul className='flex justify-around md:gap-2'>
+						<ul className='flex justify-around lg:gap-2'>
 							{LINKS.map(({ to, label, icon }) => (
 								<li
 									key={to}
@@ -55,7 +52,7 @@ export default function Shell() {
 									<NavLink
 										to={to}
 										className={({ isActive }) =>
-											`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-xs font-bold md:min-h-11 md:flex-row md:gap-2 md:px-3 md:text-base ${isActive ? 'text-brand-deep md:bg-brand-soft' : 'text-ink-soft hover:text-ink'}`
+											`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-xs font-bold md:min-h-11 md:flex-row md:gap-2 md:px-2 md:text-sm lg:px-3 lg:text-base ${isActive ? 'text-brand-deep md:bg-brand-soft' : 'text-ink-soft hover:text-ink'}`
 										}
 									>
 										<Icon
@@ -79,13 +76,15 @@ export default function Shell() {
 								<span className='sr-only'>créditos</span>
 							</p>
 						)}
-						<button
-							type='button'
-							onClick={() => dispatch(signedOut())}
-							className='min-h-11 px-2 font-bold hover:underline'
+						<NavLink
+							to='/cuenta'
+							aria-label='Tu cuenta'
+							className={({ isActive }) =>
+								`flex size-11 items-center justify-center rounded-full ${isActive ? 'bg-brand-soft text-brand-deep' : 'text-ink-soft hover:text-ink'}`
+							}
 						>
-							Salir
-						</button>
+							<Icon name='user' />
+						</NavLink>
 					</div>
 				</div>
 			</header>
@@ -98,20 +97,11 @@ export default function Shell() {
 						<Outlet />
 					</Suspense>
 				)}
-				{!user && isApiError(error) && (
-					<Notice
-						urgent
-						tone='error'
-					>
-						<p>{error.message}</p>
-						<Button
-							variant='outline'
-							onClick={refetch}
-							className='mt-3'
-						>
-							Reintentar
-						</Button>
-					</Notice>
+				{!user && error && (
+					<QueryError
+						error={error}
+						onRetry={refetch}
+					/>
 				)}
 				{!user && !error && <Loading />}
 			</main>

@@ -14,7 +14,7 @@ export function validateLogin({ email, password }: Record<string, string>) {
 	return errors;
 }
 
-function validateIdentity(values: Record<string, string>) {
+export function validateIdentity(values: Record<string, string>) {
 	const errors: FieldErrors = {};
 	if (!values.firstName.trim()) errors.firstName = 'Ingresá tu nombre';
 	if (!values.lastName.trim()) errors.lastName = 'Ingresá tu apellido';
@@ -37,11 +37,12 @@ export function validateRegistration(values: Record<string, string>) {
 	return errors;
 }
 
-export function validateProfile(values: Record<string, string>) {
-	const errors = validateIdentity(values);
-	if (values.password && values.password.length < MIN_PASSWORD)
-		errors.password = PASSWORD_HINT;
-	if (values.password && !values.currentPassword)
-		errors.currentPassword = 'Ingresá tu contraseña actual para cambiarla';
+export function validatePasswordChange(values: Record<string, string>) {
+	const errors: FieldErrors = {};
+	if (!values.currentPassword)
+		errors.currentPassword = 'Ingresá tu contraseña actual';
+	if (values.password.length < MIN_PASSWORD) errors.password = PASSWORD_HINT;
+	if (values.repeatPassword !== values.password)
+		errors.repeatPassword = 'Las contraseñas no coinciden';
 	return errors;
 }

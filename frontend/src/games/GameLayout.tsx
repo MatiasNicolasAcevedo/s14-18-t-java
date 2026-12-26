@@ -13,7 +13,7 @@ interface Props {
 	subtitle: string;
 	limits?: Limits;
 	/** Por qué no se puede jugar todavía. */
-	failure?: { error: unknown; retry: () => void };
+	failure?: { error: unknown; onRetry: () => void };
 	phase: Phase;
 	round?: Round<{ betAmount: number }, PlayResult>;
 	rejection?: ApiError;
@@ -86,12 +86,7 @@ export function GameLayout({
 			{limits && !(rejection && (limits.breakUntil ?? limits.restUntil)) && (
 				<PlayStatus limits={limits} />
 			)}
-			{failure && (
-				<QueryError
-					error={failure.error}
-					onRetry={failure.retry}
-				/>
-			)}
+			{failure && <QueryError {...failure} />}
 			<div className='mt-5 grid items-start gap-5 lg:grid-cols-[minmax(0,25rem)_minmax(0,1fr)]'>
 				<section
 					ref={sceneRef}

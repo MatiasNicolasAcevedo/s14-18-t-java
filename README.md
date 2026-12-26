@@ -35,7 +35,7 @@ Diseño en [Figma](https://www.figma.com/design/ynNFMZSNhqUll7grrDczVd/casino-ga
 | Parte | Tecnologías |
 |---|---|
 | Backend (`backend/AwareGaming`) | Java 21, Spring Boot 4.2, Spring Security + JWT (jjwt 0.13), JPA/Hibernate, PostgreSQL con migraciones de Flyway, springdoc (Swagger), Maven Wrapper |
-| Frontend (`frontend`) | React 19, TypeScript 6, Vite 8, React Router 8, Redux Toolkit con RTK Query, Tailwind CSS 4, Recharts, Vitest + Testing Library + MSW |
+| Frontend (`frontend`) | React 19, TypeScript 6, Vite 8, React Router 8, Redux Toolkit con RTK Query, Tailwind CSS 4, Vitest + Testing Library + MSW |
 | Infra | Docker Compose (PostgreSQL 16, back y front), deploy original en Render + Firebase Hosting |
 
 Arquitectura, modelo de datos y endpoints: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
@@ -184,7 +184,7 @@ npm run dev
 ./scripts/verify.sh
 ```
 
-**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (165) ✅ cobertura [JDK 21] · client: ✅ lint ✅ build ✅ tests (46) ✅ cobertura`.
+**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (165) ✅ cobertura [JDK 21] · client: ✅ lint ✅ build ✅ tests (72) ✅ cobertura`.
 
 8. **Apagar y limpiar:** `Ctrl+C` en las terminales del back y del front, y desde la raíz:
 

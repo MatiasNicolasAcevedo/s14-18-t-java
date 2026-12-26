@@ -5,7 +5,7 @@ const VARIANTS = {
 	/** Botón blanco con brillo violeta, el de la marca. */
 	glow: 'bg-white text-ink shadow-glow',
 	solid: 'bg-brand-deep text-white shadow-card',
-	outline: 'border-2 border-brand-deep bg-white/70 text-brand-deep',
+	outline: 'border-2 border-brand-deep bg-white text-brand-deep',
 };
 
 export type ButtonVariant = keyof typeof VARIANTS;

@@ -7,7 +7,7 @@ export function Avatar({ name }: Props) {
 	return (
 		<span
 			aria-hidden='true'
-			className='flex size-full items-center justify-center rounded-full bg-linear-to-br from-custom-purple to-custom-pink font-Nunito font-black text-white'
+			className='flex size-full items-center justify-center rounded-full bg-linear-to-br from-brand to-blush font-black text-white'
 		>
 			{name.trim().charAt(0).toUpperCase()}
 		</span>

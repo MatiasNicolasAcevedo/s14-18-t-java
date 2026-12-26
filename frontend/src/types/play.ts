@@ -82,3 +82,42 @@ export interface Limits {
 	restUntil: string | null;
 	breakUntil: string | null;
 }
+
+export interface Totals {
+	minutes: number;
+	plays: number;
+	wagered: number;
+	paid: number;
+	/** Lo cobrado menos lo apostado. */
+	net: number;
+	/** El resultado promedio de esas mismas apuestas. */
+	expectedNet: number;
+}
+
+export interface Stats {
+	total: Totals;
+	/** `date`: `AAAA-MM-DD`, en hora de Buenos Aires. Todos los días del período, también sin jugadas. */
+	days: { date: string; totals: Totals }[];
+	games: { game: GameType; totals: Totals }[];
+}
+
+export type StatsDays = 7 | 30;
+
+export interface PlayRecord {
+	id: number;
+	game: GameType;
+	bet: string;
+	outcome: string;
+	amount: number;
+	payout: number;
+	/** `null` en las jugadas de 2024. */
+	playedAt: string | null;
+}
+
+export interface PlayPage {
+	plays: PlayRecord[];
+	page: number;
+	totalPages: number;
+}
+
+export type LimitName = 'dailyLoss' | 'maxBet' | 'sessionMinutes';
