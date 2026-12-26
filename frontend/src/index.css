@@ -21,20 +21,17 @@
 		inset -3px -3px 8px 0 rgb(141 61 165 / 0.75);
 	--shadow-card: 0 24px 48px -24px rgb(107 38 128 / 0.45);
 
-	/* Nombres de 2024: los usan las pantallas internas hasta T-025, T-026 y T-027 */
+	/* Nombres de 2024: los usa el foro hasta T-027 */
 	--color-custom-purple: #8d3da5;
 	--color-custom-pink: #f77fb9;
-	--color-custom-blue: #abb0eb;
-	--color-cool-gray-900: #111827;
 	--font-Nunito: var(--font-sans);
 	--font-Inter: var(--font-sans);
 	--shadow-custom: var(--shadow-glow);
 	--shadow-custom-inner: 1px 2px 7px 0 rgb(0 0 0 / 0.25) inset;
-	--background-image-transparent-bubble: url('@/assets/images/bubbles.svg');
-	--background-image-blog-background: url('@/assets/images/comments.webp');
-	--background-image-card-roll: url('@/assets/images/slot.webp');
-	--background-image-card-ruleta: url('@/assets/images/roulette.webp');
-	--background-image-aware-pattern: url('@/assets/images/pattern.webp');
+
+	/* Resultados en los gráficos: probados con daltonismo y contraste 3:1 sobre blanco */
+	--color-gain: #8d3da5;
+	--color-loss: #d9691c;
 }
 
 @layer base {

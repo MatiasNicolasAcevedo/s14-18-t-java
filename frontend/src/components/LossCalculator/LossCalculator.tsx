@@ -1,45 +1,7 @@
-import { useId, useState } from 'react';
+import { useState } from 'react';
+import { Slider } from '@/components/Slider/Slider';
 import { formatNumber, formatPercent } from '@/utils/numbers';
 import { type GameId, GAMES, monthlyCost } from '@/utils/odds';
-
-interface SliderProps {
-	label: string;
-	value: number;
-	min: number;
-	max: number;
-	step: number;
-	onChange: (value: number) => void;
-}
-
-function Slider({ label, value, onChange, ...range }: SliderProps) {
-	const id = useId();
-	return (
-		<div>
-			<div className='flex items-baseline justify-between gap-4'>
-				<label
-					htmlFor={id}
-					className='font-semibold'
-				>
-					{label}
-				</label>
-				<output
-					htmlFor={id}
-					className='text-xl font-extrabold tabular-nums'
-				>
-					{formatNumber(value)}
-				</output>
-			</div>
-			<input
-				{...range}
-				id={id}
-				type='range'
-				value={value}
-				onChange={event => onChange(Number(event.target.value))}
-				className='h-11 w-full'
-			/>
-		</div>
-	);
-}
 
 /** Cuánto cuesta en promedio un ritmo de juego: la cuenta que las salas no muestran. */
 export function LossCalculator() {

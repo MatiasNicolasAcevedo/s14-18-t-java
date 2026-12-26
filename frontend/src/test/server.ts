@@ -1,6 +1,13 @@
 import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
-import type { Limits, Odds, OddsByGame } from '@/types/play';
+import type {
+	Limits,
+	Odds,
+	OddsByGame,
+	PlayPage,
+	Stats,
+	Totals,
+} from '@/types/play';
 import type { User } from '@/types/user';
 
 export const API = 'http://api.test/v1/api';
@@ -83,8 +90,43 @@ export const odds: OddsByGame = {
 	],
 };
 
+const totals = (net: number, plays: number): Totals => ({
+	minutes: plays * 2,
+	plays,
+	wagered: plays * 10,
+	paid: plays * 10 + net,
+	net,
+	expectedNet: plays * -0.3,
+});
+
+export const statsFor = (days: number): Stats => ({
+	total: totals(-70, 100),
+	days: Array.from({ length: days }, (_, index) => ({
+		date: `2026-12-${String(index + 1).padStart(2, '0')}`,
+		totals:
+			index === 0
+				? totals(30, 40)
+				: index === 1
+					? totals(-100, 60)
+					: totals(0, 0),
+	})),
+	games: [
+		{ game: 'ROULETTE', totals: totals(-70, 100) },
+		{ game: 'DICE', totals: totals(0, 0) },
+		{ game: 'SLOT', totals: totals(0, 0) },
+	],
+});
+
+export const plays: PlayPage = { plays: [], page: 0, totalPages: 0 };
+
 export const server = setupServer(
 	http.get(`${API}/user`, () => HttpResponse.json(ana)),
 	http.get(`${API}/limits`, () => HttpResponse.json(limits)),
+	http.get(`${API}/stats`, ({ request }) =>
+		HttpResponse.json(
+			statsFor(Number(new URL(request.url).searchParams.get('days'))),
+		),
+	),
+	http.get(`${API}/plays`, () => HttpResponse.json(plays)),
 	http.get(`${API}/game/odds`, () => HttpResponse.json(odds)),
 );

@@ -19,3 +19,11 @@ afterEach(() => {
 });
 
 afterAll(() => server.close());
+
+// jsdom no abre ventanas <dialog>: alcanza con marcarlas abiertas o cerradas
+HTMLDialogElement.prototype.showModal = function () {
+	this.open = true;
+};
+HTMLDialogElement.prototype.close = function () {
+	this.open = false;
+};

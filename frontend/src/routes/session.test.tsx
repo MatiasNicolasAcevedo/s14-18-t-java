@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { api } from '@/services/api';
 import { signedIn } from '@/store/session/slice';
 import { renderApp } from '@/test/renderApp';
-import { ana, API, problem, server } from '@/test/server';
+import { API, problem, server } from '@/test/server';
 
 const rejected = () =>
 	problem(401, 'UNAUTHENTICATED', 'Iniciá sesión para continuar');
@@ -21,7 +21,7 @@ describe('sesión', () => {
 	it('con sesión, el ingreso lleva al panel', async () => {
 		renderApp('/login', { token: 'vigente' });
 
-		expect(await screen.findByText('Ana Prueba')).toBeInTheDocument();
+		expect(await screen.findByText('Hola, Ana')).toBeInTheDocument();
 	});
 
 	it('si la API rechaza el token, vuelve al ingreso y explica por qué', async () => {
@@ -71,15 +71,18 @@ describe('sesión', () => {
 		);
 		await user.click(screen.getByRole('button', { name: 'Reintentar' }));
 
-		expect(await screen.findByText('Ana Prueba')).toBeInTheDocument();
+		expect(await screen.findByText('Hola, Ana')).toBeInTheDocument();
 		expect(store.getState().session.token).toBe('vigente');
 	});
 
 	it('al salir no queda nada de la persona en memoria', async () => {
 		const { store, user } = renderApp('/panel', { token: 'vigente' });
-		await screen.findByText(ana.email);
+		await screen.findByText('Hola, Ana');
 
-		await user.click(screen.getByRole('button', { name: 'Salir' }));
+		await user.click(screen.getByRole('link', { name: 'Tu cuenta' }));
+		await user.click(
+			await screen.findByRole('button', { name: 'Cerrar sesión' }),
+		);
 
 		expect(
 			await screen.findByRole('link', { name: 'Crear una cuenta' }),

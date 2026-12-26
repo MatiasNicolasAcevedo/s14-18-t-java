@@ -9,11 +9,15 @@ import type { Credentials, Registration } from '@/types/session';
 import type {
 	DiceBet,
 	DiceResult,
+	LimitName,
 	Limits,
 	OddsByGame,
+	PlayPage,
 	RouletteBet,
 	RouletteResult,
 	SlotResult,
+	Stats,
+	StatsDays,
 } from '@/types/play';
 import type { User, UserUpdate } from '@/types/user';
 import { type ApiError, toApiError } from './apiError';
@@ -75,17 +79,35 @@ export const api = createApi({
 			query: () => '/user',
 			providesTags: ['Profile'],
 		}),
-		updateProfile: build.mutation<User, { id: number; changes: UserUpdate }>({
-			query: ({ id, changes }) => ({
-				url: `/user/${id}`,
-				method: 'PUT',
-				body: changes,
-			}),
-			invalidatesTags: (_result, error) => (error ? [] : ['Profile']),
-		}),
+		updateProfile: build.mutation<unknown, { id: number; changes: UserUpdate }>(
+			{
+				query: ({ id, changes }) => ({
+					url: `/user/${id}`,
+					method: 'PUT',
+					body: changes,
+				}),
+				invalidatesTags: (_result, error) => (error ? [] : ['Profile']),
+			},
+		),
 		getOdds: build.query<OddsByGame, void>({ query: () => '/game/odds' }),
 		getLimits: build.query<Limits, void>({
 			query: () => '/limits',
+			providesTags: ['Play'],
+		}),
+		changeLimits: build.mutation<Limits, Partial<Record<LimitName, number>>>({
+			query: body => ({ url: '/limits', method: 'PUT', body }),
+			invalidatesTags: ['Play'],
+		}),
+		takeBreak: build.mutation<Limits, { days: number }>({
+			query: body => ({ url: '/limits/break', method: 'POST', body }),
+			invalidatesTags: ['Play'],
+		}),
+		getStats: build.query<Stats, StatsDays>({
+			query: days => `/stats?days=${days}`,
+			providesTags: ['Play'],
+		}),
+		getPlays: build.query<PlayPage, number>({
+			query: page => `/plays?page=${page}`,
 			providesTags: ['Play'],
 		}),
 		// Sin invalidar nada: los créditos se actualizan cuando termina la animación (games/useGame.ts)
@@ -108,6 +130,10 @@ export const {
 	useUpdateProfileMutation,
 	useGetOddsQuery,
 	useGetLimitsQuery,
+	useChangeLimitsMutation,
+	useTakeBreakMutation,
+	useGetStatsQuery,
+	useGetPlaysQuery,
 	usePlayRouletteMutation,
 	usePlayDiceMutation,
 	usePlaySlotMutation,
