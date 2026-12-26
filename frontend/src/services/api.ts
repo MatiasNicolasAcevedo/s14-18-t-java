@@ -19,6 +19,13 @@ import type {
 	Stats,
 	StatsDays,
 } from '@/types/play';
+import type {
+	Comment,
+	Post,
+	PostCategory,
+	PostDraft,
+	PostPage,
+} from '@/types/forum';
 import type { User, UserUpdate } from '@/types/user';
 import { type ApiError, toApiError } from './apiError';
 
@@ -65,7 +72,7 @@ const readToken = (response: AuthResponse) => response.data.token;
 
 export const api = createApi({
 	baseQuery,
-	tagTypes: ['Profile', 'Play'],
+	tagTypes: ['Profile', 'Play', 'Forum'],
 	endpoints: build => ({
 		login: build.mutation<string, Credentials>({
 			query: body => ({ url: '/auth/login', method: 'POST', body }),
@@ -120,10 +127,78 @@ export const api = createApi({
 		playSlot: build.mutation<SlotResult, { betAmount: number }>({
 			query: body => ({ url: '/game/play-slot', method: 'POST', body }),
 		}),
+		getPosts: build.query<PostPage, { category?: PostCategory; page: number }>({
+			query: params => ({ url: '/posts', params }),
+			providesTags: ['Forum'],
+		}),
+		getPost: build.query<Post, number>({
+			query: id => `/posts/${id}`,
+			providesTags: ['Forum'],
+		}),
+		/** Sin `id` publica uno nuevo. */
+		savePost: build.mutation<Post, { id?: number; draft: PostDraft }>({
+			query: ({ id, draft }) => ({
+				url: id ? `/posts/${id}` : '/posts',
+				method: id ? 'PUT' : 'POST',
+				body: draft,
+			}),
+			invalidatesTags: ['Forum'],
+		}),
+		// La pantalla sale del tema antes de actualizar la lista: si no, volvería a pedir uno que ya no está
+		deletePost: build.mutation<void, number>({
+			query: id => ({ url: `/posts/${id}`, method: 'DELETE' }),
+		}),
+		likePost: build.mutation<void, { id: number; like: boolean }>({
+			query: ({ id, like }) => ({
+				url: `/posts/${id}/like`,
+				method: like ? 'PUT' : 'DELETE',
+			}),
+			invalidatesTags: ['Forum'],
+		}),
+		getComments: build.query<Comment[], number>({
+			query: postId => `/posts/${postId}/comments`,
+			providesTags: ['Forum'],
+		}),
+		addComment: build.mutation<Comment, { postId: number; comment: string }>({
+			query: ({ postId, comment }) => ({
+				url: `/posts/${postId}/comments`,
+				method: 'POST',
+				body: { comment },
+			}),
+			invalidatesTags: ['Forum'],
+		}),
+		editComment: build.mutation<Comment, { id: number; comment: string }>({
+			query: ({ id, comment }) => ({
+				url: `/comments/${id}`,
+				method: 'PUT',
+				body: { comment },
+			}),
+			invalidatesTags: ['Forum'],
+		}),
+		deleteComment: build.mutation<void, number>({
+			query: id => ({ url: `/comments/${id}`, method: 'DELETE' }),
+			invalidatesTags: ['Forum'],
+		}),
+		askSupport: build.mutation<
+			unknown,
+			{ subject: string; description: string }
+		>({
+			query: body => ({ url: '/support', method: 'POST', body }),
+		}),
 	}),
 });
 
 export const {
+	useGetPostsQuery,
+	useGetPostQuery,
+	useSavePostMutation,
+	useDeletePostMutation,
+	useLikePostMutation,
+	useGetCommentsQuery,
+	useAddCommentMutation,
+	useEditCommentMutation,
+	useDeleteCommentMutation,
+	useAskSupportMutation,
 	useLoginMutation,
 	useRegisterMutation,
 	useGetProfileQuery,
