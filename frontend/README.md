@@ -26,26 +26,26 @@ npm run dev
 
 ## Scripts
 
-| Qué | Comando |
-|---|---|
-| Desarrollo | `npm run dev` |
-| Build de producción (`tsc` + Vite) | `npm run build` |
-| Lint | `npm run lint` |
-| Previsualizar el build | `npm run preview` |
-| Tests | `npm test` · con cobertura: `npm run test:coverage` |
-| Gate completo | `../scripts/verify.sh --client` |
+| Qué                                | Comando                                             |
+| ---------------------------------- | --------------------------------------------------- |
+| Desarrollo                         | `npm run dev`                                       |
+| Build de producción (`tsc` + Vite) | `npm run build`                                     |
+| Lint                               | `npm run lint`                                      |
+| Previsualizar el build             | `npm run preview`                                   |
+| Tests                              | `npm test` · con cobertura: `npm run test:coverage` |
+| Gate completo                      | `../scripts/verify.sh --client`                     |
 
 ## Estructura (`src/`)
 
-| Carpeta | Contenido |
-|---|---|
-| `pages/` | páginas por ruta (`LandingPage`, `LoginPage`, `DashboardPage`, `RoulletePage`, …) |
-| `components/` | componentes en carpetas (`NavBar/NavBar.tsx`, …) |
-| `routes/AppRoutes.tsx` | rutas y protección por sesión |
-| `services/` | `api.ts`, el único cliente de la API (RTK Query), y sus errores |
-| `hooks/` | `useRoullete` |
-| `store/` | Redux Toolkit (sesión y ruleta) |
-| `utils/` | validación de formularios |
-| `test/` | `renderApp`, servidor simulado (MSW) y preparación de los tests |
+| Carpeta                | Contenido                                                              |
+| ---------------------- | ---------------------------------------------------------------------- |
+| `pages/`               | páginas por ruta (`LandingPage`, `LoginPage`, `games/RoulettePage`, …) |
+| `components/`          | componentes en carpetas (`NavBar/NavBar.tsx`, …)                       |
+| `routes/AppRoutes.tsx` | rutas y protección por sesión                                          |
+| `services/`            | `api.ts`, el único cliente de la API (RTK Query), y sus errores        |
+| `games/`               | lo común a los tres juegos y sus dibujos (rueda, dados y rodillos)     |
+| `store/`               | Redux Toolkit (sesión)                                                 |
+| `utils/`               | validación de formularios                                              |
+| `test/`                | `renderApp`, servidor simulado (MSW) y preparación de los tests        |
 
 Producción: Firebase Hosting (`firebase.json`). Reglas para agentes: [AGENTS.md](AGENTS.md).

@@ -2,7 +2,7 @@ import { screen } from '@testing-library/react';
 import { delay, http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 import { api } from '@/services/api';
-import { signedIn, signedOut } from '@/store/session/slice';
+import { signedIn } from '@/store/session/slice';
 import { renderApp } from '@/test/renderApp';
 import { ana, API, problem, server } from '@/test/server';
 
@@ -76,10 +76,10 @@ describe('sesión', () => {
 	});
 
 	it('al salir no queda nada de la persona en memoria', async () => {
-		const { store } = renderApp('/panel', { token: 'vigente' });
+		const { store, user } = renderApp('/panel', { token: 'vigente' });
 		await screen.findByText(ana.email);
 
-		store.dispatch(signedOut());
+		await user.click(screen.getByRole('button', { name: 'Salir' }));
 
 		expect(
 			await screen.findByRole('link', { name: 'Crear una cuenta' }),

@@ -1,5 +1,5 @@
 # T-023 · API del foro y del soporte
-- Estado: En revisión · Esfuerzo: M · Ejecuta: 🧠
+- Estado: Hecha · Esfuerzo: M · Ejecuta: 🧠
 - Rama: `feat/T-023-community-api` · Depende de: T-021
 - Título del PR: `feat(server): finish forum and support endpoints`
 

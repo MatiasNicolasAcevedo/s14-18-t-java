@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { renderApp } from '@/test/renderApp';
 import { ana, API, limits, problem, server } from '@/test/server';
 
@@ -224,6 +224,33 @@ describe('dados', () => {
 });
 
 describe('tragamonedas', () => {
+	it('con animación, ni el aviso ni el saldo adelantan el resultado', async () => {
+		vi.spyOn(window, 'matchMedia').mockImplementation(
+			query => ({ matches: query.includes('no-preference') }) as MediaQueryList,
+		);
+		answerPlay('play-slot', {
+			result: 'LOSE',
+			reels: ['W', 'CHIP', 'STAR'],
+			winningAmount: 0,
+			newCredit: 975,
+		});
+		const { user } = await open('/juegos/slot');
+		await user.click(screen.getByRole('radio', { name: '25 créditos' }));
+		await user.click(
+			await screen.findByRole('button', { name: 'Girar por 25 créditos' }),
+		);
+
+		await screen.findByRole('img', { name: 'Rodillos: W, ficha, estrella' });
+		expect(screen.getByRole('button', { name: 'Girando…' })).toBeDisabled();
+		expect(screen.queryByText('Perdiste 25')).not.toBeInTheDocument();
+		expect(screen.getByText('1.000')).toBeInTheDocument();
+
+		expect(
+			await screen.findByText('Perdiste 25', {}, { timeout: 4000 }),
+		).toBeInTheDocument();
+		expect(await screen.findByText('975')).toBeInTheDocument();
+	});
+
 	it('muestra lo que paga cada símbolo y lo que salió', async () => {
 		const bets = answerPlay('play-slot', {
 			result: 'WIN',
