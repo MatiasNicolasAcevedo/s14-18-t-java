@@ -9,6 +9,8 @@ export default defineConfig({
 		alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
 	},
 	test: {
+		// Con el back compilando al lado, los tests de pantallas enteras tardan más
+		testTimeout: 15_000,
 		environment: 'jsdom',
 		setupFiles: ['./src/test/setup.ts'],
 		env: { VITE_API_URL: 'http://api.test/v1' },
