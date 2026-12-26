@@ -29,6 +29,9 @@ El panel muestra números fijos.
 - La pausa se confirma en una ventana, porque no se puede deshacer.
 - Los rangos de los límites están en `LimitsPage.tsx`, porque la API no los informa. Si no coinciden, manda la API y se ve su mensaje.
 - Probado en Chromium a 375 px contra el back real: subir, cancelar y bajar un límite, empezar una pausa y cambiar la contraseña.
+- El historial y el gráfico usan la hora de Buenos Aires, aunque el navegador esté en otro lado.
+- `failureOf` junta los errores de varios pedidos: lo que no cargó se dice y se reintenta, sin mostrar datos de otro período.
+- Los botones ignoran la tecla sostenida, y la ventana de la pausa abre con el foco en «Ahora no».
 - Los últimos temas del foro llegan al panel con T-027. Los nombres de color de 2024 que quedan en `index.css` son del foro viejo y se van ahí.
 
 | Panel | Estadísticas | Límites |

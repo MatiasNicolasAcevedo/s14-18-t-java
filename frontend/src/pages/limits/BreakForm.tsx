@@ -65,18 +65,19 @@ export function BreakForm({ breakUntil }: { breakUntil: string | null }) {
 						cuando termine.
 					</p>
 					<div className='mt-6 flex flex-wrap gap-3 [--focus:var(--color-brand-deep)]'>
+						{/* Primero la salida: es la que recibe el foco al abrirse */}
+						<Button
+							variant='outline'
+							onClick={() => setConfirming(false)}
+						>
+							Ahora no
+						</Button>
 						<Button
 							variant='solid'
 							busy={isLoading && 'Empezando…'}
 							onClick={confirm}
 						>
 							Empezar la pausa
-						</Button>
-						<Button
-							variant='outline'
-							onClick={() => setConfirming(false)}
-						>
-							Ahora no
 						</Button>
 					</div>
 				</Dialog>

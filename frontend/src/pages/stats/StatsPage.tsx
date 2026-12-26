@@ -4,6 +4,7 @@ import { Loading } from '@/components/Loading/Loading';
 import { QueryError } from '@/components/Notice/QueryError';
 import { GAME_NAMES } from '@/games/names';
 import { useGetStatsQuery } from '@/services/api';
+import { failureOf } from '@/services/failure';
 import type { StatsDays } from '@/types/play';
 import { formatNet, formatNumber } from '@/utils/numbers';
 import { DayChart } from './DayChart';
@@ -14,7 +15,9 @@ const PERIODS: StatsDays[] = [7, 30];
 
 export default function StatsPage() {
 	const [period, setPeriod] = useState<StatsDays>(7);
-	const { data: stats, error, refetch, isFetching } = useGetStatsQuery(period);
+	const query = useGetStatsQuery(period);
+	const { data: stats, isFetching } = query;
+	const failure = failureOf(query);
 
 	return (
 		<>
@@ -36,14 +39,9 @@ export default function StatsPage() {
 					))}
 				</fieldset>
 			</div>
-			{!stats && !error && <Loading />}
-			{!stats && error && (
-				<QueryError
-					error={error}
-					onRetry={refetch}
-				/>
-			)}
-			{stats && (
+			{!stats && !failure && <Loading />}
+			{failure && <QueryError {...failure} />}
+			{stats && !failure && (
 				<div
 					className={`grid items-start gap-5 lg:grid-cols-2 ${isFetching ? 'opacity-60' : ''}`}
 				>

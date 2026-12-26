@@ -11,7 +11,7 @@ export function MoneyCalculator({
 	days,
 }: Pick<Stats, 'total' | 'days'>) {
 	const [value, setValue] = useState('100');
-	const perCredit = Number(value) || 0;
+	const perCredit = Math.max(0, Number(value) || 0);
 	const monthly = (credits: number) =>
 		(credits / days.length) * DAYS_PER_MONTH * perCredit;
 

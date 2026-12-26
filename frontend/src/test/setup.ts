@@ -23,9 +23,10 @@ afterEach(() => {
 
 afterAll(() => server.close());
 
-// jsdom no abre ventanas <dialog>: alcanza con marcarlas abiertas o cerradas
+// jsdom no abre ventanas <dialog>: alcanza con marcarlas y llevar el foco al primer botón
 HTMLDialogElement.prototype.showModal = function () {
 	this.open = true;
+	this.querySelector('button')?.focus();
 };
 HTMLDialogElement.prototype.close = function () {
 	this.open = false;

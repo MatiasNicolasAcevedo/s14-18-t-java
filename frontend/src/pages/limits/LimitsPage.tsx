@@ -1,7 +1,7 @@
 import { Loading } from '@/components/Loading/Loading';
 import { QueryError } from '@/components/Notice/QueryError';
 import { PlayStatus } from '@/games/PlayStatus';
-import { useGetLimitsQuery } from '@/services/api';
+import { useLimits } from '@/games/useLimits';
 import { BreakForm } from './BreakForm';
 import { LimitForm } from './LimitForm';
 
@@ -37,7 +37,7 @@ const LIMITS = [
 ] as const;
 
 export default function LimitsPage() {
-	const { data: limits, error, refetch } = useGetLimitsQuery();
+	const { data: limits, error, refetch } = useLimits();
 	return (
 		<>
 			<title>Tus límites · Aware Gaming</title>

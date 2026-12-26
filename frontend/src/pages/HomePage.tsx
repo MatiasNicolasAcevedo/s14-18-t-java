@@ -3,24 +3,31 @@ import { buttonStyles } from '@/components/Button/styles';
 import { GameCards } from '@/games/GameCards';
 import { PlayStatus } from '@/games/PlayStatus';
 import {
-	useGetLimitsQuery,
+	useGetOddsQuery,
 	useGetProfileQuery,
 	useGetStatsQuery,
 } from '@/services/api';
-import { formatNet } from '@/utils/numbers';
+import { useLimits } from '@/games/useLimits';
+import { QueryError } from '@/components/Notice/QueryError';
+import { failureOf } from '@/services/failure';
+import { countPlays, formatNet } from '@/utils/numbers';
 import { DayChart } from './stats/DayChart';
 
 export default function HomePage() {
 	const { data: user } = useGetProfileQuery();
-	const { data: limits } = useGetLimitsQuery();
-	const { data: stats } = useGetStatsQuery(7);
+	const limitsQuery = useLimits();
+	const statsQuery = useGetStatsQuery(7);
+	const limits = limitsQuery.data;
+	const stats = statsQuery.data;
+	const failure = failureOf(limitsQuery, statsQuery, useGetOddsQuery());
 
 	return (
 		<>
 			<title>Panel · Aware Gaming</title>
-			<h1 className='mb-5 text-4xl font-black sm:text-5xl'>
+			<h1 className='wrap-anywhere mb-5 text-4xl font-black sm:text-5xl'>
 				Hola, {user?.firstName}
 			</h1>
+			{failure && <QueryError {...failure} />}
 			{limits && <PlayStatus limits={limits} />}
 			<h2 className='mt-8 mb-3 text-2xl font-black'>Jugar</h2>
 			<GameCards />
@@ -35,8 +42,8 @@ export default function HomePage() {
 										{formatNet(stats.total.net)}
 									</p>
 									<p className='mt-2'>
-										créditos en {stats.total.plays} jugadas. Lo esperable era{' '}
-										<b>{formatNet(stats.total.expectedNet)}</b>.
+										créditos en {countPlays(stats.total.plays)}. Lo esperable
+										era <b>{formatNet(stats.total.expectedNet)}</b>.
 									</p>
 								</>
 							) : (

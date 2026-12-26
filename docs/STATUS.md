@@ -7,7 +7,7 @@ Auditado y con plan hasta v1.0.0. El back es seguro y está probado, y la app cu
 ## Salud
 | Control | Estado | Nota |
 |---|---|---|
-| `verify.sh` | ✅ | back 165 tests, cobertura 96 % · front 58 tests, cobertura 95 % |
+| `verify.sh` | ✅ | back 165 tests, cobertura 96 % · front 72 tests, cobertura 95 % |
 | Seguridad | 🔴 | código resuelto (T-020, T-007) · contraseña de mail filtrada → T-010 (👤) |
 | Pruebas de punta a punta | no hay | T-013 |
 | CI en GitHub | apagada a propósito | sin minutos: vale `verify.sh` en local, con el resultado en el PR |
