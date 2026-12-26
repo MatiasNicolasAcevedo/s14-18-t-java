@@ -7,7 +7,7 @@ import { useRegisterMutation } from '@/services/api';
 import { isApiError } from '@/services/apiError';
 import { useAppDispatch } from '@/store';
 import { signedIn } from '@/store/session/slice';
-import { ageAt, readForm } from '@/utils/forms';
+import { ageAt, focusFirstError, readForm } from '@/utils/forms';
 import {
 	type FieldErrors,
 	PASSWORD_HINT,
@@ -25,7 +25,8 @@ export function RegisterForm() {
 		const values = readForm(event.currentTarget);
 		const found = validateRegistration(values);
 		setErrors(found);
-		if (Object.keys(found).length > 0) return;
+		if (Object.keys(found).length > 0)
+			return focusFirstError(event.currentTarget, found);
 
 		const result = await register({
 			firstName: values.firstName.trim(),

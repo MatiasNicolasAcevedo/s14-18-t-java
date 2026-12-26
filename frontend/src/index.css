@@ -58,7 +58,7 @@
 	}
 
 	:focus-visible {
-		outline: 3px solid var(--color-brand-deep);
+		outline: 3px solid var(--focus, var(--color-brand-deep));
 		outline-offset: 3px;
 	}
 

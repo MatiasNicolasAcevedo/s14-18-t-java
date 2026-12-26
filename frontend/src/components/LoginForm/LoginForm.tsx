@@ -7,7 +7,7 @@ import { useLoginMutation } from '@/services/api';
 import { isApiError } from '@/services/apiError';
 import { useAppDispatch, useAppSelector } from '@/store';
 import { signedIn } from '@/store/session/slice';
-import { readForm } from '@/utils/forms';
+import { focusFirstError, readForm } from '@/utils/forms';
 import { type FieldErrors, validateLogin } from '@/utils/validation';
 
 export function LoginForm() {
@@ -21,7 +21,8 @@ export function LoginForm() {
 		const values = readForm(event.currentTarget);
 		const found = validateLogin(values);
 		setErrors(found);
-		if (Object.keys(found).length > 0) return;
+		if (Object.keys(found).length > 0)
+			return focusFirstError(event.currentTarget, found);
 
 		const { data: token } = await login({
 			email: values.email.trim(),
