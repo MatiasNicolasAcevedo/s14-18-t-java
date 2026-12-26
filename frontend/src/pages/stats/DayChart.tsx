@@ -1,7 +1,7 @@
 import { type KeyboardEvent, useState } from 'react';
 import type { Stats } from '@/types/play';
 import { formatDay, formatShortDay } from '@/utils/dates';
-import { formatNet, formatNumber } from '@/utils/numbers';
+import { countPlays, formatNet, formatNumber } from '@/utils/numbers';
 
 type Day = Stats['days'][number];
 
@@ -13,15 +13,17 @@ const describe = ({ totals: { net, plays } }: Day) => {
 			: net < 0
 				? `perdiste ${formatNumber(-net)}`
 				: 'quedaste igual';
-	return `${result} en ${plays} ${plays === 1 ? 'jugada' : 'jugadas'}`;
+	return `${result} en ${countPlays(plays)}`;
 };
 
 const STEPS: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1 };
 
 /** Resultado de cada día: lo ganado sube desde el cero y lo perdido baja. */
 export function DayChart({ days }: Pick<Stats, 'days'>) {
-	const [picked, setPicked] = useState(days.length - 1);
-	const index = Math.min(picked, days.length - 1);
+	const [picked, setPicked] = useState<string>();
+	const found = days.findIndex(({ date }) => date === picked);
+	// Sin elegir ninguno, o si quedó fuera del período, el último
+	const index = found < 0 ? days.length - 1 : found;
 	const current = days[index];
 	const nets = days.map(({ totals }) => totals.net);
 	const top = Math.max(0, ...nets);
@@ -34,7 +36,7 @@ export function DayChart({ days }: Pick<Stats, 'days'>) {
 		const next = index + step;
 		if (!step || !days[next]) return;
 		event.preventDefault();
-		setPicked(next);
+		setPicked(days[next].date);
 		(event.currentTarget.children[next] as HTMLElement).focus();
 	};
 
@@ -64,18 +66,23 @@ export function DayChart({ days }: Pick<Stats, 'days'>) {
 								tabIndex={position === index ? 0 : -1}
 								aria-label={`${formatDay(day.date)}: ${describe(day)}`}
 								aria-pressed={position === index}
-								onClick={() => setPicked(position)}
-								onFocus={() => setPicked(position)}
-								onPointerEnter={() => setPicked(position)}
+								onClick={() => setPicked(day.date)}
+								onFocus={() => setPicked(day.date)}
+								onPointerEnter={() => setPicked(day.date)}
 								className={`relative min-w-0 flex-1 rounded-md ${position === index ? 'bg-brand-soft' : ''}`}
 							>
-								<span
-									className={`absolute inset-x-0 mx-auto w-3/4 max-w-10 ${net >= 0 ? 'rounded-t-sm bg-gain' : 'rounded-b-sm bg-loss'}`}
-									style={{
-										height: `${percent(Math.abs(net))}%`,
-										top: `${percent(top - Math.max(net, 0))}%`,
-									}}
-								/>
+								{net !== 0 && (
+									<span
+										// Aunque sea chico al lado de los otros, un resultado se ve
+										className={`absolute inset-x-0 mx-auto min-h-[3px] w-3/4 max-w-10 ${net > 0 ? 'rounded-t-sm bg-gain' : 'rounded-b-sm bg-loss'}`}
+										style={{
+											height: `${percent(Math.abs(net))}%`,
+											...(net > 0
+												? { bottom: `${percent(-bottom)}%` }
+												: { top: `${percent(top)}%` }),
+										}}
+									/>
+								)}
 							</button>
 						);
 					})}

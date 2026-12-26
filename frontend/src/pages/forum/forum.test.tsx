@@ -122,23 +122,30 @@ const commentItem = async (text: string) =>
 	within((await screen.findByText(text)).closest('li')!);
 
 describe('lista de temas', () => {
-	it('filtra por categoría y conserva el filtro al volver de un tema', async () => {
+	it('filtra por categoría', async () => {
 		const { user } = open('/foro');
 		await screen.findByRole('link', { name: 'El tema de Teo' });
 
 		await user.click(screen.getByRole('radio', { name: 'Bienestar' }));
+
 		await waitFor(() =>
 			expect(
 				screen.queryByRole('link', { name: 'El tema de Teo' }),
 			).not.toBeInTheDocument(),
 		);
-		await user.click(screen.getByRole('link', { name: 'Mi tema' }));
-		await screen.findByRole('heading', { level: 1, name: 'Mi tema' });
-		window.history.back();
+		expect(screen.getByRole('link', { name: 'Mi tema' })).toBeInTheDocument();
+	});
+
+	it('la dirección guarda el filtro, para volver a la misma lista', async () => {
+		open('/foro?categoria=WELLBEING');
 
 		expect(
 			await screen.findByRole('radio', { name: 'Bienestar' }),
 		).toBeChecked();
+		await screen.findByRole('link', { name: 'Mi tema' });
+		expect(
+			screen.queryByRole('link', { name: 'El tema de Teo' }),
+		).not.toBeInTheDocument();
 	});
 
 	it('pasa de página', async () => {
@@ -229,9 +236,9 @@ describe('un tema', () => {
 		);
 	});
 
-	it('ajeno, no se puede cambiar; el equipo puede borrarlo', async () => {
+	it('ajeno, no se puede cambiar ni borrar', async () => {
 		comments = [];
-		const { unmount } = open('/foro/2');
+		open('/foro/2');
 		await screen.findByRole('heading', { level: 1, name: 'El tema de Teo' });
 		expect(
 			screen.queryByRole('link', { name: 'Editar' }),
@@ -239,8 +246,10 @@ describe('un tema', () => {
 		expect(
 			screen.queryByRole('button', { name: 'Borrar' }),
 		).not.toBeInTheDocument();
-		unmount();
+	});
 
+	it('ajeno, el equipo puede borrarlo pero no cambiarlo', async () => {
+		comments = [];
 		server.use(
 			http.get(`${API}/user`, () =>
 				HttpResponse.json({ ...ana, role: 'ADMIN' }),

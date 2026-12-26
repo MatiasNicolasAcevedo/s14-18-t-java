@@ -72,7 +72,7 @@ const readToken = (response: AuthResponse) => response.data.token;
 
 export const api = createApi({
 	baseQuery,
-	tagTypes: ['Profile', 'Play', 'Forum'],
+	tagTypes: ['Profile', 'Play', 'Forum', 'PostList'],
 	endpoints: build => ({
 		login: build.mutation<string, Credentials>({
 			query: body => ({ url: '/auth/login', method: 'POST', body }),
@@ -129,7 +129,7 @@ export const api = createApi({
 		}),
 		getPosts: build.query<PostPage, { category?: PostCategory; page: number }>({
 			query: params => ({ url: '/posts', params }),
-			providesTags: ['Forum'],
+			providesTags: ['PostList'],
 		}),
 		getPost: build.query<Post, number>({
 			query: id => `/posts/${id}`,
@@ -142,18 +142,19 @@ export const api = createApi({
 				method: id ? 'PUT' : 'POST',
 				body: draft,
 			}),
-			invalidatesTags: ['Forum'],
+			invalidatesTags: ['Forum', 'PostList'],
 		}),
-		// La pantalla sale del tema antes de actualizar la lista: si no, volvería a pedir uno que ya no está
 		deletePost: build.mutation<void, number>({
 			query: id => ({ url: `/posts/${id}`, method: 'DELETE' }),
+			// Solo la lista: el tema abierto ya no está, y pedirlo de nuevo daría error
+			invalidatesTags: ['PostList'],
 		}),
 		likePost: build.mutation<void, { id: number; like: boolean }>({
 			query: ({ id, like }) => ({
 				url: `/posts/${id}/like`,
 				method: like ? 'PUT' : 'DELETE',
 			}),
-			invalidatesTags: ['Forum'],
+			invalidatesTags: ['Forum', 'PostList'],
 		}),
 		getComments: build.query<Comment[], number>({
 			query: postId => `/posts/${postId}/comments`,
@@ -165,7 +166,7 @@ export const api = createApi({
 				method: 'POST',
 				body: { comment },
 			}),
-			invalidatesTags: ['Forum'],
+			invalidatesTags: ['Forum', 'PostList'],
 		}),
 		editComment: build.mutation<Comment, { id: number; comment: string }>({
 			query: ({ id, comment }) => ({
@@ -173,11 +174,11 @@ export const api = createApi({
 				method: 'PUT',
 				body: { comment },
 			}),
-			invalidatesTags: ['Forum'],
+			invalidatesTags: ['Forum', 'PostList'],
 		}),
 		deleteComment: build.mutation<void, number>({
 			query: id => ({ url: `/comments/${id}`, method: 'DELETE' }),
-			invalidatesTags: ['Forum'],
+			invalidatesTags: ['Forum', 'PostList'],
 		}),
 		askSupport: build.mutation<
 			unknown,

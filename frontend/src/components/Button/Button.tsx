@@ -27,6 +27,8 @@ export function Button({
 			aria-disabled={blocked || undefined}
 			// También frena el envío del formulario
 			onClick={blocked ? event => event.preventDefault() : onClick}
+			// Dejar apretado Enter no encadena jugadas ni confirma lo que se acaba de preguntar
+			onKeyDown={event => event.repeat && event.preventDefault()}
 			className={buttonStyles(variant, className)}
 		>
 			{busy || children}

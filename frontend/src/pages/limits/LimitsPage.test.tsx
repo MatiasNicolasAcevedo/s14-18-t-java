@@ -131,11 +131,11 @@ describe('pausa', () => {
 				pause.getByRole('button', { name: 'Empezar una pausa de 7 días' }),
 			);
 		await start();
-		await user.click(
-			within(screen.getByRole('dialog')).getByRole('button', {
-				name: 'Ahora no',
-			}),
-		);
+		const leave = within(screen.getByRole('dialog')).getByRole('button', {
+			name: 'Ahora no',
+		});
+		expect(leave).toHaveFocus();
+		await user.click(leave);
 		expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 		expect(bodies).toEqual([]);
 

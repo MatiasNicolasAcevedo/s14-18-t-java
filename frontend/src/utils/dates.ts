@@ -40,6 +40,8 @@ const dateAndTime = new Intl.DateTimeFormat('es-AR', {
 	day: 'numeric',
 	month: 'short',
 	...TIME,
+	timeZone: 'America/Argentina/Buenos_Aires',
 });
+/** En hora de Buenos Aires, como los días de las estadísticas. */
 export const formatDateTime = (iso: string) =>
 	dateAndTime.format(new Date(iso));

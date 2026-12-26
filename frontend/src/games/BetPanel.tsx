@@ -98,8 +98,6 @@ export function BetPanel({
 				disabled={!odds || blocked}
 				busy={busy && movingLabel}
 				onClick={() => onPlay(amount)}
-				// Dejar apretado Enter no encadena jugadas
-				onKeyDown={event => event.repeat && event.preventDefault()}
 			>
 				{verb} {creditsLabel(amount)}
 			</Button>

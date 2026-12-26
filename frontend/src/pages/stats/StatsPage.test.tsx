@@ -52,6 +52,51 @@ describe('estadísticas', () => {
 		);
 	});
 
+	it('las ganancias suben y las pérdidas bajan, cada una con su color', async () => {
+		await open();
+		const bar = (name: RegExp) =>
+			screen.getByRole('button', { name }).firstElementChild as HTMLElement;
+
+		// Entre +30 y −100, el cero queda al 23 % desde arriba
+		const gain = bar(/ganaste 30/);
+		expect(gain).toHaveClass('bg-gain');
+		expect(parseFloat(gain.style.bottom)).toBeCloseTo(76.9, 1);
+		expect(parseFloat(gain.style.height)).toBeCloseTo(23.1, 1);
+		const loss = bar(/perdiste 100/);
+		expect(loss).toHaveClass('bg-loss');
+		expect(parseFloat(loss.style.top)).toBeCloseTo(23.1, 1);
+		expect(parseFloat(loss.style.height)).toBeCloseTo(76.9, 1);
+	});
+
+	it('si falla el otro período lo dice, sin dejar los números del anterior', async () => {
+		const user = await open();
+		server.use(
+			http.get(`${API}/stats`, () => HttpResponse.error(), { once: true }),
+		);
+
+		await user.click(screen.getByRole('radio', { name: '30 días' }));
+		const retry = await screen.findByRole('button', { name: 'Reintentar' });
+		expect(
+			screen.queryByRole('heading', { name: 'Resultado' }),
+		).not.toBeInTheDocument();
+
+		await user.click(retry);
+		expect(
+			await screen.findByRole('heading', { name: 'Resultado' }),
+		).toBeInTheDocument();
+	});
+
+	it('si falla el historial, se puede reintentar', async () => {
+		server.use(
+			http.get(`${API}/plays`, () => HttpResponse.error(), { once: true }),
+		);
+		const user = await open();
+
+		await user.click(await screen.findByRole('button', { name: 'Reintentar' }));
+
+		expect(await screen.findByText(/Todavía no jugaste/)).toBeInTheDocument();
+	});
+
 	it('traduce el ritmo a dinero por mes con el valor que se elija', async () => {
 		const user = await open();
 		const value = screen.getByLabelText('Pesos por crédito');
@@ -165,3 +210,21 @@ it('el panel de una cuenta nueva invita a jugar en lugar de mostrar ceros', asyn
 	).toBeInTheDocument();
 	expect(screen.getByText('sin jugadas')).toBeInTheDocument();
 });
+
+it.each(['/limits', '/stats'])(
+	'el panel avisa si falla %s y se puede reintentar',
+	async path => {
+		server.use(
+			http.get(`${API}${path}`, () => HttpResponse.error(), { once: true }),
+		);
+		const { user } = renderApp('/panel', { token: 'vigente' });
+
+		await user.click(await screen.findByRole('button', { name: 'Reintentar' }));
+
+		expect(await screen.findByText('Perdido hoy')).toBeInTheDocument();
+		expect(await screen.findByText('Tu semana')).toBeInTheDocument();
+		expect(
+			screen.queryByRole('button', { name: 'Reintentar' }),
+		).not.toBeInTheDocument();
+	},
+);

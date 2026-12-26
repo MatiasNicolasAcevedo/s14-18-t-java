@@ -11,15 +11,15 @@ const LINES: Line[] = [
 	{
 		name: 'Sedronar, en todo el país',
 		phone: '141',
-		text: 'Gratuita y anónima, las 24 horas, todos los días. Atiende consumos problemáticos, también el juego.',
+		text: 'Gratuita y anónima, las 24 horas, todos los días. Atiende consumos problemáticos, también la ludopatía.',
 		sources: [
 			{
 				label: 'argentina.gob.ar',
 				url: 'https://www.argentina.gob.ar/salud/sedronar',
 			},
 			{
-				label: 'Informe sobre juego',
-				url: 'https://www.argentina.gob.ar/sites/default/files/boletin-linea-141-consultas-por-juegos-compulsivos.pdf',
+				label: 'Nota de Sedronar',
+				url: 'https://www.argentina.gob.ar/noticias/la-linea-141-de-la-sedronar-recibio-mas-de-23-mil-llamados-en-lo-que-va-del-2026',
 			},
 		],
 	},

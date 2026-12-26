@@ -44,7 +44,6 @@ export function CommentForm({
 	return (
 		<form
 			noValidate
-			aria-label={label}
 			onSubmit={handleSubmit}
 			className='flex flex-col gap-3'
 		>

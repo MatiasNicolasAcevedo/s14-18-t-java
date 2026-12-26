@@ -12,6 +12,7 @@ interface Props {
 	onClose: () => void;
 }
 
+/** Pregunta antes de borrar. El foco cae en «Cancelar». */
 export const ConfirmDelete = ({
 	title,
 	text,
@@ -28,17 +29,17 @@ export const ConfirmDelete = ({
 		<FormError error={isApiError(error) ? error : undefined} />
 		<div className='mt-4 flex flex-wrap gap-3'>
 			<Button
+				variant='outline'
+				onClick={onClose}
+			>
+				Cancelar
+			</Button>
+			<Button
 				variant='solid'
 				busy={busy && 'Borrando…'}
 				onClick={onConfirm}
 			>
 				Borrar
-			</Button>
-			<Button
-				variant='outline'
-				onClick={onClose}
-			>
-				Cancelar
 			</Button>
 		</div>
 	</Dialog>

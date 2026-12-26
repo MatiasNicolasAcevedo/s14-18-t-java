@@ -3,6 +3,7 @@ import { Field } from '@/components/Field/Field';
 import type { Stats } from '@/types/play';
 import { formatMoney } from '@/utils/numbers';
 
+const MAX_VALUE = 1_000_000;
 const DAYS_PER_MONTH = 365 / 12;
 
 /** El ritmo de juego propio, traducido a dinero con el valor que elija la persona. No se guarda. */
@@ -11,7 +12,7 @@ export function MoneyCalculator({
 	days,
 }: Pick<Stats, 'total' | 'days'>) {
 	const [value, setValue] = useState('100');
-	const perCredit = Number(value) || 0;
+	const perCredit = Math.min(MAX_VALUE, Math.max(0, Number(value) || 0));
 	const monthly = (credits: number) =>
 		(credits / days.length) * DAYS_PER_MONTH * perCredit;
 
@@ -27,6 +28,7 @@ export function MoneyCalculator({
 				name='perCredit'
 				type='number'
 				min={0}
+				max={MAX_VALUE}
 				inputMode='decimal'
 				value={value}
 				onChange={event => setValue(event.target.value)}

@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterAll, afterEach, beforeAll } from 'vitest';
 import { server } from './server';
 
@@ -8,6 +8,9 @@ window.matchMedia = query =>
 	Object.assign(new EventTarget(), {
 		matches: query.includes('reduce)'),
 	}) as MediaQueryList;
+
+// Las pantallas se cargan al abrirlas: con la máquina ocupada, la primera puede tardar más de un segundo
+configure({ asyncUtilTimeout: 4000 });
 
 // Un pedido sin respuesta preparada hace fallar el test: así se nota una ruta equivocada
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }));
@@ -20,9 +23,10 @@ afterEach(() => {
 
 afterAll(() => server.close());
 
-// jsdom no abre ventanas <dialog>: alcanza con marcarlas abiertas o cerradas
+// jsdom no abre ventanas <dialog>: alcanza con marcarlas y llevar el foco al primer botón
 HTMLDialogElement.prototype.showModal = function () {
 	this.open = true;
+	this.querySelector('button')?.focus();
 };
 HTMLDialogElement.prototype.close = function () {
 	this.open = false;

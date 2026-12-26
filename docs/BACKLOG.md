@@ -3,12 +3,11 @@
 > Próximo ID libre: T-032
 
 ## En revisión
-- T-025 · L · Los tres juegos en la interfaz → [tarea](tasks/T-025-client-games.md) · PR [#13](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/13)
-- T-026 · L · Panel, límites y estadísticas → [tarea](tasks/T-026-client-wellbeing.md)
+- T-026 · L · Panel, límites y estadísticas → [tarea](tasks/T-026-client-wellbeing.md) · PR [#14](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/14)
+- T-027 · M · Foro y soporte en la interfaz → [tarea](tasks/T-027-client-community.md)
 
 ## Cola
 ### Etapa 2 · Que cumpla lo que promete
-11. T-027 · M · Foro y soporte en la interfaz → [tarea](tasks/T-027-client-community.md)
 
 ### Etapa 3 · Que se pueda mostrar
 12. T-013 · M · Pruebas de punta a punta → [tarea](tasks/T-013-e2e-smoke-infra.md)
@@ -30,6 +29,7 @@
 - Formateador del back (Spotless).
 
 ## Hecho
+- T-025 · L · Los tres juegos en la interfaz → [tarea](tasks/T-025-client-games.md) · PR [#13](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/13)
 - T-024 · L · Sistema visual, portada y acceso → [tarea](tasks/T-024-client-design-landing.md) · PR [#12](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/12)
 - T-023 · M · API del foro y del soporte → [tarea](tasks/T-023-community-api.md) · PR [#11](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/11)
 - T-022 · L · API de juego consciente → [tarea](tasks/T-022-conscious-play-api.md) · [spec](specs/conscious-play.md) · PR [#10](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/10)

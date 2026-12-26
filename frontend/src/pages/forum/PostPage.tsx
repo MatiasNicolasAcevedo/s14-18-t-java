@@ -7,13 +7,11 @@ import { Icon } from '@/components/Icon/Icon';
 import { Loading } from '@/components/Loading/Loading';
 import { QueryError } from '@/components/Notice/QueryError';
 import {
-	api,
 	useDeletePostMutation,
 	useGetPostQuery,
 	useGetProfileQuery,
 	useLikePostMutation,
 } from '@/services/api';
-import { useAppDispatch } from '@/store';
 import { Byline } from './Byline';
 import { CATEGORY_NAMES } from './categories';
 import { Comments } from './Comments';
@@ -22,18 +20,15 @@ import { canDelete, isMine } from './permissions';
 export default function PostPage() {
 	const id = Number(useParams().id);
 	const { data: user } = useGetProfileQuery();
+	const [remove, removing] = useDeletePostMutation();
 	const { data: post, error, refetch } = useGetPostQuery(id);
 	const [like, liking] = useLikePostMutation();
-	const [remove, removing] = useDeletePostMutation();
 	const [confirming, setConfirming] = useState(false);
 	const navigate = useNavigate();
-	const dispatch = useAppDispatch();
 
 	const confirmDelete = async () => {
 		const { error } = await remove(id);
-		if (error) return;
-		await navigate('/foro', { replace: true });
-		dispatch(api.util.invalidateTags(['Forum']));
+		if (!error) navigate('/foro', { replace: true });
 	};
 
 	return (
