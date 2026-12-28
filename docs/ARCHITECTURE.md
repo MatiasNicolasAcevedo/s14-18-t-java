@@ -4,13 +4,13 @@
 
 ```mermaid
 flowchart LR
-  B[Navegador] -->|"http://localhost:5173"| C["client<br/>Vite dev o nginx (Dockerfile.dev)"]
+  B[Navegador] -->|"http://localhost:5173"| C["client<br/>Vite dev o Nginx (contenedor)"]
   B -->|"fetch VITE_API_URL=http://localhost:8080/v1"| S["server<br/>Spring Boot :8080"]
   S -->|JDBC| D[("db<br/>PostgreSQL 16 :5432<br/>volumen db-data")]
   S -.->|SMTP Gmail| M[Mail de soporte]
 ```
 
-`docker compose up -d --wait` levanta solo `db`; con `--profile app` también `server` y `client`. Producción original: back en Render (`backend/AwareGaming/Dockerfile`), front en Firebase Hosting.
+`docker compose up -d --wait` levanta solo `db`; con `--profile app` también `server` y `client`. En contenedores, Nginx le pasa `/v1/api` al back y todo queda en un solo origen, igual que en producción ([DEPLOY](DEPLOY.md)). El sitio de 2024 usaba Render y Firebase Hosting (T-017).
 
 ## Flujo de una request
 

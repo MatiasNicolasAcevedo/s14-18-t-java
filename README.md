@@ -36,7 +36,7 @@ Diseño en [Figma](https://www.figma.com/design/ynNFMZSNhqUll7grrDczVd/casino-ga
 |---|---|
 | Backend (`backend/AwareGaming`) | Java 21, Spring Boot 4.2, Spring Security + JWT (jjwt 0.13), JPA/Hibernate, PostgreSQL con migraciones de Flyway, springdoc (Swagger), Maven Wrapper |
 | Frontend (`frontend`) | React 19, TypeScript 6, Vite 8, React Router 8, Redux Toolkit con RTK Query, Tailwind CSS 4, Vitest + Testing Library + MSW |
-| Infra | Docker Compose (PostgreSQL 16, back y front), deploy original en Render + Firebase Hosting |
+| Infra | Docker Compose (PostgreSQL 16, back y front), imágenes de producción con Nginx y HTTPS automático ([guía](docs/DEPLOY.md)) |
 
 Arquitectura, modelo de datos y endpoints: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -72,7 +72,7 @@ cp backend/AwareGaming/env.properties.example backend/AwareGaming/env.properties
 cp frontend/.env.local.example frontend/.env.local
 ```
 
-En producción hay que definir en el proveedor (solo nombres): `DB_URL`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`, `JWT_SECRET`, `CORS_ALLOWED_ORIGINS`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_SECURE` (sin definir vale `true`), `MAIL_USERNAME`, `MAIL_PASSWORD` (back) y `VITE_API_URL` (front, al compilar). Detalle de cada variable en [docs/SETUP.md](docs/SETUP.md).
+Para producción, los secretos van en `deploy.env` (ejemplo: `deploy.env.example`): ver [docs/DEPLOY.md](docs/DEPLOY.md). Detalle de cada variable en [docs/SETUP.md](docs/SETUP.md).
 
 ### Opción A · Todo en contenedores (la más simple)
 
@@ -184,7 +184,7 @@ npm run dev
 ./scripts/verify.sh
 ```
 
-**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (165) ✅ cobertura [JDK 21] · client: ✅ lint ✅ build ✅ tests (93) ✅ cobertura`.
+**Resultado esperado:** un resumen tipo `server: ✅ build ✅ tests (166) ✅ cobertura [JDK 21] · client: ✅ lint ✅ build ✅ tests (93) ✅ cobertura`.
 
 8. **Apagar y limpiar:** `Ctrl+C` en las terminales del back y del front, y desde la raíz:
 

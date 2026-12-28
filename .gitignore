@@ -40,3 +40,5 @@ build/
 .dev-logs/
 backend/AwareGaming/**/env.properties
 frontend/.env.local
+deploy.env
+*.dump

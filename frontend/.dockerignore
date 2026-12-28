@@ -1,0 +1,8 @@
+# Fuera de la imagen: dependencias, builds viejos y configuración real
+node_modules/
+dist/
+coverage/
+.firebase/
+.env
+.env.*
+!.env.*.example

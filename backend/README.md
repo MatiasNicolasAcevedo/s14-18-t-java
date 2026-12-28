@@ -51,4 +51,4 @@ docker compose up -d --wait
 | `model/`, `dto/` | entidades y DTOs |
 | `utils/DataLoader.java` | seed al arrancar si no hay usuarios |
 
-Producción (Render) usa `Dockerfile`; en local, `Dockerfile.dev` (lo usa el compose). Reglas para agentes: [AGENTS.md](AGENTS.md).
+La misma imagen (`Dockerfile`) sirve para el compose local y para producción: [docs/DEPLOY.md](../docs/DEPLOY.md). Reglas para agentes: [AGENTS.md](AGENTS.md).

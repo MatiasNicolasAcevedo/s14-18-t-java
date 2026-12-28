@@ -12,7 +12,8 @@ Monorepo: API Spring Boot + SPA React.
 | `frontend/` | SPA React/Vite, reglas en [frontend/AGENTS.md](frontend/AGENTS.md) |
 | `scripts/` | `verify.sh` (gate), `dev.sh` (entorno local) |
 | `docs/` | estado, tablero, tareas, protocolos, auditorías |
-| `docker-compose.yml` | `db` siempre; `server` y `client` con el profile `app` |
+| `docker-compose.yml` | local: `db` siempre; `server` y `client` con el profile `app` |
+| `docker-compose.prod.yml` | producción, con `deploy.env`: [docs/DEPLOY.md](docs/DEPLOY.md) |
 
 Ejecutores: 🧠 modelo de frontera en la nube · 👤 dueño (Matias). El agente de IntelliJ es opcional.
 
@@ -47,7 +48,7 @@ Persistí el avance en la tarea antes de cortar. Salida acotada: logs a archivo 
 - Back: `backend/AwareGaming/env.properties.example` → copiar a `env.properties` en la misma carpeta (fuera de `src/`, no entra en el jar).
 - Front: `frontend/.env.local.example` → `frontend/.env.local`.
 - Al agregar o renombrar una variable, en el mismo PR: `.example` (con comentario), `docker-compose.yml`, `docs/SETUP.md` y README si cambia el paso a paso. Valores de ejemplo inventados y válidos para local.
-- Nunca leas ni commitees los archivos reales (`env.properties`, `.env.local`).
+- Nunca leas ni commitees los archivos reales (`env.properties`, `.env.local`, `deploy.env`).
 
 ## 7. Mapa de documentación
 | Archivo | Qué contiene | Cuándo leerlo |
@@ -60,6 +61,7 @@ Persistí el avance en la tarea antes de cortar. Salida acotada: logs a archivo 
 | `docs/TESTING.md` | estrategia y convenciones de tests | antes de escribir tests |
 | `docs/ARCHITECTURE.md` | diagramas, modelo, endpoints | si la tarea toca varias capas |
 | `docs/SETUP.md` | variables, puertos, IDE, agentes | si tocás configuración |
+| `docs/DEPLOY.md` | producción: levantar, actualizar, copias | si tocás imágenes o despliegue |
 | `docs/ROADMAP.md` | fases y criterios de salida | al planificar (🧠) |
 | `docs/audits/` | auditorías | solo la última y si la tarea lo pide |
 | `docs/archive/` | histórico | **no leer** salvo que la tarea lo enlace |

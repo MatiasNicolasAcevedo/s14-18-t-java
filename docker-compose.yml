@@ -1,6 +1,7 @@
 # Stack local de Aware Gaming.
 #   Base y mail:        docker compose up -d --wait
 #   Todo (db+back+front): docker compose --profile app up -d --build --wait
+# Las imágenes son las de producción (docker-compose.prod.yml); cambian los datos y las contraseñas.
 #   Apagar y borrar datos: docker compose --profile app down -v
 # Credenciales SOLO para local, iguales a backend/AwareGaming/env.properties.example
 name: aware-gaming
@@ -31,9 +32,7 @@ services:
 
   server:
     profiles: ["app"]
-    build:
-      context: ./backend/AwareGaming
-      dockerfile: Dockerfile.dev
+    build: ./backend/AwareGaming
     depends_on:
       db:
         condition: service_healthy
@@ -53,26 +52,15 @@ services:
       MAIL_PASSWORD: not-a-real-password
     ports:
       - "8080:8080"
-    healthcheck:
-      test: ["CMD-SHELL", "wget -q -O /dev/null http://localhost:8080/actuator/health || exit 1"]
-      interval: 5s
-      timeout: 3s
-      retries: 40
-      start_period: 20s
 
   client:
     profiles: ["app"]
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile.dev
-      args:
-        # La URL la usa el navegador, por eso apunta a localhost y no a "server"
-        VITE_API_URL: http://localhost:8080/v1
+    build: ./frontend
     depends_on:
       server:
         condition: service_healthy
     ports:
-      - "5173:80"
+      - "5173:8080"
 
 volumes:
   db-data:
