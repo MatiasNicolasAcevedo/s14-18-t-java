@@ -1,42 +1,120 @@
-<div align="center">
-  <a href="https://aware-gaming.web.app/" target="_blank">
-    <img src="https://github.com/MatiasNicolasAcevedo/s14-18-t-java/assets/109118183/51f7ee94-94a5-489e-a876-a227f4877a43" alt="Banner de Aware Gaming">
-  </a>
-  <h1>🤯 Aware Gaming 🎮</h1>
-  <p>Plataforma de juego responsable: ruleta con créditos virtuales, límites de apuesta, comunidad y soporte para quienes enfrentan dificultades con el juego.</p>
-  <p>
-    <img src="https://img.shields.io/badge/Java-21-orange" alt="Java">
-    <img src="https://img.shields.io/badge/Spring%20Boot-4.2-6DB33F" alt="Spring Boot">
-    <img src="https://img.shields.io/badge/React-18-61DAFB" alt="React">
-    <img src="https://img.shields.io/badge/PostgreSQL-16-336791" alt="PostgreSQL">
-    <img src="https://img.shields.io/badge/CI-pendiente%20(T--004)-lightgrey" alt="CI">
-  </p>
-</div>
+<h1 align="center">🎲 Aware Gaming</h1>
 
-> Proyecto hecho en equipo para la simulación laboral de [No Country](https://www.nocountry.tech) (2024) y retomado como pieza de portfolio: tests, CI, contenedores y flujo con agentes de IA. Estado actual en [docs/STATUS.md](docs/STATUS.md).
+<p align="center">Ruleta, dados y tragamonedas con créditos virtuales, para ver cuánto cuesta jugar antes de hacerlo:<br>una API con Spring Boot y una app con React. Sin dinero real y solo para mayores de 18.</p>
 
-## Qué resuelve
+<p align="center">
+  <img alt="Java" src="https://img.shields.io/badge/Java-21-blue">
+  <img alt="Spring Boot" src="https://img.shields.io/badge/Spring%20Boot-4.2-6DB33F">
+  <img alt="React" src="https://img.shields.io/badge/React-19-61DAFB">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-6-3178C6">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-16-336791">
+</p>
 
-En lugar de fomentar el juego impulsivo, Aware Gaming premia jugar de forma moderada: créditos virtuales (nunca dinero real), límites de apuesta, estadísticas de tiempo jugado y una comunidad de apoyo.
+<p align="center">
+  <img src="docs/images/tour.gif" alt="Recorrido: portada, panel de Mora, una apuesta al 17 en la ruleta con su probabilidad a la vista, el resultado, las estadísticas y los límites" width="640">
+</p>
 
-- ✅ Registro solo para mayores de 18 e inicio de sesión con JWT
-- ✅ Panel de usuario y edición de perfil
-- ✅ Ruleta **Spin Wise** con 13 modos de apuesta y límites
-- ✅ Recarga automática diaria de 100 créditos
-- 🚧 Foro con comentarios (API lista; la UI muestra datos fijos)
-- 🚧 Formulario de soporte (API lista, sin UI)
-- 🚧 Estadísticas de horas jugadas (gráfico con datos fijos)
-- 🚧 Dice Aware (dados: API parcial) y Slot Care (tragamonedas)
+<p align="center">
+  <a href="#levantar-el-proyecto-en-local">Levantarlo en local</a> ·
+  <a href="docs/ARCHITECTURE.md">Arquitectura</a> ·
+  <a href="#capturas">Capturas</a> ·
+  <a href="docs/DEPLOY.md">Desplegarlo</a> ·
+  <a href="https://www.figma.com/design/ynNFMZSNhqUll7grrDczVd/casino-game?node-id=1-20&t=J49y7Z30PuRI2qvU-1">Diseño original en Figma</a>
+</p>
 
-Diseño en [Figma](https://www.figma.com/design/ynNFMZSNhqUll7grrDczVd/casino-game?node-id=1-20&t=J49y7Z30PuRI2qvU-1) · [Video promocional](https://youtu.be/xdvnvosPAFk) · [Video demostración](https://youtu.be/3QSkQjY1r84) · Demo: [aware-gaming.web.app](https://aware-gaming.web.app/) (⚠️ no verificada en 2026)
+## Qué se puede hacer
+
+- **Jugar sabiendo la cuenta:** antes de cada apuesta se ven la probabilidad de ganar, lo que se cobra y lo que se pierde en promedio.
+- **Ponerse límites** de pérdida por día, de apuesta y de tiempo. Bajarlos vale en el momento; subirlos tarda 24 horas.
+- **Tomarse una pausa** de 1, 7 o 30 días, que no se puede cancelar.
+- **Ver los propios números:** el resultado real al lado del que predice la matemática, y cuánto sería por mes en dinero.
+- **Conversar en el foro** y escribir a soporte, con las líneas públicas de ayuda a mano.
+
+Las reglas completas están en la [especificación](docs/specs/conscious-play.md).
+
+## Qué demuestra
+
+| Decisión | Dónde se ve |
+|---|---|
+| **Los límites los hace cumplir la API**, no la pantalla. Cada apuesta bloquea la fila de la persona: ni varias a la vez gastan dos veces los mismos créditos ni pasan el límite del día. | [`PlayLimitsService`](backend/AwareGaming/src/main/java/com/awaregaming/AwareGaming/service/PlayLimitsService.java) · [test](backend/AwareGaming/src/test/java/com/awaregaming/AwareGaming/service/CreditsConcurrencyTest.java) |
+| **Las probabilidades que se muestran son las que se juegan.** Los tests recorren todos los resultados posibles de cada juego y comprueban los pagos. | [`games/`](backend/AwareGaming/src/main/java/com/awaregaming/AwareGaming/games) · [test](backend/AwareGaming/src/test/java/com/awaregaming/AwareGaming/games/GamesTest.java) |
+| **Los permisos se prueban endpoint por endpoint**, según quién pregunta. | [`SecurityConfig`](backend/AwareGaming/src/main/java/com/awaregaming/AwareGaming/config/SecurityConfig.java) · [test](backend/AwareGaming/src/test/java/com/awaregaming/AwareGaming/security/AccessMatrixTest.java) |
+| **Los tests del back usan PostgreSQL**, la misma base que la app, en un contenedor que se crea y se borra solo. | [ADR 0001](docs/adr/0001-testcontainers-over-h2.md) |
+| **Las pruebas de punta a punta corren contra las imágenes de producción**, a 1280 y 375 px, y revisan la accesibilidad (WCAG 2.1 AA) de cada pantalla. | [recorridos](e2e/tests) · [`e2e.sh`](scripts/e2e.sh) |
+| **La demo no se separa de la app:** un mismo contrato corre contra la API real y contra la simulada. | [contrato](e2e/tests/contract.spec.ts) · [`src/demo/`](frontend/src/demo) |
+
+## Qué está simulado
+
+- **El dinero.** Los créditos no se compran ni se retiran: son 1.000 al registrarse y 100 más por día.
+- **Los datos de ejemplo.** Mora y las demás personas del foro son inventadas, igual que su mes de jugadas.
+- **La demo online**, cuando se publique: es solo la app React y la API la responde el navegador. Se puede ver en local con `npm ci` y `npm run dev:demo` desde `frontend/`, sin back ni base.
+
+## Quién hizo qué
+
+**2024 · El equipo.** Once personas hicieron la primera versión en la simulación laboral de [No Country](https://www.nocountry.tech/) (equipo s14-18-t-java): la idea, el diseño, la ruleta, el login y el modelo de datos.
+
+| Persona | Rol | Perfil |
+|---|---|---|
+| Victoria Natalini | Team leader | [LinkedIn](https://www.linkedin.com/in/victoria-natalini/) · [GitHub](https://github.com/VickyNata) |
+| Yosmarli Parica | QA | [LinkedIn](https://www.linkedin.com/in/yosmarli-parica-1156461a2/) · [GitHub](https://github.com/Yosmarli) |
+| Diego Gonzalez | Diseño UX/UI | [LinkedIn](https://www.linkedin.com/in/diego-gonzalez-7937aa16/) · [Behance](https://www.behance.net/ushiwushi) |
+| Lucia Harillo | Diseño UX/UI | [LinkedIn](https://www.linkedin.com/in/luciamarcelaharillo/) · [Behance](https://www.behance.net/luciamarcelaharillo) |
+| Alejandro Fernández | Frontend | [LinkedIn](https://www.linkedin.com/in/alefernandez88/) · [GitHub](https://github.com/alefernandez88) |
+| Aracely Cruz Del Angel | Frontend | [LinkedIn](https://www.linkedin.com/in/aracruzdelangel/) · [GitHub](https://github.com/aracely33) |
+| Rolando Castañon Fernández | Frontend | [LinkedIn](https://www.linkedin.com/in/rolando-rafael-casta%C3%B1on-fern%C3%A1ndez-973917252/) · [GitHub](https://github.com/rolando22) |
+| Hans Urpay | Backend | [LinkedIn](https://www.linkedin.com/in/hans-urpay/) · [GitHub](https://github.com/HansUrpay) |
+| Matias Acevedo | Backend | [LinkedIn](https://www.linkedin.com/in/matias-nicolas-acevedo/) · [GitHub](https://github.com/MatiasNicolasAcevedo) |
+| Rubén Ledesma | Backend | [LinkedIn](https://www.linkedin.com/in/rubén-ledesma/) · [GitHub](https://github.com/rubenledesma10) |
+| Santiago Figliuolo | Backend | [LinkedIn](https://www.linkedin.com/in/santiago-figliuolo) · [GitHub](https://github.com/SantiagoFigli) |
+
+De esa etapa quedan el [video promocional](https://youtu.be/xdvnvosPAFk) y la [demostración](https://youtu.be/3QSkQjY1r84).
+
+**2026 · La retoma.** Matias Acevedo retomó el proyecto con agentes de IA (Claude). Matias fijó el objetivo y el alcance; los agentes escribieron casi todo el código, los tests y la documentación de esta etapa, y tomaron las decisiones de detalle. Otro agente revisó cada [PR](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pulls?q=is%3Apr+is%3Aclosed) en una sesión nueva. La retoma corrigió las fallas que encontró la [auditoría](docs/audits/2026-10-10-initial.md) y completó lo que la portada ya prometía: límites, probabilidades, estadísticas, foro, soporte y los otros dos juegos. Conserva la identidad visual del equipo de diseño.
+
+## Capturas
+
+La app con los datos de ejemplo.
+
+**Portada**
+
+<img src="docs/images/home.webp" alt="Portada con el título «Jugá sabiendo cuánto cuesta» y la W de Aware entre fichas" width="720">
+
+**Panel**
+
+<img src="docs/images/panel.webp" alt="Panel de Mora con lo perdido hoy, el tiempo jugado y los tres juegos" width="720">
+
+**Ruleta**
+
+<img src="docs/images/ruleta.webp" alt="Ruleta con el resultado de una apuesta al 17 y la mesa con los grupos y los números" width="720">
+
+**Estadísticas**
+
+<img src="docs/images/estadisticas.webp" alt="Resultado de 30 días, menos 150 créditos contra menos 113 esperables, con un gráfico por día" width="720">
+
+**Límites**
+
+<img src="docs/images/limites.webp" alt="Los tres límites, cada uno con su control, y la opción de tomarse una pausa" width="720">
+
+**Foro**
+
+<img src="docs/images/foro.webp" alt="Temas del foro con su categoría, autor, me gusta y comentarios" width="720">
+
+**En el celular**
+
+<p>
+  <img src="docs/images/panel-mobile.webp" alt="Panel en un celular" width="175">
+  <img src="docs/images/ruleta-mobile.webp" alt="Ruleta en un celular" width="175">
+  <img src="docs/images/estadisticas-mobile.webp" alt="Estadísticas en un celular" width="175">
+  <img src="docs/images/limites-mobile.webp" alt="Límites en un celular" width="175">
+</p>
 
 ## Stack
 
 | Parte | Tecnologías |
 |---|---|
-| Backend (`backend/AwareGaming`) | Java 21, Spring Boot 4.2, Spring Security + JWT (jjwt 0.13), JPA/Hibernate, PostgreSQL con migraciones de Flyway, springdoc (Swagger), Maven Wrapper |
-| Frontend (`frontend`) | React 19, TypeScript 6, Vite 8, React Router 8, Redux Toolkit con RTK Query, Tailwind CSS 4, Vitest + Testing Library + MSW |
-| Infra | Docker Compose (PostgreSQL 16, back y front), imágenes de producción con Nginx y HTTPS automático ([guía](docs/DEPLOY.md)) |
+| Back (`backend/AwareGaming/`) | Java 21, Spring Boot 4.2, Spring Security + JWT (jjwt 0.13), JPA/Hibernate, PostgreSQL con migraciones de Flyway, springdoc (Swagger), Maven Wrapper |
+| Front (`frontend/`) | React 19, TypeScript 6, Vite 8, React Router 8, Redux Toolkit con RTK Query, Tailwind CSS 4, Vitest + Testing Library + MSW |
+| Infra | Docker Compose, imágenes de producción con Nginx y HTTPS automático ([guía](docs/DEPLOY.md)), Playwright |
 
 Arquitectura, modelo de datos y endpoints: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -211,7 +289,7 @@ docker compose down -v
 | Login con usuario demo falla justo al arrancar | el seed todavía no terminó | esperar a `Started AwareGamingApplication` |
 | `release version 21 not supported` | JDK menor a 21 | usar JDK 21 (`sdk env install`) |
 
-Verificado el 2026-10-10 en Ubuntu 24.04 con Java 21.0.12, Node 22.22 y 24.21, Docker 29.8.2 (Compose 5.6.0).
+Verificado el 2026-12-28 desde un clon limpio, en Ubuntu con Java 21.0.13.1, Node 22.24, Docker 29.10.2 (Compose 5.8.1).
 
 ## Tests y calidad
 
@@ -219,210 +297,10 @@ Verificado el 2026-10-10 en Ubuntu 24.04 con Java 21.0.12, Node 22.22 y 24.21, D
 
 ## Cómo se trabaja
 
-Flujo de ramas, commits y PR en [CONTRIBUTING.md](CONTRIBUTING.md). El repo está preparado para desarrollo asistido por agentes ([AGENTS.md](AGENTS.md)).
+Flujo de ramas, commits y PR en [CONTRIBUTING.md](CONTRIBUTING.md). El repo está preparado para trabajar con agentes ([AGENTS.md](AGENTS.md)): una cola única de tareas, un control de calidad de un comando y una revisión independiente por PR.
 
-## Estado y roadmap
+[Estado](docs/STATUS.md) · [Hoja de ruta](docs/ROADMAP.md) · [Tablero](docs/BACKLOG.md) · [Cambios](CHANGELOG.md)
 
-[docs/STATUS.md](docs/STATUS.md) · [docs/ROADMAP.md](docs/ROADMAP.md) · [docs/BACKLOG.md](docs/BACKLOG.md) · [auditoría inicial](docs/audits/2026-10-10-initial.md)
+## Licencia
 
-## Capturas
-
-<div align='center'>
-   <img src="https://github.com/MatiasNicolasAcevedo/s14-18-t-java/assets/109118183/2c15352c-dc24-4391-9844-7dba2560e218" alt="Captura de Aware Gaming" width="585" height="270">
-</div>
-
-<div align='center'>
-   <img src="https://github.com/MatiasNicolasAcevedo/s14-18-t-java/assets/109118183/d6844fdb-329c-4cfe-8f1c-bc15347f58a9" alt="Captura de Aware Gaming" width="585" height="270">
-</div>
-
-<div align='center'>
-   <img src="https://github.com/MatiasNicolasAcevedo/s14-18-t-java/assets/109118183/ce2c13bb-82c6-4a5d-80dd-796a2dd0d352" alt="Captura de Aware Gaming" width="585" height="270">
-</div>
-
-<div align='center'>
-   <img src="https://github.com/MatiasNicolasAcevedo/s14-18-t-java/assets/109118183/9b65d66a-5a62-4d7f-9f54-a5e611a15122" alt="Captura de Aware Gaming" width="585" height="270">
-</div>
-
-<div align='center'>
-   <img src="https://github.com/MatiasNicolasAcevedo/s14-18-t-java/assets/109118183/41bf42bb-4c4c-42dd-8eb9-b0adc38c6509" alt="Captura de Aware Gaming" width="585" height="270">
-</div>
-
-<br>
-
-<details>
-<summary>Swagger y diagrama originales (2024)</summary>
-
-<img src="https://github.com/MatiasNicolasAcevedo/s14-18-t-java/assets/109118183/0f78bbd5-d7b3-40a7-80ee-f8f8c896c632" alt="Swagger" width="600">
-<img src="https://github.com/MatiasNicolasAcevedo/s14-18-t-java/assets/109118183/3f250522-644d-496d-b9b7-2b9b70922cd0" alt="Diagrama original" width="600">
-</details>
-
-## Equipo y licencia
-
-Creado por el equipo **s14-18-t-java** de No Country. Mantenimiento actual: [Matias Acevedo](https://github.com/MatiasNicolasAcevedo). Sin licencia definida todavía (ver Backlog P3).
-
-
-
-<table align="center">
-  <tr>
-    <td align="center">
-    <h3 align="center">Team Leader </h3>
-      <img src="https://github.com/VickyNata.png" alt="Victoria Natalini" height=200 width=200>
-      <br>
-      <strong>Victoria Natalini</strong>
-      <br>
-      <a href="https://www.linkedin.com/in/victoria-natalini/">
-        <img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white" alt="LinkedIn">
-      </a> 
-        &nbsp;
-      <a href="https://github.com/VickyNata">
-        <img src="https://img.shields.io/badge/GitHub-grey?logo=github" alt="GitHub">
-      </a>    
-    </td>
-    <td align="center">
-    <h3 align="center">QA Tester</h3>
-      <img src="https://github.com/Yosmarli.png" alt="Yosmarli Parica" height=200 width=200>
-      <br>
-      <strong>Yosmarli Parica</strong>
-      <br>
-      <a href="https://www.linkedin.com/in/yosmarli-parica-1156461a2/">
-        <img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white" alt="LinkedIn">
-      </a> 
-        &nbsp;
-      <a href="https://github.com/Yosmarli">
-        <img src="https://img.shields.io/badge/GitHub-grey?logo=github" alt="GitHub">
-      </a>    
-    </td>
-   <td align="center">
-      <h3 align="center">Diseño UX/UI</h3>
-      <img src="https://mir-s3-cdn-cf.behance.net/user/115/9b766750848311.6553a5ba8744a.jpg" alt="Diego Gonzalez" height=200 width=200>
-      <br>
-      <strong>Diego Gonzalez</strong>
-      <br>
-      <a href="https://www.linkedin.com/in/diego-gonzalez-7937aa16/">
-        <img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white" alt="LinkedIn">
-      </a> 
-         &nbsp;
-      <a href="https://www.behance.net/ushiwushi">
-        <img src="https://img.shields.io/badge/behance-1769FF?logo=behance" alt="behance">
-      </a>    
-    </td>
-    <td align="center">
-     <h3 align="center">Diseño UX/UI</h3>
-      <img src="https://mir-s3-cdn-cf.behance.net/user/115/59bdc71638277815.6599920decaf8.jpg" alt="Lucia Harillo" height=200 width=200>
-      <br>
-      <strong>Lucia Harillo</strong>
-      <br>
-      <a href="https://www.linkedin.com/in/luciamarcelaharillo/" alt="LinkedIn">
-      <img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white" alt="LinkedIn">
-      </a> 
-        &nbsp;
-      <a href="https://www.behance.net/luciamarcelaharillo">
-        <img src="https://img.shields.io/badge/behance-1769FF?logo=behance" alt="behance">
-      </a>    
-    </td>
-    </tr>
- 
-   <tr>
-    <td align="center">
-     <h3 align="center">Frontend</h3>
-      <img src="https://github.com/alefernandez88.png" alt="Alejandro Fernández" height=200 width=200>
-      <br>
-      <strong>Alejandro Fernández</strong>
-      <br>
-      <a href="https://www.linkedin.com/in/alefernandez88/">
-        <img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white" alt="LinkedIn">
-      </a> 
-        &nbsp;
-      <a href="https://github.com/alefernandez88">
-        <img src="https://img.shields.io/badge/GitHub-grey?logo=github" alt="GitHub">
-      </a>    
-    </td>
-    <td align="center">
-     <h3 align="center">Frontend</h3>
-      <img src="https://github.com/aracely33.png" alt="Aracely Cruz Del Angel" height=200 width=200>
-      <br>
-      <strong> Aracely Cruz Del Angel</strong>
-      <br>
-      <a href="https://www.linkedin.com/in/aracruzdelangel/">
-        <img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white" alt="LinkedIn">
-      </a> 
-        &nbsp;
-      <a href="https://github.com/aracely33">
-        <img src="https://img.shields.io/badge/GitHub-grey?logo=github" alt="GitHub">
-      </a>    
-    </td>
-    <td align="center">
-     <h3 align="center">Frontend</h3>
-      <img src="https://github.com/rolando22.png" alt="Rolando Castañon Fernández" height=200 width=200>
-      <br>
-      <strong> Rolando Fernández</strong>
-      <br>
-      <a href="https://www.linkedin.com/in/rolando-rafael-casta%C3%B1on-fern%C3%A1ndez-973917252/">
-        <img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white" alt="LinkedIn">
-      </a> 
-        &nbsp;
-      <a href="https://github.com/rolando22">
-        <img src="https://img.shields.io/badge/GitHub-grey?logo=github" alt="GitHub">
-      </a>    
-    </td>
-   <td align="center">
-     <h3 align="center">Backend</h3>
-      <img src="https://i.imgur.com/4QkZTuR.png" alt="Hans Urpay" height=200 width=200>
-      <br>
-      <strong>Hans Urpay</strong>
-      <br>
-      <a href="https://www.linkedin.com/in/hans-urpay/">
-        <img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white" alt="LinkedIn">
-      </a> 
-       &nbsp;
-      <a href="https://github.com/HansUrpay">
-        <img src="https://img.shields.io/badge/GitHub-grey?logo=github" alt="GitHub">
-      </a>    
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-     <h3 align="center">Backend</h3>
-      <img src="https://github.com/MatiasNicolasAcevedo.png" alt="Matias Acevedo" height=200 >
-      <br>
-      <strong>Matias Acevedo</strong>
-      <br>
-      <a href="https://www.linkedin.com/in/matias-nicolas-acevedo/">
-        <img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white" alt="LinkedIn">
-      </a> 
-        &nbsp;
-      <a href="https://github.com/MatiasNicolasAcevedo">
-        <img src="https://img.shields.io/badge/GitHub-grey?logo=github" alt="GitHub">
-      </a>    
-    </td>
-   <td align="center">
-     <h3 align="center">Backend</h3>
-      <img src="https://github.com/rubenledesma10.png" alt="Rubén Ledesma" height=200 width=200>
-      <br>
-      <strong>Rubén Ledesma</strong>
-      <br>
-      <a href="https://www.linkedin.com/in/rubén-ledesma/">
-        <img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white" alt="LinkedIn">
-      </a> 
-        &nbsp;
-      <a href="https://github.com/rubenledesma10">
-        <img src="https://img.shields.io/badge/GitHub-grey?logo=github" alt="GitHub">
-      </a>    
-    </td>
-    <td align="center">
-     <h3 align="center">Backend</h3>
-      <img src="https://github.com/SantiagoFigli.png" alt="Santiago Figliuolo" height=200 width=200>
-      <br>
-      <strong>Santiago Figliuolo</strong>
-      <br>
-      <a href="https://www.linkedin.com/in/santiago-figliuolo">
-        <img src="https://img.shields.io/badge/LinkedIn-%230077B5.svg?logo=linkedin&logoColor=white" alt="LinkedIn">
-      </a> 
-        &nbsp;
-      <a href="https://github.com/SantiagoFigli">
-        <img src="https://img.shields.io/badge/GitHub-grey?logo=github" alt="GitHub">
-      </a> 
-    </td>
-    </tr>
-</table>
-
+Todavía no tiene: falta el acuerdo del equipo de 2024. Se propone MIT.

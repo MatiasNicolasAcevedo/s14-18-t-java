@@ -1,8 +1,8 @@
 # Estado del proyecto
-_Actualizado: 2026-12-28 · T-028_
+_Actualizado: 2026-12-28 · T-030_
 
 ## En una línea
-Auditado y con plan hasta v1.0.0. El back es seguro y está probado, y la app cumple lo que promete: tres juegos con sus probabilidades, límites, pausas, estadísticas propias, foro y soporte. La demo online está lista para publicar. Falta la presentación.
+Auditado y con plan hasta v1.0.0. El back es seguro y está probado, y la app cumple lo que promete: tres juegos con sus probabilidades, límites, pausas, estadísticas propias, foro y soporte. La demo online está lista para publicar. El README, las capturas y las notas de la v1.0.0 están al día. Falta el tráiler con el recorrido.
 
 ## Salud
 | Control | Estado | Nota |
