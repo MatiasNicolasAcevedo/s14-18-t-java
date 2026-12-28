@@ -5,7 +5,7 @@ test('bajar un límite rige al jugar; subirlo espera', async ({
 	person,
 }) => {
 	expect(person.token).toBeTruthy();
-	await page.goto('/limites');
+	await page.goto('limites');
 	const maxBet = page.getByRole('region', { name: 'Apuesta máxima' });
 
 	await maxBet.getByRole('slider').fill('5');
@@ -16,7 +16,7 @@ test('bajar un límite rige al jugar; subirlo espera', async ({
 	await maxBet.getByRole('button', { name: 'Subir a 50 créditos' }).click();
 	await expect(maxBet.getByText(/Pasa a 50 créditos/)).toBeVisible();
 
-	await page.goto('/juegos/slot');
+	await page.goto('juegos/slot');
 	await expect(
 		page.getByRole('button', { name: 'Girar por 5 créditos' }),
 	).toBeEnabled();
@@ -25,7 +25,7 @@ test('bajar un límite rige al jugar; subirlo espera', async ({
 
 test('una pausa se confirma y no deja jugar', async ({ page, person }) => {
 	expect(person.token).toBeTruthy();
-	await page.goto('/limites');
+	await page.goto('limites');
 	const start = page.getByRole('button', {
 		name: 'Empezar una pausa de 1 día',
 	});
@@ -40,7 +40,7 @@ test('una pausa se confirma y no deja jugar', async ({ page, person }) => {
 	await page.getByRole('button', { name: 'Empezar la pausa' }).click();
 	await expect(page.getByText('Estás en una pausa')).toBeVisible();
 
-	await page.goto('/juegos/dados');
+	await page.goto('juegos/dados');
 	await expect(page.getByText('Estás en una pausa')).toBeVisible();
 	await expect(page.getByRole('button', { name: /^Tirar/ })).toBeDisabled();
 });
@@ -51,19 +51,16 @@ test.describe('con otra pestaña', () => {
 	test('la API rechaza la jugada aunque la pantalla no se haya enterado', async ({
 		page,
 		person,
-		request,
+		api,
 	}) => {
-		await page.goto('/juegos/slot');
+		await page.goto('juegos/slot');
 		const play = page.getByRole('button', { name: /^Girar/ });
 		await expect(play).toBeEnabled();
-		const pause = await request.post(
-			`${process.env.E2E_API_URL ?? '/v1/api'}/limits/break`,
-			{
-				data: { days: 1 },
-				headers: { Authorization: `Bearer ${person.token}` },
-			},
-		);
-		expect(pause).toBeOK();
+		const pause = await api('POST', '/limits/break', {
+			token: person.token,
+			body: { days: 1 },
+		});
+		expect(pause.status).toBe(200);
 
 		await play.click();
 		await expect(page.getByRole('alert')).toContainText('Estás en una pausa');

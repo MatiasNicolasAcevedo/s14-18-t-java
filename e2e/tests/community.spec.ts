@@ -2,7 +2,7 @@ import { expect, signInAs, test } from './support';
 
 test('un tema se publica, se comenta y se borra', async ({ page, person }) => {
 	const title = `Tema de prueba ${person.email}`;
-	await page.goto('/foro');
+	await page.goto('foro');
 	await page.getByRole('link', { name: 'Publicar un tema' }).click();
 	await page.getByLabel('Título').fill(title);
 	await page.getByLabel('Texto').fill('Primera línea\nSegunda línea');
@@ -43,7 +43,7 @@ test('lo ajeno se lee y se le da me gusta, pero no se toca', async ({
 	register,
 }) => {
 	const title = `Tema ajeno ${person.email}`;
-	await page.goto('/foro/nuevo');
+	await page.goto('foro/nuevo');
 	await page.getByLabel('Título').fill(title);
 	await page.getByLabel('Texto').fill('<b>Esto es texto</b>');
 	await page.getByRole('button', { name: 'Publicar' }).click();
@@ -67,7 +67,7 @@ test('un mensaje a soporte llega, aun sin correo configurado', async ({
 	page,
 	person,
 }) => {
-	await page.goto('/soporte');
+	await page.goto('soporte');
 	await expect(page.getByText(person.email)).toBeVisible();
 	await page.getByLabel('Asunto').fill('Mi cuenta');
 	await page.getByRole('textbox', { name: 'Mensaje' }).fill('Una consulta');

@@ -1,6 +1,7 @@
 # Fuera de la imagen: dependencias, builds viejos y configuración real
 node_modules/
 dist/
+dist-demo/
 coverage/
 .firebase/
 .env

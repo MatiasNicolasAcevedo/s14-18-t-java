@@ -28,10 +28,23 @@ export function newPerson(firstName = 'Ana') {
 	};
 }
 
+interface Answer {
+	status: number;
+	body: any;
+}
+
+type Call = (
+	method: string,
+	path: string,
+	options?: { token?: string; body?: object },
+) => Promise<Answer>;
+
 interface Fixtures {
 	/** Si la prueba provoca rechazos de la API: el navegador los anota como errores en la consola. */
 	rejections: boolean;
 	noConsoleErrors: void;
+	/** Un pedido directo a la API. */
+	api: Call;
 	/** Crea una cuenta por la API. */
 	register: (firstName?: string) => Promise<Person>;
 	/** Una persona nueva, con la sesión ya iniciada en `page`. */
@@ -57,15 +70,41 @@ export const test = base.extend<Fixtures>({
 		{ auto: true },
 	],
 
-	register: async ({ request }, use) => {
+	api: async ({ page }, use) => {
+		await use(async (method, path, { token, body } = {}) => {
+			// Desde la página: así también lo contesta la API simulada de la demo
+			if (page.url() === 'about:blank') await page.goto('condiciones');
+			// En la demo, la API está lista recién cuando la app se dibujó
+			await page.getByRole('main').waitFor();
+			return page.evaluate(
+				async ([url, method, token, body]) => {
+					const response = await fetch(url!, {
+						method: method!,
+						headers: {
+							...(token && { Authorization: `Bearer ${token}` }),
+							...(body && { 'Content-Type': 'application/json' }),
+						},
+						body,
+					});
+					const text = await response.text();
+					return {
+						status: response.status,
+						body: text ? JSON.parse(text) : undefined,
+					};
+				},
+				[API + path, method, token, body && JSON.stringify(body)],
+			);
+		});
+	},
+
+	register: async ({ api }, use) => {
 		await use(async firstName => {
 			const person = newPerson(firstName);
-			const response = await request.post(`${API}/auth/register`, {
-				data: { ...person, age: 30 },
+			const { status, body } = await api('POST', '/auth/register', {
+				body: { ...person, age: 30 },
 			});
-			expect(response, await response.text()).toBeOK();
-			const { data } = await response.json();
-			return { ...person, token: data.token };
+			expect(status, JSON.stringify(body)).toBe(200);
+			return { ...person, token: body.data.token };
 		});
 	},
 
@@ -78,7 +117,7 @@ export const test = base.extend<Fixtures>({
 
 /** Deja la sesión iniciada sin pasar por el formulario, que tiene su propia prueba. */
 export async function signInAs(page: Page, { token }: Person) {
-	await page.goto('/condiciones');
+	await page.goto('condiciones');
 	await page.evaluate(
 		([key, value]) => localStorage.setItem(key, value),
 		[TOKEN_KEY, token],

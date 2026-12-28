@@ -14,7 +14,7 @@ export default defineConfig({
 	reporter: [['list'], ['html', { open: 'never' }]],
 	use: {
 		// El compose de producción que levanta scripts/e2e.sh. Contra scripts/dev.sh: E2E_BASE_URL=http://localhost:5173
-		baseURL: process.env.E2E_BASE_URL ?? 'http://localhost:8090',
+		baseURL: `${process.env.E2E_BASE_URL ?? 'http://localhost:8090'}/`,
 		locale: 'es-AR',
 		timezoneId: 'America/Argentina/Buenos_Aires',
 		screenshot: 'only-on-failure',

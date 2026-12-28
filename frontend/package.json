@@ -10,6 +10,8 @@
     "dev": "vite",
     "typecheck": "tsc",
     "build": "tsc && vite build",
+    "dev:demo": "vite --mode demo",
+    "build:demo": "tsc && vite build --mode demo",
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "preview": "vite preview",

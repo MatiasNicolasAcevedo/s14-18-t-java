@@ -6,7 +6,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-	{ ignores: ['dist', 'coverage', '.firebase'] },
+	{ ignores: ['dist', 'dist-demo', 'coverage', '.firebase'] },
 	js.configs.recommended,
 	tseslint.configs.recommended,
 	reactHooks.configs.flat.recommended,
