@@ -1,5 +1,5 @@
 # T-031 · Tráiler y recorrido con voz
-- Estado: En revisión · Esfuerzo: M · Ejecuta: 🧠
+- Estado: Hecho, falta la voz (PR [#20](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/20)) · Esfuerzo: M · Ejecuta: 🧠
 - Rama: `docs/T-031-guided-tour-video` · Depende de: T-030
 - Título del PR: `docs: add trailer and narrated tour`
 

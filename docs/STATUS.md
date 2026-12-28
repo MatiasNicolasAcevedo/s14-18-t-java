@@ -1,5 +1,5 @@
 # Estado del proyecto
-_Actualizado: 2026-12-28 · T-031_
+_Actualizado: 2026-12-28 · T-032_
 
 ## En una línea
 Auditado y con plan hasta v1.0.0. El back es seguro y está probado, y la app cumple lo que promete: tres juegos con sus probabilidades, límites, pausas, estadísticas propias, foro y soporte. La demo online está lista para publicar. El README, las capturas y las notas de la v1.0.0 están al día. El tráiler y el recorrido están grabados; falta la voz.
@@ -9,7 +9,7 @@ Auditado y con plan hasta v1.0.0. El back es seguro y está probado, y la app cu
 |---|---|---|
 | `verify.sh` | ✅ | back 166 tests, cobertura 96 % · front 109 tests, cobertura 98 % |
 | Seguridad | 🔴 | código resuelto (T-020, T-007) · contraseña de mail filtrada → T-010 (👤) |
-| Pruebas de punta a punta | ✅ | `e2e.sh`: 36 pruebas, en 1280 y 375 px, contra las imágenes de producción · 44 con `--demo`, contra la demo online |
+| Pruebas de punta a punta | ✅ | `e2e.sh`: 37 pruebas, en 1280 y 375 px, contra las imágenes de producción · 45 con `--demo`, contra la demo online |
 | CI en GitHub | apagada a propósito | sin minutos: vale `verify.sh` en local, con el resultado en el PR |
 | Última auditoría | 2026-10-10 | [inicial](audits/2026-10-10-initial.md); lo importante se resolvió en las etapas 1 a 3; quedan T-010, T-015 y T-017 (👤) y las ideas del [BACKLOG](BACKLOG.md) |
 

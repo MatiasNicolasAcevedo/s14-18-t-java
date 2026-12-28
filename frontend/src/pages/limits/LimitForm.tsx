@@ -43,11 +43,14 @@ export function LimitForm({ name, title, text, unit, limit, ...range }: Props) {
 			ref={section}
 			tabIndex={-1}
 			aria-label={title}
-			className='flex flex-col rounded-3xl bg-white p-5 shadow-card sm:p-6'
+			// Las tarjetas comparten filas: los controles quedan a la misma altura aunque una crezca
+			className='rounded-3xl bg-white p-5 shadow-card sm:p-6 md:row-span-2 md:grid md:grid-rows-subgrid md:gap-y-0'
 		>
-			<h2 className='text-xl font-extrabold'>{title}</h2>
-			<p className='mb-4 text-ink-soft'>{text}</p>
-			<div className='mt-auto'>
+			<div>
+				<h2 className='text-xl font-extrabold'>{title}</h2>
+				<p className='mb-4 text-ink-soft'>{text}</p>
+			</div>
+			<div>
 				<Slider
 					{...range}
 					hideLabel

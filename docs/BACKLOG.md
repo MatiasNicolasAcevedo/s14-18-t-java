@@ -1,9 +1,9 @@
 # Tablero
 > Única cola. Se toma la primera tarea cuyas dependencias estén mergeadas o en un PR abierto (apilada). Las 👤 no frenan la cola.
-> Próximo ID libre: T-032
+> Próximo ID libre: T-033
 
 ## En revisión
-- T-031 · M · Tráiler y recorrido con voz → [tarea](tasks/T-031-guided-tour-video.md)
+- T-032 · S · Alinear las tarjetas de «Tus límites» → [tarea](tasks/T-032-limit-cards-alignment.md)
 
 ## Cola
 Vacía: las tres etapas están hechas. Lo que sigue sale de «Ideas sin compromiso» o de una auditoría nueva.
@@ -24,6 +24,7 @@ Vacía: las tres etapas están hechas. Lo que sigue sale de «Ideas sin compromi
 - El soporte acepta un mensaje hecho solo de espacios de ancho cero (U+200B).
 
 ## Hecho
+- T-031 · M · Tráiler y recorrido (falta la voz) → [tarea](tasks/T-031-guided-tour-video.md) · PR [#20](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/20)
 - T-030 · M · README, capturas y v1.0.0 → [tarea](tasks/T-030-portfolio-docs.md) · PR [#19](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/19)
 - T-028 · L · Demo online con API simulada → [tarea](tasks/T-028-online-demo.md) · PR [#18](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/18)
 - T-013 · M · Pruebas de punta a punta → [tarea](tasks/T-013-e2e-smoke-infra.md) · PR [#17](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/17)
