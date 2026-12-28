@@ -3,13 +3,13 @@
 > Próximo ID libre: T-032
 
 ## En revisión
-- T-030 · M · README, capturas y v1.0.0 → [tarea](tasks/T-030-portfolio-docs.md)
+- T-031 · M · Tráiler y recorrido con voz → [tarea](tasks/T-031-guided-tour-video.md)
 
 ## Cola
-### Etapa 3 · Que se pueda mostrar
-14. T-031 · M · Tráiler y recorrido con voz → [tarea](tasks/T-031-guided-tour-video.md)
+Vacía: las tres etapas están hechas. Lo que sigue sale de «Ideas sin compromiso» o de una auditoría nueva.
 
 ### 👤 De Matias (no frenan)
+- Dar acceso a ElevenLabs para la voz del recorrido ([guion](tour.md))
 - Publicar la v1.0.0: pasos en las [notas](releases/v1.0.0.md)
 - T-010 · **Rotar la contraseña de mail filtrada** → [tarea](tasks/T-010-rotate-leaked-mail-credentials.md)
 - T-015 · Proteger `main` → [tarea](tasks/T-015-protect-main-branch.md)
@@ -24,6 +24,7 @@
 - El soporte acepta un mensaje hecho solo de espacios de ancho cero (U+200B).
 
 ## Hecho
+- T-030 · M · README, capturas y v1.0.0 → [tarea](tasks/T-030-portfolio-docs.md) · PR [#19](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/19)
 - T-028 · L · Demo online con API simulada → [tarea](tasks/T-028-online-demo.md) · PR [#18](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/18)
 - T-013 · M · Pruebas de punta a punta → [tarea](tasks/T-013-e2e-smoke-infra.md) · PR [#17](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/17)
 - T-029 · M · Contenedores de producción → [tarea](tasks/T-029-production-docker.md) · PR [#16](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/16)

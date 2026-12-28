@@ -69,7 +69,7 @@ Las reglas completas están en la [especificación](docs/specs/conscious-play.md
 
 De esa etapa quedan el [video promocional](https://youtu.be/xdvnvosPAFk) y la [demostración](https://youtu.be/3QSkQjY1r84).
 
-**2026 · La retoma.** Matias Acevedo retomó el proyecto con agentes de IA (Claude). Matias fijó el objetivo y el alcance; los agentes escribieron casi todo el código, los tests y la documentación de esta etapa, y tomaron las decisiones de detalle. Otro agente revisó cada [PR](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pulls?q=is%3Apr+is%3Aclosed) en una sesión nueva. La retoma corrigió las fallas que encontró la [auditoría](docs/audits/2026-10-10-initial.md) y completó lo que la portada ya prometía: límites, probabilidades, estadísticas, foro, soporte y los otros dos juegos. Conserva la identidad visual del equipo de diseño.
+**2026 · La retoma.** Matias Acevedo retomó el proyecto con agentes de IA (Claude). Matias fijó el objetivo y el alcance; los agentes escribieron casi todo el código, los tests y la documentación de esta etapa, y tomaron las decisiones de detalle. Otro agente revisó los [PR](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pulls?q=is%3Apr+is%3Aclosed) en una sesión nueva. La retoma corrigió las fallas que encontró la [auditoría](docs/audits/2026-10-10-initial.md) y completó lo que la portada ya prometía: límites, probabilidades, estadísticas, foro, soporte y los otros dos juegos. Conserva la identidad visual del equipo de diseño.
 
 ## Capturas
 
