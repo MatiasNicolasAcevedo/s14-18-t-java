@@ -1,12 +1,12 @@
-import { API, expect, signInAs, test } from './support';
+import { expect, signInAs, test } from './support';
 
 test('un tema se publica, se comenta y se borra', async ({
 	page,
 	person,
-	request,
+	api,
 }) => {
 	const title = `Tema de prueba ${person.email}`;
-	await page.goto('/foro');
+	await page.goto('foro');
 	await page.getByRole('link', { name: 'Publicar un tema' }).click();
 	await page.getByLabel('Título').fill(title);
 	await page.getByLabel('Texto').fill('Primera línea\nSegunda línea');
@@ -32,18 +32,19 @@ test('un tema se publica, se comenta y se borra', async ({
 	await expect(comments).toHaveText('Comentarios (0)');
 	await expect(comments).toBeFocused();
 
-	const id = page.url().split('/').at(-1);
+	// Se le pregunta a la API: que no se vea en la lista puede ser que no haya cargado
+	const newest = async () => {
+		const { body } = await api('GET', '/posts', { token: person.token });
+		return body.posts.map((post: { title: string }) => post.title);
+	};
+	expect(await newest()).toContain(title);
 	await page.getByRole('button', { name: 'Borrar' }).click();
 	await page
 		.getByRole('dialog')
 		.getByRole('button', { name: 'Borrar' })
 		.click();
 	await expect(page).toHaveURL(/\/foro$/);
-	// Que no esté en la lista no alcanza: puede no haber cargado
-	const deleted = await request.get(`${API}/posts/${id}`, {
-		headers: { Authorization: `Bearer ${person.token}` },
-	});
-	expect(deleted.status()).toBe(404);
+	expect(await newest()).not.toContain(title);
 });
 
 test('lo ajeno se lee y se le da me gusta, pero no se toca', async ({
@@ -52,7 +53,7 @@ test('lo ajeno se lee y se le da me gusta, pero no se toca', async ({
 	register,
 }) => {
 	const title = `Tema ajeno ${person.email}`;
-	await page.goto('/foro/nuevo');
+	await page.goto('foro/nuevo');
 	await page.getByLabel('Título').fill(title);
 	await page.getByLabel('Texto').fill('<b>Esto es texto</b>');
 	await page.getByRole('button', { name: 'Publicar' }).click();
@@ -76,7 +77,7 @@ test('un mensaje a soporte llega, aun sin correo configurado', async ({
 	page,
 	person,
 }) => {
-	await page.goto('/soporte');
+	await page.goto('soporte');
 	await expect(page.getByText(person.email)).toBeVisible();
 	await page.getByLabel('Asunto').fill('Mi cuenta');
 	await page.getByRole('textbox', { name: 'Mensaje' }).fill('Una consulta');

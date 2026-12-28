@@ -2,7 +2,7 @@ import { expect, newPerson, PASSWORD, test } from './support';
 
 test('crear una cuenta, salir y volver a entrar', async ({ page }) => {
 	const person = newPerson('Lucía');
-	await page.goto('/');
+	await page.goto('./');
 	await page.getByRole('link', { name: 'Crear cuenta' }).first().click();
 
 	await page.getByLabel('Nombre').fill(person.firstName);
@@ -20,7 +20,7 @@ test('crear una cuenta, salir y volver a entrar', async ({ page }) => {
 
 	await page.getByRole('link', { name: 'Tu cuenta' }).click();
 	await page.getByRole('button', { name: 'Cerrar sesión' }).click();
-	await page.goto('/panel');
+	await page.goto('panel');
 	await expect(page).toHaveURL(/\/login$/);
 
 	await page.getByLabel('Email').fill(person.email);
@@ -45,7 +45,7 @@ test.describe('rechazos', () => {
 		register,
 	}) => {
 		const { email } = await register();
-		await page.goto('/login');
+		await page.goto('login');
 		await page.getByLabel('Email').fill(email);
 		await page.getByLabel('Contraseña').fill('Equivocada1');
 		await page.getByRole('button', { name: 'Iniciar sesión' }).click();
@@ -62,7 +62,7 @@ test.describe('rechazos', () => {
 		await page.evaluate(() =>
 			localStorage.setItem('token_awaregaming_v1', 'no-vale'),
 		);
-		await page.goto('/panel');
+		await page.goto('panel');
 		await expect(
 			page.getByText('Tu sesión venció. Ingresá de nuevo.'),
 		).toBeVisible();

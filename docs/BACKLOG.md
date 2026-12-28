@@ -3,12 +3,10 @@
 > Próximo ID libre: T-032
 
 ## En revisión
-- T-029 · M · Contenedores de producción → [tarea](tasks/T-029-production-docker.md)
-- T-013 · M · Pruebas de punta a punta → [tarea](tasks/T-013-e2e-smoke-infra.md)
+- T-028 · L · Demo online con API simulada → [tarea](tasks/T-028-online-demo.md)
 
 ## Cola
 ### Etapa 3 · Que se pueda mostrar
-12. T-028 · L · Demo online con API simulada → [tarea](tasks/T-028-online-demo.md)
 13. T-030 · M · README, capturas y v1.0.0 → [tarea](tasks/T-030-portfolio-docs.md)
 14. T-031 · M · Tráiler y recorrido con voz → [tarea](tasks/T-031-guided-tour-video.md)
 
@@ -26,6 +24,8 @@
 - El soporte acepta un mensaje hecho solo de espacios de ancho cero (U+200B).
 
 ## Hecho
+- T-013 · M · Pruebas de punta a punta → [tarea](tasks/T-013-e2e-smoke-infra.md) · PR [#17](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/17)
+- T-029 · M · Contenedores de producción → [tarea](tasks/T-029-production-docker.md) · PR [#16](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/16)
 - T-027 · M · Foro y soporte en la interfaz → [tarea](tasks/T-027-client-community.md) · PR [#15](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/15)
 - T-026 · L · Panel, límites y estadísticas → [tarea](tasks/T-026-client-wellbeing.md) · PR [#14](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/14)
 - T-025 · L · Los tres juegos en la interfaz → [tarea](tasks/T-025-client-games.md) · PR [#13](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/13)

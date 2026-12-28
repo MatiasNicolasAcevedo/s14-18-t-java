@@ -30,6 +30,7 @@ Ejecutores: 🧠 modelo de frontera en la nube · 👤 dueño (Matias). El agent
 - Un test del back (desde `backend/AwareGaming`): `./mvnw test -Dtest=Clase#metodo`
 - Un test del front (desde `frontend`): `npx vitest run src/pages/LoginPage.test.tsx`
 - **Punta a punta** (1280 y 375 px): `./scripts/e2e.sh` · `--keep` deja la app en http://localhost:8090 para repetir una prueba desde `e2e/`: `npx playwright test tests/games.spec.ts`. Corrélo si tocás un recorrido, la CSP o las imágenes.
+- **Demo online** (API simulada en el navegador): `npm run dev:demo` desde `frontend` → http://localhost:5173/demo/ · `./scripts/e2e.sh --demo` la construye y le corre las mismas pruebas, sin Docker.
 - **App levantada sin bloquear la terminal** (para verificar con `curl`), desde la raíz:
   `mkdir -p .dev-logs; ./scripts/dev.sh > .dev-logs/dev.out 2>&1 & DEV_PID=$!` → esperar `until grep -qs "Todo arriba\|❌" .dev-logs/dev.out; do sleep 2; done` → probar → `kill -TERM $DEV_PID` (corta back y front; la DB queda: `./scripts/dev.sh --down`).
 
@@ -81,6 +82,7 @@ Versiones mayores · esquema de datos/migraciones · seguridad y autenticación 
 ## 11. Gotchas
 - Sin `backend/AwareGaming/env.properties` el back no arranca: `Could not resolve placeholder 'JWT_SECRET'`.
 - Los tests del back necesitan Docker corriendo (Testcontainers), no la base del compose.
+- Si cambiás una regla o una respuesta de la API, cambiá también `frontend/src/demo/`: `e2e/tests/contract.spec.ts` compara las dos.
 - `VITE_API_URL` termina en `/v1`; `services/api.ts` le suma `/api`.
 - No subir jsdom a 31.3.0 con Vitest 5.1.2: rompe `FormData` con archivos.
 - Errores del back: `application/problem+json` con `code`; tabla en `docs/ARCHITECTURE.md`.

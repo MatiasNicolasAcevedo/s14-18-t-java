@@ -2,9 +2,10 @@ import { fileURLToPath } from 'node:url';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
+import { demo } from './demo.vite';
 
-export default defineConfig({
-	plugins: [react(), tailwindcss()],
+export default defineConfig(({ mode }) => ({
+	plugins: [react(), tailwindcss(), mode === 'demo' && demo()],
 	resolve: {
 		alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
 	},
@@ -24,4 +25,4 @@ export default defineConfig({
 			thresholds: { lines: 92 },
 		},
 	},
-});
+}));

@@ -16,4 +16,5 @@ Solo lo específico del front. Lo general está en el [AGENTS.md raíz](../AGENT
 - Estilos con Tailwind 4: colores, sombras y `gutter` (ancho y margen de las secciones) en `src/index.css`. Botones: `Button`, o `buttonStyles()` en un enlace. Imágenes en `src/assets/images`, en WebP. Nada se carga de otros sitios. No agregues librerías de UI nuevas sin tarea.
 - Juegos: lo común vive en `src/games/` (`useGame`, `useTable`, `GameLayout`, `BetPanel`); cada pantalla en `src/pages/games/` pone su dibujo y su mesa. Las animaciones respetan `prefers-reduced-motion`; en los tests no hay.
 - Opciones excluyentes con `Choice`, límites con `Meter`, avisos con `Notice`.
+- Demo online: `src/demo/` (API simulada, datos de ejemplo, aviso y recorrido) entra solo con `--mode demo`; el sitio normal no lleva nada de eso.
 - Cambios de UI: capturas a 375 y 1280 px en el PR.

@@ -66,13 +66,36 @@ Guardar:
 docker compose -f docker-compose.prod.yml --env-file deploy.env exec -T db pg_dump -U aware -Fc aware_gaming > aware-$(date +%F).dump
 ```
 
-Recuperar (reemplaza los datos actuales):
+Recuperar **borra los datos actuales**. Primero comprobá que la copia esté entera:
+
+```bash
+docker compose -f docker-compose.prod.yml --env-file deploy.env exec -T db pg_restore -f /dev/null < aware-AAAA-MM-DD.dump && echo "copia entera"
+```
+
+Si no dice «copia entera», no sigas. Si lo dice:
 
 ```bash
 docker compose -f docker-compose.prod.yml --env-file deploy.env stop server
-docker compose -f docker-compose.prod.yml --env-file deploy.env exec -T db pg_restore -U aware -d aware_gaming --clean --if-exists < aware-AAAA-MM-DD.dump
+docker compose -f docker-compose.prod.yml --env-file deploy.env exec -T db dropdb -U aware --maintenance-db=postgres --force aware_gaming
+docker compose -f docker-compose.prod.yml --env-file deploy.env exec -T db createdb -U aware --maintenance-db=postgres aware_gaming
+docker compose -f docker-compose.prod.yml --env-file deploy.env exec -T db pg_restore -U aware -d aware_gaming --single-transaction < aware-AAAA-MM-DD.dump
+```
+
+Y volvé a arrancar el back:
+
+```bash
 docker compose -f docker-compose.prod.yml --env-file deploy.env start server
 ```
+
+### Volver a una versión anterior
+
+Hace falta la copia de antes de actualizar.
+
+1. Recuperala con los pasos de arriba, **sin el último** (`start server`): el contenedor que ya está es el de la versión nueva y volvería a migrar la base.
+2. Pasá a la versión anterior con `git checkout <commit>`.
+3. Construila y arrancala con el comando `up` de [Actualizar](#actualizar), sin el `git pull`.
+
+La base se vacía entera porque una tabla agregada por la versión nueva haría fallar la recuperación.
 
 La copia tiene mails y DNI: guardala fuera del servidor y del repo (git ignora los `.dump`).
 

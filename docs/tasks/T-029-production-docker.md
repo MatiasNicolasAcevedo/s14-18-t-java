@@ -1,5 +1,5 @@
 # T-029 · Contenedores de producción
-- Estado: En revisión · Esfuerzo: M · Ejecuta: 🧠
+- Estado: Hecho (PR [#16](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/16)) · Esfuerzo: M · Ejecuta: 🧠
 - Rama: `build/T-029-production-docker` · Depende de: T-021
 - Título del PR: `build(infra): add production images and compose`
 

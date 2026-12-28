@@ -1,5 +1,5 @@
 # T-013 · Smoke E2E con Playwright 
-- Estado: En revisión · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
+- Estado: Hecho (PR [#17](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/17)) · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `test/T-013-e2e-smoke` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-025, T-026, T-027 · Spec/ADR: —
 - Título del PR: `test(e2e): add playwright smoke tests`

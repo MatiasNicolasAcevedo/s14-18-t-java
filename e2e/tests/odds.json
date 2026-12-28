@@ -1,0 +1,332 @@
+{
+	"ROULETTE": [
+		{
+			"bet": "COLOR",
+			"winChance": 0.4864864864864865,
+			"returnRate": 0.972972972972973,
+			"lossPer100": 2.7,
+			"prizes": [
+				{
+					"multiplier": 2,
+					"chance": 0.4864864864864865
+				}
+			]
+		},
+		{
+			"bet": "WHITE",
+			"winChance": 0.4864864864864865,
+			"returnRate": 0.972972972972973,
+			"lossPer100": 2.7,
+			"prizes": [
+				{
+					"multiplier": 2,
+					"chance": 0.4864864864864865
+				}
+			]
+		},
+		{
+			"bet": "EVEN",
+			"winChance": 0.4864864864864865,
+			"returnRate": 0.972972972972973,
+			"lossPer100": 2.7,
+			"prizes": [
+				{
+					"multiplier": 2,
+					"chance": 0.4864864864864865
+				}
+			]
+		},
+		{
+			"bet": "ODD",
+			"winChance": 0.4864864864864865,
+			"returnRate": 0.972972972972973,
+			"lossPer100": 2.7,
+			"prizes": [
+				{
+					"multiplier": 2,
+					"chance": 0.4864864864864865
+				}
+			]
+		},
+		{
+			"bet": "NUMBER",
+			"winChance": 0.02702702702702703,
+			"returnRate": 0.972972972972973,
+			"lossPer100": 2.7,
+			"prizes": [
+				{
+					"multiplier": 36,
+					"chance": 0.02702702702702703
+				}
+			]
+		},
+		{
+			"bet": "LOWER_NUMBERS",
+			"winChance": 0.4864864864864865,
+			"returnRate": 0.972972972972973,
+			"lossPer100": 2.7,
+			"prizes": [
+				{
+					"multiplier": 2,
+					"chance": 0.4864864864864865
+				}
+			]
+		},
+		{
+			"bet": "HIGH_NUMBERS",
+			"winChance": 0.4864864864864865,
+			"returnRate": 0.972972972972973,
+			"lossPer100": 2.7,
+			"prizes": [
+				{
+					"multiplier": 2,
+					"chance": 0.4864864864864865
+				}
+			]
+		},
+		{
+			"bet": "FIRST_DOZEN",
+			"winChance": 0.32432432432432434,
+			"returnRate": 0.972972972972973,
+			"lossPer100": 2.7,
+			"prizes": [
+				{
+					"multiplier": 3,
+					"chance": 0.32432432432432434
+				}
+			]
+		},
+		{
+			"bet": "SECOND_DOZEN",
+			"winChance": 0.32432432432432434,
+			"returnRate": 0.972972972972973,
+			"lossPer100": 2.7,
+			"prizes": [
+				{
+					"multiplier": 3,
+					"chance": 0.32432432432432434
+				}
+			]
+		},
+		{
+			"bet": "THIRD_DOZEN",
+			"winChance": 0.32432432432432434,
+			"returnRate": 0.972972972972973,
+			"lossPer100": 2.7,
+			"prizes": [
+				{
+					"multiplier": 3,
+					"chance": 0.32432432432432434
+				}
+			]
+		},
+		{
+			"bet": "FIRST_ROW",
+			"winChance": 0.32432432432432434,
+			"returnRate": 0.972972972972973,
+			"lossPer100": 2.7,
+			"prizes": [
+				{
+					"multiplier": 3,
+					"chance": 0.32432432432432434
+				}
+			]
+		},
+		{
+			"bet": "SECOND_ROW",
+			"winChance": 0.32432432432432434,
+			"returnRate": 0.972972972972973,
+			"lossPer100": 2.7,
+			"prizes": [
+				{
+					"multiplier": 3,
+					"chance": 0.32432432432432434
+				}
+			]
+		},
+		{
+			"bet": "THIRD_ROW",
+			"winChance": 0.32432432432432434,
+			"returnRate": 0.972972972972973,
+			"lossPer100": 2.7,
+			"prizes": [
+				{
+					"multiplier": 3,
+					"chance": 0.32432432432432434
+				}
+			]
+		}
+	],
+	"DICE": [
+		{
+			"bet": "TOTAL:2",
+			"winChance": 0.027777777777777776,
+			"returnRate": 0.9722222222222222,
+			"lossPer100": 2.8,
+			"prizes": [
+				{
+					"multiplier": 35,
+					"chance": 0.027777777777777776
+				}
+			]
+		},
+		{
+			"bet": "TOTAL:3",
+			"winChance": 0.05555555555555555,
+			"returnRate": 0.9444444444444444,
+			"lossPer100": 5.6,
+			"prizes": [
+				{
+					"multiplier": 17,
+					"chance": 0.05555555555555555
+				}
+			]
+		},
+		{
+			"bet": "TOTAL:4",
+			"winChance": 0.08333333333333333,
+			"returnRate": 0.9166666666666666,
+			"lossPer100": 8.3,
+			"prizes": [
+				{
+					"multiplier": 11,
+					"chance": 0.08333333333333333
+				}
+			]
+		},
+		{
+			"bet": "TOTAL:5",
+			"winChance": 0.1111111111111111,
+			"returnRate": 0.8888888888888888,
+			"lossPer100": 11.1,
+			"prizes": [
+				{
+					"multiplier": 8,
+					"chance": 0.1111111111111111
+				}
+			]
+		},
+		{
+			"bet": "TOTAL:6",
+			"winChance": 0.1388888888888889,
+			"returnRate": 0.9722222222222222,
+			"lossPer100": 2.8,
+			"prizes": [
+				{
+					"multiplier": 7,
+					"chance": 0.1388888888888889
+				}
+			]
+		},
+		{
+			"bet": "TOTAL:7",
+			"winChance": 0.16666666666666666,
+			"returnRate": 0.8333333333333334,
+			"lossPer100": 16.7,
+			"prizes": [
+				{
+					"multiplier": 5,
+					"chance": 0.16666666666666666
+				}
+			]
+		},
+		{
+			"bet": "TOTAL:8",
+			"winChance": 0.1388888888888889,
+			"returnRate": 0.9722222222222222,
+			"lossPer100": 2.8,
+			"prizes": [
+				{
+					"multiplier": 7,
+					"chance": 0.1388888888888889
+				}
+			]
+		},
+		{
+			"bet": "TOTAL:9",
+			"winChance": 0.1111111111111111,
+			"returnRate": 0.8888888888888888,
+			"lossPer100": 11.1,
+			"prizes": [
+				{
+					"multiplier": 8,
+					"chance": 0.1111111111111111
+				}
+			]
+		},
+		{
+			"bet": "TOTAL:10",
+			"winChance": 0.08333333333333333,
+			"returnRate": 0.9166666666666666,
+			"lossPer100": 8.3,
+			"prizes": [
+				{
+					"multiplier": 11,
+					"chance": 0.08333333333333333
+				}
+			]
+		},
+		{
+			"bet": "TOTAL:11",
+			"winChance": 0.05555555555555555,
+			"returnRate": 0.9444444444444444,
+			"lossPer100": 5.6,
+			"prizes": [
+				{
+					"multiplier": 17,
+					"chance": 0.05555555555555555
+				}
+			]
+		},
+		{
+			"bet": "TOTAL:12",
+			"winChance": 0.027777777777777776,
+			"returnRate": 0.9722222222222222,
+			"lossPer100": 2.8,
+			"prizes": [
+				{
+					"multiplier": 35,
+					"chance": 0.027777777777777776
+				}
+			]
+		},
+		{
+			"bet": "PAIR",
+			"winChance": 0.027777777777777776,
+			"returnRate": 0.9722222222222222,
+			"lossPer100": 2.8,
+			"prizes": [
+				{
+					"multiplier": 35,
+					"chance": 0.027777777777777776
+				}
+			]
+		}
+	],
+	"SLOT": [
+		{
+			"bet": "LINE",
+			"winChance": 0.1,
+			"returnRate": 0.916,
+			"lossPer100": 8.4,
+			"prizes": [
+				{
+					"multiplier": 150,
+					"chance": 0.001
+				},
+				{
+					"multiplier": 30,
+					"chance": 0.008
+				},
+				{
+					"multiplier": 10,
+					"chance": 0.027
+				},
+				{
+					"multiplier": 4,
+					"chance": 0.064
+				}
+			]
+		}
+	]
+}

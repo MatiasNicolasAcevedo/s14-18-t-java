@@ -2,6 +2,7 @@ import { type FormEvent, useState } from 'react';
 import { Button } from '@/components/Button/Button';
 import { Field, TextArea } from '@/components/Field/Field';
 import { FormError } from '@/components/Field/FormError';
+import { Notice } from '@/components/Notice/Notice';
 import { useAskSupportMutation, useGetProfileQuery } from '@/services/api';
 import { isApiError } from '@/services/apiError';
 import { focusFirstError, missingFields, readForm } from '@/utils/forms';
@@ -59,6 +60,14 @@ function SupportForm({ email }: { email?: string }) {
 				maxLength={2000}
 				error={errors.description}
 			/>
+			{import.meta.env.MODE === 'demo' && (
+				<Notice title='Esto es una demo'>
+					<p>
+						Tu mensaje no le llega a nadie. Si necesitás ayuda, usá las líneas
+						públicas de esta página.
+					</p>
+				</Notice>
+			)}
 			<FormError error={isApiError(error) ? error : undefined} />
 			<Button
 				type='submit'

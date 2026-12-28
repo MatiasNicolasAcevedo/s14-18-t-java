@@ -12,7 +12,7 @@ for (const { name, path, pick, button } of GAMES) {
 		person,
 	}) => {
 		expect(person.firstName).toBe('Ana');
-		await page.goto('/juegos');
+		await page.goto('juegos');
 		await page.getByRole('link', { name }).click();
 		await expect(page).toHaveURL(new RegExp(`/juegos/${path}$`));
 		const before = await credits(page);
