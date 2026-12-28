@@ -65,6 +65,7 @@ Persistí el avance en la tarea antes de cortar. Salida acotada: logs a archivo 
 | `docs/SETUP.md` | variables, puertos, IDE, agentes | si tocás configuración |
 | `docs/DEPLOY.md` | producción: levantar, actualizar, copias | si tocás imágenes o despliegue |
 | `docs/ROADMAP.md` | fases y criterios de salida | al planificar (🧠) |
+| `CHANGELOG.md`, `docs/releases/` | cambios y notas de cada versión | si el cambio lo nota quien usa la app |
 | `docs/audits/` | auditorías | solo la última y si la tarea lo pide |
 | `docs/archive/` | histórico | **no leer** salvo que la tarea lo enlace |
 

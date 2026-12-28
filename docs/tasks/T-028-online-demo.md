@@ -1,5 +1,5 @@
 # T-028 · Demo online con API simulada
-- Estado: En revisión · Esfuerzo: L · Ejecuta: 🧠
+- Estado: Hecho (PR [#18](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/18)) · Esfuerzo: L · Ejecuta: 🧠
 - Rama: `feat/T-028-online-demo` · Depende de: T-025, T-026, T-027
 - Título del PR: `feat(client): add a self-contained online demo`
 
