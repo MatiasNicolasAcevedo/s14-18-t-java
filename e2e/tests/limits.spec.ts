@@ -23,6 +23,28 @@ test('bajar un límite rige al jugar; subirlo espera', async ({
 	await expect(page.getByRole('radio', { name: '10 créditos' })).toHaveCount(0);
 });
 
+test('programar una suba no desacomoda los otros límites', async ({
+	page,
+	person,
+	isMobile,
+}) => {
+	test.skip(isMobile, 'En el celular las tarjetas van una debajo de la otra');
+	expect(person.token).toBeTruthy();
+	await page.goto('limites');
+	const sliders = page.getByRole('main').getByRole('slider');
+	await expect(sliders).toHaveCount(3);
+	const loss = page.getByRole('region', { name: 'Pérdida por día' });
+
+	await loss.getByRole('slider').fill('300');
+	await loss.getByRole('button', { name: 'Subir a 300 créditos' }).click();
+	await expect(loss.getByText(/Pasa a 300 créditos/)).toBeVisible();
+
+	const tops = await sliders.evaluateAll(all =>
+		all.map(slider => Math.round(slider.getBoundingClientRect().top)),
+	);
+	expect(new Set(tops).size, `alturas: ${tops}`).toBe(1);
+});
+
 test('una pausa se confirma y no deja jugar', async ({ page, person }) => {
 	expect(person.token).toBeTruthy();
 	await page.goto('limites');
