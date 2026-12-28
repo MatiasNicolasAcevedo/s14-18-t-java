@@ -2,7 +2,7 @@ import { AxeBuilder } from '@axe-core/playwright';
 import { expect, type Page, test as base } from '@playwright/test';
 
 /** Dónde está la API. Por defecto, en el mismo sitio, como en producción. */
-const API = process.env.E2E_API_URL ?? '/v1/api';
+export const API = process.env.E2E_API_URL ?? '/v1/api';
 const TOKEN_KEY = 'token_awaregaming_v1';
 
 export const PASSWORD = 'Prueba1234';

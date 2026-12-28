@@ -22,4 +22,5 @@ Ningún test recorre la app de punta a punta; el login de la UI estuvo roto mese
 - 14 pruebas, cada una en 1280 y 375 px: cuenta, los tres juegos con su saldo y su historial, límites y pausas, foro, soporte, y accesibilidad y ancho de las pantallas.
 - Más alcance que el smoke original, porque la app ya tiene más que la ruleta.
 - Corren contra las imágenes de producción (T-029), así que también prueban Nginx, la CSP y el arranque sin datos de ejemplo.
+- De la revisión: la prueba de borrar un tema le pregunta a la API si quedó borrado, y el recorrido de pantallas incluye el detalle, la edición y la dirección inexistente.
 - El foco después de borrar un comentario, que en jsdom no se veía (revisión de T-027), queda cubierto acá.
