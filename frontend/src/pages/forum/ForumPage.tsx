@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from 'react-router';
+import { Link, Navigate, useSearchParams } from 'react-router';
 import { buttonStyles } from '@/components/Button/styles';
 import { Choice } from '@/components/Choice/Choice';
 import { Loading } from '@/components/Loading/Loading';
@@ -8,6 +8,12 @@ import { useGetPostsQuery } from '@/services/api';
 import type { PostCategory } from '@/types/forum';
 import { CATEGORIES, CATEGORY_NAMES, isCategory } from './categories';
 import { PostList } from './PostList';
+
+const search = (category?: PostCategory, page = 0) =>
+	new URLSearchParams({
+		...(category && { categoria: category }),
+		...(page > 0 && { pagina: String(page + 1) }),
+	});
 
 /** La categoría y la página van en la dirección: al volver de un tema, la lista está como estaba. */
 export default function ForumPage() {
@@ -23,11 +29,18 @@ export default function ForumPage() {
 		page,
 	});
 
+	const last = Math.max(0, (data?.totalPages ?? 0) - 1);
+	if (data && !isFetching && !error && page > last) {
+		return (
+			<Navigate
+				replace
+				to={{ search: String(search(category, last)) }}
+			/>
+		);
+	}
+
 	const show = (next?: PostCategory, nextPage = 0) => {
-		setParams({
-			...(next && { categoria: next }),
-			...(nextPage > 0 && { pagina: String(nextPage + 1) }),
-		});
+		setParams(search(next, nextPage));
 		window.scrollTo({ top: 0, behavior: 'instant' });
 	};
 

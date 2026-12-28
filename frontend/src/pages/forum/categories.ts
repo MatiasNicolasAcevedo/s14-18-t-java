@@ -10,4 +10,4 @@ export const CATEGORY_NAMES: Record<PostCategory, string> = {
 export const CATEGORIES = Object.keys(CATEGORY_NAMES) as PostCategory[];
 
 export const isCategory = (value: string | null): value is PostCategory =>
-	value !== null && value in CATEGORY_NAMES;
+	value !== null && Object.hasOwn(CATEGORY_NAMES, value);

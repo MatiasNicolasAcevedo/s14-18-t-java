@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router';
 import { Button } from '@/components/Button/Button';
 import { buttonStyles } from '@/components/Button/styles';
 import { ConfirmDelete } from '@/components/Dialog/ConfirmDelete';
+import { FormError } from '@/components/Field/FormError';
 import { Icon } from '@/components/Icon/Icon';
 import { Loading } from '@/components/Loading/Loading';
 import { QueryError } from '@/components/Notice/QueryError';
@@ -12,13 +13,15 @@ import {
 	useGetProfileQuery,
 	useLikePostMutation,
 } from '@/services/api';
+import { isApiError } from '@/services/apiError';
 import { Byline } from './Byline';
 import { CATEGORY_NAMES } from './categories';
 import { Comments } from './Comments';
 import { canDelete, isMine } from './permissions';
+import { postId } from './postId';
 
 export default function PostPage() {
-	const id = Number(useParams().id);
+	const id = postId(useParams().id);
 	const { data: user } = useGetProfileQuery();
 	const [remove, removing] = useDeletePostMutation();
 	const { data: post, error, refetch } = useGetPostQuery(id);
@@ -90,6 +93,11 @@ export default function PostPage() {
 									Borrar
 								</Button>
 							)}
+						</div>
+						<div className='mt-3 empty:hidden'>
+							<FormError
+								error={isApiError(liking.error) ? liking.error : undefined}
+							/>
 						</div>
 					</article>
 					<Comments

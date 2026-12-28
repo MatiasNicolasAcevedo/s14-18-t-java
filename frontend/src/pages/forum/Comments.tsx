@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { ConfirmDelete } from '@/components/Dialog/ConfirmDelete';
 import { QueryError } from '@/components/Notice/QueryError';
 import {
@@ -92,7 +93,10 @@ function CommentItem({
 					onClose={() => setMode('read')}
 					onConfirm={async () => {
 						const { error } = await remove(comment.id);
-						if (!error) onDeleted();
+						if (error) return;
+						// Con la ventana abierta, el navegador no deja llevar el foco afuera
+						flushSync(() => setMode('read'));
+						onDeleted();
 					}}
 				/>
 			)}

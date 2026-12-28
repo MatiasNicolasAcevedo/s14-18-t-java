@@ -122,6 +122,19 @@ const commentItem = async (text: string) =>
 	within((await screen.findByText(text)).closest('li')!);
 
 describe('lista de temas', () => {
+	it('una página de más lleva a la última', async () => {
+		open('/foro?pagina=99');
+
+		expect(await screen.findByText('2 de 2')).toBeInTheDocument();
+	});
+
+	it('una categoría inventada muestra todos los temas', async () => {
+		open('/foro?categoria=toString');
+
+		await screen.findByRole('link', { name: 'El tema de Teo' });
+		expect(screen.getByRole('radio', { name: 'Todo' })).toBeChecked();
+	});
+
 	it('filtra por categoría', async () => {
 		const { user } = open('/foro');
 		await screen.findByRole('link', { name: 'El tema de Teo' });
@@ -277,8 +290,24 @@ describe('un tema', () => {
 		await waitFor(() => expect(like).toHaveAccessibleName('Me gusta · 3'));
 	});
 
-	it('que ya no está, lo dice', async () => {
-		open('/foro/99');
+	it('si falla el me gusta, avisa', async () => {
+		server.use(
+			http.put(`${API}/posts/:id/like`, () =>
+				problem(500, 'INTERNAL_ERROR', 'No pudimos completar el pedido'),
+			),
+		);
+		const { user } = open('/foro/1');
+		await user.click(
+			await screen.findByRole('button', { name: 'Me gusta · 3' }),
+		);
+
+		expect(
+			await screen.findByText('No pudimos completar el pedido'),
+		).toBeInTheDocument();
+	});
+
+	it.each(['/foro/99', '/foro/abc'])('%s no existe y lo dice', async path => {
+		open(path);
 
 		expect(
 			await screen.findByText('No encontramos ese tema'),
