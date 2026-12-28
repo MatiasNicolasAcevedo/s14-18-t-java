@@ -1,5 +1,5 @@
 # T-027 · Foro y soporte en la interfaz
-- Estado: En revisión · Esfuerzo: M · Ejecuta: 🧠
+- Estado: Hecho · Esfuerzo: M · Ejecuta: 🧠
 - Rama: `feat/T-027-client-community` · Depende de: T-023, T-024
 - Título del PR: `feat(client): connect forum and support to the api`
 

@@ -215,7 +215,7 @@ Verificado el 2026-10-10 en Ubuntu 24.04 con Java 21.0.12, Node 22.22 y 24.21, D
 
 ## Tests y calidad
 
-`./scripts/verify.sh` (o `--server` / `--client`) compila con `clean`, corre lint y tests y deja el detalle en `.verify-logs/`. Los tests del back usan una PostgreSQL descartable y solo necesitan Docker corriendo; los del front simulan la API. La estrategia y el plan están en [docs/TESTING.md](docs/TESTING.md).
+`./scripts/verify.sh` (o `--server` / `--client`) compila con `clean`, corre lint y tests y deja el detalle en `.verify-logs/`. Los tests del back usan una PostgreSQL descartable y solo necesitan Docker corriendo; los del front simulan la API. `./scripts/e2e.sh` levanta la app en contenedores, igual que en producción, y la recorre con Playwright en escritorio y en celular (hacen falta Docker y Node; reporte en `e2e/playwright-report/`). La estrategia y el plan están en [docs/TESTING.md](docs/TESTING.md).
 
 ## Cómo se trabaja
 

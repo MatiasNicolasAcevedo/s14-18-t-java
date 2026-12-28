@@ -1,20 +1,20 @@
 # Estado del proyecto
-_Actualizado: 2026-12-28 · T-029_
+_Actualizado: 2026-12-28 · T-013_
 
 ## En una línea
-Auditado y con plan hasta v1.0.0. El back es seguro y está probado, y la app cumple lo que promete: tres juegos con sus probabilidades, límites, pausas, estadísticas propias, foro y soporte. Falta poder mostrarla: demo online, pruebas de punta a punta y presentación.
+Auditado y con plan hasta v1.0.0. El back es seguro y está probado, y la app cumple lo que promete: tres juegos con sus probabilidades, límites, pausas, estadísticas propias, foro y soporte. Falta poder mostrarla: demo online y presentación.
 
 ## Salud
 | Control | Estado | Nota |
 |---|---|---|
 | `verify.sh` | ✅ | back 166 tests, cobertura 96 % · front 93 tests, cobertura 98 % |
 | Seguridad | 🔴 | código resuelto (T-020, T-007) · contraseña de mail filtrada → T-010 (👤) |
-| Pruebas de punta a punta | no hay | T-013 |
+| Pruebas de punta a punta | ✅ | `e2e.sh`: 28 pruebas, en 1280 y 375 px, contra las imágenes de producción |
 | CI en GitHub | apagada a propósito | sin minutos: vale `verify.sh` en local, con el resultado en el PR |
 | Última auditoría | 2026-10-10 | [inicial](audits/2026-10-10-initial.md); el código no cambió desde entonces |
 
 ## Próximo paso
-T-013 y después la cola de [BACKLOG](BACKLOG.md), en orden.
+La cola de [BACKLOG](BACKLOG.md), en orden.
 
 ## Decisiones
 - 2026-12-25 · Matias: avanzar de forma autónoma, consultar al final y mergear con pruebas locales.

@@ -69,3 +69,4 @@ Ajustes del entorno, **no** se commitean:
 | Docker Hub da 429 | `registry-mirrors: ["https://mirror.gcr.io"]` en la configuración de `dockerd` |
 | Maven da 429 | mirror de `central` a `https://maven-central.storage.googleapis.com/maven2` en `~/.m2/settings.xml` y `export MVNW_REPOURL` con la misma dirección |
 | `docker build` con `PKIX path building failed` | la imagen no conoce el certificado del proxy: agregarlo en una copia descartable, sin desactivar TLS |
+| `docker build` no llega al proxy | un archivo fuera del repo con `build: {network: host}` para `server` y `client`, y `COMPOSE_FILE=docker-compose.prod.yml:/ruta/al/archivo ./scripts/e2e.sh` |
