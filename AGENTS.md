@@ -10,7 +10,8 @@ Monorepo: API Spring Boot + SPA React.
 |---|---|
 | `backend/AwareGaming/` | API REST (`/v1/api/*`), reglas en [backend/AGENTS.md](backend/AGENTS.md) |
 | `frontend/` | SPA React/Vite, reglas en [frontend/AGENTS.md](frontend/AGENTS.md) |
-| `scripts/` | `verify.sh` (gate), `dev.sh` (entorno local) |
+| `scripts/` | `verify.sh` (gate), `e2e.sh` (punta a punta), `dev.sh` (entorno local) |
+| `e2e/` | pruebas de punta a punta (Playwright) |
 | `docs/` | estado, tablero, tareas, protocolos, auditorías |
 | `docker-compose.yml` | local: `db` siempre; `server` y `client` con el profile `app` |
 | `docker-compose.prod.yml` | producción, con `deploy.env`: [docs/DEPLOY.md](docs/DEPLOY.md) |
@@ -28,7 +29,7 @@ Ejecutores: 🧠 modelo de frontera en la nube · 👤 dueño (Matias). El agent
 - **Gate:** `./scripts/verify.sh` (`--server` / `--client`). Detalle en `.verify-logs/`.
 - Un test del back (desde `backend/AwareGaming`): `./mvnw test -Dtest=Clase#metodo`
 - Un test del front (desde `frontend`): `npx vitest run src/pages/LoginPage.test.tsx`
-- E2E: `scripts/e2e.sh` todavía no existe (T-013).
+- **Punta a punta** (1280 y 375 px): `./scripts/e2e.sh` · `--keep` deja la app en http://localhost:8090 para repetir una prueba desde `e2e/`: `npx playwright test tests/games.spec.ts`. Corrélo si tocás un recorrido, la CSP o las imágenes.
 - **App levantada sin bloquear la terminal** (para verificar con `curl`), desde la raíz:
   `mkdir -p .dev-logs; ./scripts/dev.sh > .dev-logs/dev.out 2>&1 & DEV_PID=$!` → esperar `until grep -qs "Todo arriba\|❌" .dev-logs/dev.out; do sleep 2; done` → probar → `kill -TERM $DEV_PID` (corta back y front; la DB queda: `./scripts/dev.sh --down`).
 
