@@ -28,7 +28,10 @@ server {
 
   # La API y su documentación
   location ~ ^/(v1/api|v3/api-docs|swagger-ui)(/|$) {
-    proxy_pass ${API_ORIGIN};
+    # Con una variable, el nombre se vuelve a resolver: si el back cambia de IP, no queda la vieja
+    resolver 127.0.0.11 valid=10s;
+    set $api ${API_ORIGIN};
+    proxy_pass $api;
     proxy_set_header Host $http_host;
     proxy_set_header X-Forwarded-Host $http_host;
     proxy_set_header X-Forwarded-Proto $original_proto;

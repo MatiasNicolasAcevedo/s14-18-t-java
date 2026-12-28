@@ -25,7 +25,7 @@ Solo el proxy queda abierto a internet. La base y el back no publican puertos.
 cp deploy.env.example deploy.env && chmod 600 deploy.env
 ```
 
-2. Completar `deploy.env`. Los comandos para generar cada secreto están en el archivo. No reutilices los valores locales.
+2. Completar `deploy.env`. Los comandos para generar cada secreto están en el archivo. No reutilices los valores locales. `DOMAIN` es obligatorio para el HTTPS automático: vacío, el sitio solo atiende en `localhost`.
 
 3. Levantar con HTTPS automático (Caddy pide y renueva el certificado):
 
@@ -35,7 +35,7 @@ docker compose -f docker-compose.prod.yml --env-file deploy.env --profile tls up
 
 **Resultado esperado:** `db`, `server` y `client` en `Healthy`, y la app en `https://TU-DOMINIO`. Si falta un secreto, no arranca y dice cuál.
 
-Si el servidor ya tiene su propio proxy con HTTPS, sacá `--profile tls` y apuntalo a `127.0.0.1:8080` (o al `PORT` elegido). Tiene que mandar `X-Forwarded-Proto` y `X-Forwarded-Host`.
+Si el servidor ya tiene su propio proxy con HTTPS, sacá `--profile tls` y apuntalo a `127.0.0.1:8080` (o al `PORT` elegido). Tiene que conservar `Host` y mandar `X-Forwarded-Proto` (en Nginx, `proxy_set_header Host $http_host;` y `proxy_set_header X-Forwarded-Proto $scheme;`): sin eso, el login responde 403 «Invalid CORS request».
 
 ## Primer administrador
 
@@ -74,6 +74,8 @@ docker compose -f docker-compose.prod.yml --env-file deploy.env exec -T db pg_re
 docker compose -f docker-compose.prod.yml --env-file deploy.env start server
 ```
 
+La copia tiene mails y DNI: guardala fuera del servidor y del repo (git ignora los `.dump`).
+
 ## Ver qué pasa
 
 | Qué | Comando |
@@ -81,6 +83,8 @@ docker compose -f docker-compose.prod.yml --env-file deploy.env start server
 | Estado | `docker compose -f docker-compose.prod.yml --env-file deploy.env ps` |
 | Registros del back | `docker compose -f docker-compose.prod.yml --env-file deploy.env logs --tail 100 server` |
 | Apagar, sin borrar datos | `docker compose -f docker-compose.prod.yml --env-file deploy.env --profile tls down` |
+
+El estado del back lo da su healthcheck (`ps`). `/actuator/health` no sale por Nginx: ahí responde la SPA, siempre con 200.
 
 `down -v` borra la base. Cambiar `DB_PASSWORD` con la base ya creada no la cambia adentro de PostgreSQL. Cambiar `JWT_SECRET` cierra todas las sesiones.
 
