@@ -9,7 +9,7 @@ export const STOPS: Stop[] = [
 	{
 		path: '/panel',
 		title: 'Todo a la vista',
-		text: 'Sos Mora, que lleva un mes jugando. Arriba ves lo perdido hoy y el tiempo jugado contra sus límites. Todos los créditos son virtuales.',
+		text: 'Arriba ves lo perdido hoy y el tiempo jugado, contra tus límites. Mora ya tiene un mes de jugadas de ejemplo. Todos los créditos son virtuales.',
 	},
 	{
 		path: '/juegos/ruleta',

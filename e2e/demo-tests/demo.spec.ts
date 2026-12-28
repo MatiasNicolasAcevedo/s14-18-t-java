@@ -76,6 +76,17 @@ test('lo jugado sigue al recargar, hasta reiniciar', async ({ page }) => {
 	await expect(slider).toHaveValue('50');
 });
 
+test('soporte avisa que en la demo el mensaje no se envía', async ({
+	page,
+}) => {
+	await page.goto('./');
+	await enterAsMora(page);
+	await page.goto('soporte');
+
+	await expect(page.getByText('Tu mensaje no le llega a nadie.')).toBeVisible();
+	await expectGoodPage(page);
+});
+
 test('cada pantalla se abre directo por su dirección', async ({
 	page,
 	request,
