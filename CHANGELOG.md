@@ -22,7 +22,6 @@ Va a ser `1.0.0`: [borrador de las notas](docs/releases/v1.0.0.md). Los cambios 
 - Pantallas nuevas para celular y escritorio, con la identidad visual original y accesibles con teclado y lector de pantalla.
 - Java 21, Spring Boot 4.2, React 19, TypeScript 6, Vite 8 y Tailwind 4. La base se crea y se actualiza con migraciones de Flyway.
 - Los errores de la API tienen un solo formato (`application/problem+json`) y dicen qué campo está mal.
-- El registro pide la fecha de nacimiento en lugar de la edad.
 
 ### Corregido
 - Se puede entrar desde la app: el front llamaba a direcciones que la API ya no tenía.

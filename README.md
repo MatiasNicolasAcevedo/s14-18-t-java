@@ -289,7 +289,7 @@ docker compose down -v
 | Login con usuario demo falla justo al arrancar | el seed todavía no terminó | esperar a `Started AwareGamingApplication` |
 | `release version 21 not supported` | JDK menor a 21 | usar JDK 21 (`sdk env install`) |
 
-Verificado el 2026-10-10 en Ubuntu 24.04 con Java 21.0.12, Node 22.22 y 24.21, Docker 29.8.2 (Compose 5.6.0).
+Verificado el 2026-12-28 desde un clon limpio, en Ubuntu con Java 21.0.13.1, Node 22.24, Docker 29.10.2 (Compose 5.8.1).
 
 ## Tests y calidad
 
