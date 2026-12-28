@@ -12,6 +12,7 @@ import { isApiError } from '@/services/apiError';
 import type { Post } from '@/types/forum';
 import { focusFirstError, missingFields, readForm } from '@/utils/forms';
 import { CATEGORIES, CATEGORY_NAMES } from './categories';
+import { postId } from './postId';
 
 const MISSING = { title: 'Escribí un título', description: 'Escribí el texto' };
 
@@ -106,7 +107,7 @@ export default function PostFormPage() {
 		data: post,
 		error,
 		refetch,
-	} = useGetPostQuery(Number(id), { skip: !id });
+	} = useGetPostQuery(postId(id), { skip: !id });
 	const title = id ? 'Editar tema' : 'Nuevo tema';
 
 	return (

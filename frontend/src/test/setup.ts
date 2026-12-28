@@ -28,6 +28,12 @@ HTMLDialogElement.prototype.showModal = function () {
 	this.open = true;
 	this.querySelector('button')?.focus();
 };
+// Como en el navegador, lo que está detrás de la ventana no recibe el foco
+const focus = HTMLElement.prototype.focus;
+HTMLElement.prototype.focus = function (options) {
+	const dialog = document.querySelector('dialog[open]');
+	if (!dialog || dialog.contains(this)) focus.call(this, options);
+};
 HTMLDialogElement.prototype.close = function () {
 	this.open = false;
 };

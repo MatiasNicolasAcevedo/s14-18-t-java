@@ -71,7 +71,9 @@ function SupportForm({ email }: { email?: string }) {
 				role='status'
 				className='font-bold text-brand-deep'
 			>
-				{isSuccess && 'Recibimos tu mensaje.'}
+				{isSuccess &&
+					Object.keys(errors).length === 0 &&
+					'Recibimos tu mensaje.'}
 			</p>
 		</form>
 	);

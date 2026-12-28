@@ -56,6 +56,9 @@ describe('soporte', () => {
 			{ subject: 'Mi cuenta', description: 'No puedo entrar' },
 		]);
 		expect(screen.getByLabelText('Mensaje')).toHaveValue('');
+
+		await user.click(send);
+		expect(screen.queryByText('Recibimos tu mensaje.')).not.toBeInTheDocument();
 	});
 
 	it('si falla, conserva lo escrito', async () => {

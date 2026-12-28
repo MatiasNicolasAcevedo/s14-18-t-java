@@ -24,6 +24,7 @@ El foro es una maqueta y el soporte no tiene pantalla.
 - Cada persona edita y borra lo suyo. El equipo puede borrar lo ajeno, pero no editarlo, como en la API.
 - El panel muestra los tres últimos temas. Los avisos de descanso y de pausa enlazan a la ayuda.
 - Líneas de ayuda, comprobadas el 2026-12-26 en páginas oficiales: 141 de Sedronar, 0800-444-4000 de la Provincia de Buenos Aires y 0800-666-6006 de la Ciudad. Conviene repasarlas antes de cada versión.
+- De la revisión: el foco queda en «Comentarios» al borrar uno (la ventana se cierra antes de moverlo), si falla «Me gusta» se avisa, y las líneas citan los diez centros de la Provincia y el sitio de LOTBA, comprobados el 2026-12-28.
 - Se fueron las pantallas y los nombres de color de 2024 que quedaban.
 - Probado en Chromium a 320 px contra el back real: publicar, corregir, comentar, dar me gusta, borrar y escribir a soporte.
 

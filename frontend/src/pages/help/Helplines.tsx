@@ -26,7 +26,7 @@ const LINES: Line[] = [
 	{
 		name: 'Provincia de Buenos Aires',
 		phone: '0800-444-4000',
-		text: 'Gratuita. Es la línea del Programa de Prevención y Asistencia al Juego Compulsivo, que tiene centros en toda la provincia.',
+		text: 'Gratuita. Es la línea del Programa de Prevención y Asistencia al Juego Compulsivo, que tiene diez centros: Avellaneda, Bahía Blanca, La Plata, Mar del Plata, Morón, Necochea, Olavarría, Pergamino, Tandil y Vicente López.',
 		sources: [
 			{
 				label: 'loteria.gba.gob.ar',
@@ -39,6 +39,10 @@ const LINES: Line[] = [
 		phone: '0800-666-6006',
 		text: 'Gratuita, de lunes a viernes de 9 a 17.',
 		sources: [
+			{
+				label: 'juegosegurolegal.gob.ar',
+				url: 'https://juegosegurolegal.gob.ar/?page=preguntas-frecuentes',
+			},
 			{
 				label: 'buenosaires.gob.ar',
 				url: 'https://buenosaires.gob.ar/noticias/apuestas-online-un-problema-que-crece-entre-menores-de-edad-parte-ii',
