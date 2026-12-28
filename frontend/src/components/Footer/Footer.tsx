@@ -30,6 +30,12 @@ export function Footer() {
 						Ingresar
 					</Link>
 					<Link
+						to='/ayuda'
+						className={LINK}
+					>
+						Dónde pedir ayuda
+					</Link>
+					<Link
 						to='/condiciones'
 						className={LINK}
 					>

@@ -1,5 +1,5 @@
 # T-025 · Los tres juegos en la interfaz
-- Estado: En revisión · Esfuerzo: L · Ejecuta: 🧠
+- Estado: Hecho · PR [#13](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/13) · Esfuerzo: L · Ejecuta: 🧠
 - Rama: `feat/T-025-client-games` · Depende de: T-022, T-024
 - Título del PR: `feat(client): rebuild roulette and add dice and slots`
 

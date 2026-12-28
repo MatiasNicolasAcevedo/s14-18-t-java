@@ -21,14 +21,6 @@
 		inset -3px -3px 8px 0 rgb(141 61 165 / 0.75);
 	--shadow-card: 0 24px 48px -24px rgb(107 38 128 / 0.45);
 
-	/* Nombres de 2024: los usa el foro hasta T-027 */
-	--color-custom-purple: #8d3da5;
-	--color-custom-pink: #f77fb9;
-	--font-Nunito: var(--font-sans);
-	--font-Inter: var(--font-sans);
-	--shadow-custom: var(--shadow-glow);
-	--shadow-custom-inner: 1px 2px 7px 0 rgb(0 0 0 / 0.25) inset;
-
 	/* Resultados en los gráficos: probados con daltonismo y contraste 3:1 sobre blanco */
 	--color-gain: #8d3da5;
 	--color-loss: #d9691c;

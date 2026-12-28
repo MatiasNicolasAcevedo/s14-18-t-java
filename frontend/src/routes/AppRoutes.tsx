@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router';
 import { Loading } from '@/components/Loading/Loading';
+import { HelpPage } from '@/pages/help/HelpPage';
 import LandingPage from '@/pages/LandingPage';
 import { LoginPage } from '@/pages/LoginPage';
 import { RegisterPage } from '@/pages/RegisterPage';
@@ -17,9 +18,10 @@ const GamesPage = lazy(() => import('@/pages/games/GamesPage'));
 const RoulettePage = lazy(() => import('@/pages/games/RoulettePage'));
 const DicePage = lazy(() => import('@/pages/games/DicePage'));
 const SlotPage = lazy(() => import('@/pages/games/SlotPage'));
-const ForoMain = lazy(() => import('@/pages/ForoMain'));
-const Posts = lazy(() => import('@/components/Posts/Posts'));
-const Post = lazy(() => import('@/pages/Post'));
+const ForumPage = lazy(() => import('@/pages/forum/ForumPage'));
+const PostPage = lazy(() => import('@/pages/forum/PostPage'));
+const PostFormPage = lazy(() => import('@/pages/forum/PostFormPage'));
+const SupportPage = lazy(() => import('@/pages/help/SupportPage'));
 
 export const AppRoutes = () => (
 	<Suspense fallback={<Loading />}>
@@ -74,21 +76,34 @@ export const AppRoutes = () => (
 							element={<SlotPage />}
 						/>
 					</Route>
-					<Route
-						path='foro'
-						element={<ForoMain />}
-					>
+					<Route path='foro'>
 						<Route
 							index
-							element={<Posts />}
+							element={<ForumPage />}
 						/>
 						<Route
-							path='post'
-							element={<Post />}
+							path='nuevo'
+							element={<PostFormPage />}
+						/>
+						<Route
+							path=':id'
+							element={<PostPage />}
+						/>
+						<Route
+							path=':id/editar'
+							element={<PostFormPage />}
 						/>
 					</Route>
+					<Route
+						path='soporte'
+						element={<SupportPage />}
+					/>
 				</Route>
 			</Route>
+			<Route
+				path='ayuda'
+				element={<HelpPage />}
+			/>
 			<Route
 				path='condiciones'
 				element={<TermsPage />}

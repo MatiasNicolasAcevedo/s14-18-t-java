@@ -105,6 +105,20 @@ export default function Shell() {
 				)}
 				{!user && !error && <Loading />}
 			</main>
+			<footer className='gutter flex flex-wrap justify-center gap-x-6 pb-6'>
+				{[
+					['/soporte', 'Ayuda y soporte'],
+					['/condiciones', 'Condiciones de uso'],
+				].map(([to, label]) => (
+					<Link
+						key={to}
+						to={to}
+						className='rounded-lg bg-white/80 px-2 py-2 font-semibold underline underline-offset-4'
+					>
+						{label}
+					</Link>
+				))}
+			</footer>
 		</div>
 	);
 }

@@ -20,6 +20,12 @@ export function PlayStatus({
 		return (
 			<Notice title='Estás en una pausa'>
 				<p>Podés volver a jugar {formatMoment(breakUntil)}.</p>
+				<Link
+					to='/soporte'
+					className='mt-1 inline-block py-1 font-bold text-brand-deep underline'
+				>
+					Si te cuesta parar, hay ayuda
+				</Link>
 			</Notice>
 		);
 	if (restUntil)
@@ -31,6 +37,12 @@ export function PlayStatus({
 				<p>
 					Llegaste a tu tiempo de juego. Podés volver {formatMoment(restUntil)}.
 				</p>
+				<Link
+					to='/soporte'
+					className='mt-1 inline-block py-1 font-bold text-brand-deep underline'
+				>
+					Si te cuesta parar, hay ayuda
+				</Link>
 			</Notice>
 		);
 	return (
