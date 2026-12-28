@@ -12,6 +12,15 @@ flowchart LR
 
 `docker compose up -d --wait` levanta solo `db`; con `--profile app` también `server` y `client`. En contenedores, Nginx le pasa `/v1/api` al back y todo queda en un solo origen, igual que en producción ([DEPLOY](DEPLOY.md)). El sitio de 2024 usaba Render y Firebase Hosting (T-017).
 
+## Demo online
+
+`npm run build:demo` (en `frontend/`) arma un sitio de archivos en `dist-demo/`, sin back ni base:
+
+- `src/demo/api.ts` reemplaza `fetch` y responde los pedidos a la API en el navegador, con las mismas reglas. Lo que se hace queda en `localStorage`.
+- La carpeta del sitio sale de `DEMO_BASE` (por defecto `/demo/`), con barra al principio y al final.
+- Cada pantalla tiene su HTML, para que abrirla directo dé 200; las demás salen por `404.html`.
+- Nada de esto entra en el build normal.
+
 ## Flujo de una request
 
 ```mermaid

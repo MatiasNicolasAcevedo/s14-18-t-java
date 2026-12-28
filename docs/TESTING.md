@@ -36,6 +36,8 @@ Sin H2: ver [ADR 0001](adr/0001-testcontainers-over-h2.md). Los tests del back n
 - Cada prueba crea su propia cuenta con `person` o `register` (`e2e/tests/support.ts`): no dependen del orden ni de los datos de ejemplo.
 - Un error en la consola hace fallar la prueba. Si el recorrido provoca un rechazo de la API, `test.use({ rejections: true })`.
 - `expectGoodPage` revisa accesibilidad (WCAG 2.1 AA) y que no haya scroll horizontal. Una pantalla nueva se suma a `pages.spec.ts`.
+- `api(método, ruta, { token, body })` hace un pedido desde la página. `contract.spec.ts` lo usa para comprobar reglas y respuestas de la API.
+- `./scripts/e2e.sh --demo` corre todo contra la demo online, con sus pruebas propias (`e2e/demo-tests/`): así se nota si la API simulada y la real se separan. Las direcciones van sin barra inicial (`page.goto('foro')`), porque la demo vive en una carpeta.
 - Sin reintentos: una prueba que pasa a la segunda esconde una falla.
 - Para probar lo que jsdom no puede: foco con ventanas abiertas, CSP y animaciones reales.
 

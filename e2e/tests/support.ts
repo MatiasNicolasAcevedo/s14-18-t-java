@@ -39,6 +39,11 @@ type Call = (
 	options?: { token?: string; body?: object },
 ) => Promise<Answer>;
 
+export interface Options {
+	/** En un sitio de archivos, como GitHub Pages: una pantalla sin archivo propio llega con 404 y se ve igual. */
+	staticSite: boolean;
+}
+
 interface Fixtures {
 	/** Si la prueba provoca rechazos de la API: el navegador los anota como errores en la consola. */
 	rejections: boolean;
@@ -51,17 +56,24 @@ interface Fixtures {
 	person: Person;
 }
 
-export const test = base.extend<Fixtures>({
+export const test = base.extend<Fixtures & Options>({
+	staticSite: [false, { option: true }],
 	rejections: [false, { option: true }],
 
 	// Todas las pruebas fallan si la consola tiene errores: ahí se ve, por ejemplo, un archivo que la CSP bloquea
 	noConsoleErrors: [
-		async ({ page, rejections }, use) => {
+		async ({ page, rejections, staticSite }, use) => {
 			const errors: string[] = [];
 			page.on('pageerror', error => errors.push(error.message));
 			page.on('console', message => {
 				if (message.type() !== 'error') return;
 				if (rejections && /status of 4\d\d/.test(message.text())) return;
+				if (
+					staticSite &&
+					/status of 404/.test(message.text()) &&
+					!/\.\w+$/.test(message.location().url)
+				)
+					return;
 				errors.push(message.text());
 			});
 			await use();

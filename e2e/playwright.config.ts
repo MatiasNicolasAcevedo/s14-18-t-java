@@ -13,7 +13,8 @@ export default defineConfig({
 	expect: { timeout: 10_000 },
 	reporter: [['list'], ['html', { open: 'never' }]],
 	use: {
-		// El compose de producción que levanta scripts/e2e.sh. Contra scripts/dev.sh: E2E_BASE_URL=http://localhost:5173
+		// El compose de producción que levanta scripts/e2e.sh. Contra scripts/dev.sh:
+		// E2E_BASE_URL=http://localhost:5173 E2E_API_URL=http://localhost:8080/v1/api
 		baseURL: `${process.env.E2E_BASE_URL ?? 'http://localhost:8090'}/`,
 		locale: 'es-AR',
 		timezoneId: 'America/Argentina/Buenos_Aires',

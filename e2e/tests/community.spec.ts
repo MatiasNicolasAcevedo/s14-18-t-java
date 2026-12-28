@@ -1,6 +1,10 @@
 import { expect, signInAs, test } from './support';
 
-test('un tema se publica, se comenta y se borra', async ({ page, person }) => {
+test('un tema se publica, se comenta y se borra', async ({
+	page,
+	person,
+	api,
+}) => {
 	const title = `Tema de prueba ${person.email}`;
 	await page.goto('foro');
 	await page.getByRole('link', { name: 'Publicar un tema' }).click();
@@ -28,13 +32,19 @@ test('un tema se publica, se comenta y se borra', async ({ page, person }) => {
 	await expect(comments).toHaveText('Comentarios (0)');
 	await expect(comments).toBeFocused();
 
+	// Se le pregunta a la API: que no se vea en la lista puede ser que no haya cargado
+	const newest = async () => {
+		const { body } = await api('GET', '/posts', { token: person.token });
+		return body.posts.map((post: { title: string }) => post.title);
+	};
+	expect(await newest()).toContain(title);
 	await page.getByRole('button', { name: 'Borrar' }).click();
 	await page
 		.getByRole('dialog')
 		.getByRole('button', { name: 'Borrar' })
 		.click();
 	await expect(page).toHaveURL(/\/foro$/);
-	await expect(page.getByRole('link', { name: title })).toHaveCount(0);
+	expect(await newest()).not.toContain(title);
 });
 
 test('lo ajeno se lee y se le da me gusta, pero no se toca', async ({

@@ -1,5 +1,5 @@
 # T-013 · Smoke E2E con Playwright 
-- Estado: En revisión · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
+- Estado: Hecho (PR [#17](https://github.com/MatiasNicolasAcevedo/s14-18-t-java/pull/17)) · Prioridad: P0 · Esfuerzo: M · Ejecuta: 🧠 modelo de frontera
 - Fase: P0 Estabilizar
 - Rama: `test/T-013-e2e-smoke` (crearla desde `main` actualizado antes del primer commit) · Depende de: T-025, T-026, T-027 · Spec/ADR: —
 - Título del PR: `test(e2e): add playwright smoke tests`
@@ -22,4 +22,5 @@ Ningún test recorre la app de punta a punta; el login de la UI estuvo roto mese
 - 14 pruebas, cada una en 1280 y 375 px: cuenta, los tres juegos con su saldo y su historial, límites y pausas, foro, soporte, y accesibilidad y ancho de las pantallas.
 - Más alcance que el smoke original, porque la app ya tiene más que la ruleta.
 - Corren contra las imágenes de producción (T-029), así que también prueban Nginx, la CSP y el arranque sin datos de ejemplo.
+- De la revisión: la prueba de borrar un tema le pregunta a la API si quedó borrado, y el recorrido de pantallas incluye el detalle, la edición y la dirección inexistente.
 - El foco después de borrar un comentario, que en jsdom no se veía (revisión de T-027), queda cubierto acá.

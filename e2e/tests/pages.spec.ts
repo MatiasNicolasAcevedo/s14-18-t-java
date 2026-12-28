@@ -6,7 +6,14 @@ test.use({ contextOptions: { reducedMotion: 'reduce' } });
 test('las pantallas públicas son accesibles y entran a lo ancho', async ({
 	page,
 }) => {
-	for (const path of ['./', 'login', 'register', 'ayuda', 'condiciones']) {
+	for (const path of [
+		'./',
+		'login',
+		'register',
+		'ayuda',
+		'condiciones',
+		'inventada',
+	]) {
 		await page.goto(path);
 		await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 		await expectGoodPage(page);
@@ -20,8 +27,14 @@ test('las pantallas públicas son accesibles y entran a lo ancho', async ({
 test('las pantallas con sesión son accesibles y entran a lo ancho', async ({
 	page,
 	person,
+	api,
 }) => {
-	expect(person.token).toBeTruthy();
+	const { body: created } = await api('POST', '/posts', {
+		token: person.token,
+		body: { title: 'Un tema', description: 'Texto', category: 'GAMES' },
+	});
+	const topic = `foro/${created.id}`;
+
 	await page.goto('juegos/ruleta');
 	await choose(page, 'Número 17');
 	await page.getByRole('button', { name: /^Apostar/ }).click();
@@ -38,6 +51,8 @@ test('las pantallas con sesión son accesibles y entran a lo ancho', async ({
 		'cuenta',
 		'foro',
 		'foro/nuevo',
+		topic,
+		`${topic}/editar`,
 		'soporte',
 	]) {
 		await page.goto(path);

@@ -355,7 +355,7 @@ test('límites: bajar vale ya, subir espera y la pausa no se acorta', async ({
 	expect(paused.breakUntil).toEqual(INSTANT);
 	expect(await pause(1)).toEqual(
 		problem(409, 'ON_BREAK', 'Ya tenés una pausa más larga', {
-			availableAt: paused.breakUntil,
+			availableAt: INSTANT,
 		}),
 	);
 	expect((await pause(30)).status).toBe(200);
@@ -406,7 +406,7 @@ test('foro: temas, me gusta, comentarios y permisos', async ({
 		token,
 	});
 	expect(Object.keys(list).toSorted()).toEqual(['page', 'posts', 'totalPages']);
-	expect(list.posts).toContainEqual(post);
+	expect(list.posts).toContainEqual({ ...post, createdAt: INSTANT });
 
 	const as = { token: other.token };
 	expect(await api('PUT', url, { ...as, body: draft })).toEqual(forbidden);
@@ -438,7 +438,7 @@ test('foro: temas, me gusta, comentarios y permisos', async ({
 	});
 	expect(await api('GET', `${url}/comments`, { token })).toEqual({
 		status: 200,
-		body: [comment],
+		body: [{ ...comment, createdAt: INSTANT }],
 	});
 	const commentUrl = `/comments/${comment.id}`;
 	const change = { body: { comment: 'Chau' } };
@@ -446,6 +446,7 @@ test('foro: temas, me gusta, comentarios y permisos', async ({
 	expect(await api('DELETE', commentUrl, { token })).toEqual(forbidden);
 	expect((await api('PUT', commentUrl, { ...as, ...change })).body).toEqual({
 		...comment,
+		createdAt: INSTANT,
 		comment: 'Chau',
 		edited: true,
 	});
@@ -460,6 +461,7 @@ test('foro: temas, me gusta, comentarios y permisos', async ({
 	});
 	expect(edited).toEqual({
 		...post,
+		createdAt: INSTANT,
 		title: 'Otro',
 		category: 'COMMUNITY',
 		edited: true,

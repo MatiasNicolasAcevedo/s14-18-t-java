@@ -25,7 +25,7 @@ Solo el proxy queda abierto a internet. La base y el back no publican puertos.
 cp deploy.env.example deploy.env && chmod 600 deploy.env
 ```
 
-2. Completar `deploy.env`. Los comandos para generar cada secreto están en el archivo. No reutilices los valores locales.
+2. Completar `deploy.env`. Los comandos para generar cada secreto están en el archivo. No reutilices los valores locales. `DOMAIN` es obligatorio para el HTTPS automático: vacío, el sitio solo atiende en `localhost`.
 
 3. Levantar con HTTPS automático (Caddy pide y renueva el certificado):
 
@@ -35,7 +35,7 @@ docker compose -f docker-compose.prod.yml --env-file deploy.env --profile tls up
 
 **Resultado esperado:** `db`, `server` y `client` en `Healthy`, y la app en `https://TU-DOMINIO`. Si falta un secreto, no arranca y dice cuál.
 
-Si el servidor ya tiene su propio proxy con HTTPS, sacá `--profile tls` y apuntalo a `127.0.0.1:8080` (o al `PORT` elegido). Tiene que mandar `X-Forwarded-Proto` y `X-Forwarded-Host`.
+Si el servidor ya tiene su propio proxy con HTTPS, sacá `--profile tls` y apuntalo a `127.0.0.1:8080` (o al `PORT` elegido). Tiene que conservar `Host` y mandar `X-Forwarded-Proto` (en Nginx, `proxy_set_header Host $http_host;` y `proxy_set_header X-Forwarded-Proto $scheme;`): sin eso, el login responde 403 «Invalid CORS request».
 
 ## Primer administrador
 
@@ -66,13 +66,20 @@ Guardar:
 docker compose -f docker-compose.prod.yml --env-file deploy.env exec -T db pg_dump -U aware -Fc aware_gaming > aware-$(date +%F).dump
 ```
 
-Recuperar (reemplaza los datos actuales):
+Recuperar. **Borra los datos actuales**, así que el primer comando comprueba que la copia se lee: si da error, no sigas.
 
 ```bash
+docker compose -f docker-compose.prod.yml --env-file deploy.env exec -T db pg_restore --list < aware-AAAA-MM-DD.dump > /dev/null && echo "copia legible"
 docker compose -f docker-compose.prod.yml --env-file deploy.env stop server
-docker compose -f docker-compose.prod.yml --env-file deploy.env exec -T db pg_restore -U aware -d aware_gaming --clean --if-exists < aware-AAAA-MM-DD.dump
+docker compose -f docker-compose.prod.yml --env-file deploy.env exec -T db dropdb -U aware --maintenance-db=postgres --force aware_gaming
+docker compose -f docker-compose.prod.yml --env-file deploy.env exec -T db createdb -U aware --maintenance-db=postgres aware_gaming
+docker compose -f docker-compose.prod.yml --env-file deploy.env exec -T db pg_restore -U aware -d aware_gaming --single-transaction < aware-AAAA-MM-DD.dump
 docker compose -f docker-compose.prod.yml --env-file deploy.env start server
 ```
+
+Para volver a una versión anterior del código, pasá a ese commit con `git checkout`, recuperá la copia de antes de actualizar y corré el comando de «Actualizar» sin el `git pull`. La base se vacía entera porque una tabla agregada por la versión nueva haría fallar la recuperación.
+
+La copia tiene mails y DNI: guardala fuera del servidor y del repo (git ignora los `.dump`).
 
 ## Ver qué pasa
 
@@ -81,6 +88,8 @@ docker compose -f docker-compose.prod.yml --env-file deploy.env start server
 | Estado | `docker compose -f docker-compose.prod.yml --env-file deploy.env ps` |
 | Registros del back | `docker compose -f docker-compose.prod.yml --env-file deploy.env logs --tail 100 server` |
 | Apagar, sin borrar datos | `docker compose -f docker-compose.prod.yml --env-file deploy.env --profile tls down` |
+
+El estado del back lo da su healthcheck (`ps`). `/actuator/health` no sale por Nginx: ahí responde la SPA, siempre con 200.
 
 `down -v` borra la base. Cambiar `DB_PASSWORD` con la base ya creada no la cambia adentro de PostgreSQL. Cambiar `JWT_SECRET` cierra todas las sesiones.
 
