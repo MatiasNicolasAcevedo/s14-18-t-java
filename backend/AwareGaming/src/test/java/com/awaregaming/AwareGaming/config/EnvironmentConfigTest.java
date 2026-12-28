@@ -37,6 +37,16 @@ class EnvironmentConfigTest extends IntegrationTest {
                 .andExpect(header().doesNotExist(HttpHeaders.ACCESS_CONTROL_ALLOW_ORIGIN));
     }
 
+    /** Con HTTPS, el proxy recibe https://… y le habla a la app por HTTP: el origen igual es el propio sitio. */
+    @Test
+    void behindAProxy_thePublicSiteIsNotAnotherOrigin() throws Exception {
+        mvc.perform(get("/v1/api/posts")
+                        .header(HttpHeaders.ORIGIN, "https://aware.example")
+                        .header("X-Forwarded-Host", "aware.example")
+                        .header("X-Forwarded-Proto", "https"))
+                .andExpect(status().isUnauthorized());
+    }
+
     /** Sin este encabezado el navegador esconde el 401 y el front no sabe que venció la sesión. */
     @Test
     void anErrorAlsoCarriesTheCorsHeader() throws Exception {

@@ -1,5 +1,5 @@
 # T-029 · Contenedores de producción
-- Estado: Lista · Esfuerzo: M · Ejecuta: 🧠
+- Estado: En revisión · Esfuerzo: M · Ejecuta: 🧠
 - Rama: `build/T-029-production-docker` · Depende de: T-021
 - Título del PR: `build(infra): add production images and compose`
 
@@ -17,9 +17,13 @@ El Dockerfile de producción usa imágenes sin soporte y copia secretos.
 - Desplegar.
 
 ## Criterios de aceptación
-- [ ] `./scripts/verify.sh` en verde.
-- [ ] El compose de producción levanta y el login funciona.
-- [ ] Las imágenes no contienen `env.properties` ni `.env`.
+- [x] `./scripts/verify.sh` en verde.
+- [x] El compose de producción levanta y el login funciona.
+- [x] Las imágenes no contienen `env.properties` ni `.env`.
 
 ## Notas y resultado
-- Pendiente.
+- Una sola imagen por parte, para local y producción: se fueron los `Dockerfile.dev`.
+- El front y la API comparten origen. Nginx agrega CSP y las demás cabeceras; los archivos con hash se guardan un año y `index.html` no.
+- HTTPS con Caddy en el perfil `tls`, probado con `localhost` y su certificado propio. Falta probarlo con un dominio real.
+- Probado con el compose de producción: registro, login, una partida, soporte sin cuenta de mail, Swagger por HTTPS, otro origen rechazado (403), copia y recuperación de la base, y el arranque sin secretos (no levanta).
+- En la nube, las imágenes se construyeron con el certificado del proxy agregado a copias locales de las imágenes base; eso no se commitea.

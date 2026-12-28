@@ -1,13 +1,13 @@
 # Estado del proyecto
-_Actualizado: 2026-12-26 · T-027_
+_Actualizado: 2026-12-28 · T-029_
 
 ## En una línea
-Auditado y con plan hasta v1.0.0. El back es seguro y está probado, y la app cumple lo que promete: tres juegos con sus probabilidades, límites, pausas, estadísticas propias, foro y soporte. Falta poder mostrarla: demo online, contenedores de producción y presentación.
+Auditado y con plan hasta v1.0.0. El back es seguro y está probado, y la app cumple lo que promete: tres juegos con sus probabilidades, límites, pausas, estadísticas propias, foro y soporte. Falta poder mostrarla: demo online, pruebas de punta a punta y presentación.
 
 ## Salud
 | Control | Estado | Nota |
 |---|---|---|
-| `verify.sh` | ✅ | back 165 tests, cobertura 96 % · front 89 tests, cobertura 98 % |
+| `verify.sh` | ✅ | back 166 tests, cobertura 96 % · front 89 tests, cobertura 98 % |
 | Seguridad | 🔴 | código resuelto (T-020, T-007) · contraseña de mail filtrada → T-010 (👤) |
 | Pruebas de punta a punta | no hay | T-013 |
 | CI en GitHub | apagada a propósito | sin minutos: vale `verify.sh` en local, con el resultado en el PR |

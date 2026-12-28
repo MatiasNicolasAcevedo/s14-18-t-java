@@ -4,6 +4,7 @@
 
 ## En revisión
 - T-027 · M · Foro y soporte en la interfaz → [tarea](tasks/T-027-client-community.md)
+- T-029 · M · Contenedores de producción → [tarea](tasks/T-029-production-docker.md)
 
 ## Cola
 ### Etapa 2 · Que cumpla lo que promete
@@ -11,9 +12,8 @@
 ### Etapa 3 · Que se pueda mostrar
 12. T-013 · M · Pruebas de punta a punta → [tarea](tasks/T-013-e2e-smoke-infra.md)
 13. T-028 · L · Demo online con API simulada → [tarea](tasks/T-028-online-demo.md)
-14. T-029 · M · Contenedores de producción → [tarea](tasks/T-029-production-docker.md)
-15. T-030 · M · README, capturas y v1.0.0 → [tarea](tasks/T-030-portfolio-docs.md)
-16. T-031 · M · Tráiler y recorrido con voz → [tarea](tasks/T-031-guided-tour-video.md)
+14. T-030 · M · README, capturas y v1.0.0 → [tarea](tasks/T-030-portfolio-docs.md)
+15. T-031 · M · Tráiler y recorrido con voz → [tarea](tasks/T-031-guided-tour-video.md)
 
 ### 👤 De Matias (no frenan)
 - T-010 · **Rotar la contraseña de mail filtrada** → [tarea](tasks/T-010-rotate-leaked-mail-credentials.md)

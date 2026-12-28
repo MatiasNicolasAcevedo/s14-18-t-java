@@ -48,4 +48,4 @@ npm run dev
 | `utils/`               | validación de formularios                                              |
 | `test/`                | `renderApp`, servidor simulado (MSW) y preparación de los tests        |
 
-Producción: Firebase Hosting (`firebase.json`). Reglas para agentes: [AGENTS.md](AGENTS.md).
+Producción: imagen con Nginx (`Dockerfile` y `nginx/`), que sirve la SPA y le pasa `/v1/api` al back: [docs/DEPLOY.md](../docs/DEPLOY.md). `firebase.json` es del sitio viejo (T-017). Reglas para agentes: [AGENTS.md](AGENTS.md).

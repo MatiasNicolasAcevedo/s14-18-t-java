@@ -1,0 +1,37 @@
+# Con un proxy TLS adelante, el protocolo original es el que dice ese proxy
+map $http_x_forwarded_proto $original_proto {
+  default $http_x_forwarded_proto;
+  ''      $scheme;
+}
+
+server {
+  listen 8080;
+  root /usr/share/nginx/html;
+  server_tokens off;
+
+  gzip on;
+  gzip_types text/css application/javascript application/json image/svg+xml;
+
+  # Los nombres llevan el hash del contenido: no cambian nunca
+  location /assets/ {
+    include /etc/nginx/security-headers.conf;
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    try_files $uri =404;
+  }
+
+  # SPA: cualquier otra ruta sirve index.html, siempre al día
+  location / {
+    include /etc/nginx/security-headers.conf;
+    add_header Cache-Control "no-cache";
+    try_files $uri /index.html;
+  }
+
+  # La API y su documentación
+  location ~ ^/(v1/api|v3/api-docs|swagger-ui)(/|$) {
+    proxy_pass ${API_ORIGIN};
+    proxy_set_header Host $http_host;
+    proxy_set_header X-Forwarded-Host $http_host;
+    proxy_set_header X-Forwarded-Proto $original_proto;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  }
+}
