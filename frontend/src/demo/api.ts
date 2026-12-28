@@ -114,7 +114,7 @@ const newPassword = (value: unknown) =>
 
 const email = (value: unknown) =>
 	text('Ingresá tu email', 120)(value) ??
-	(/^[^\s@]+@[^\s@]+$/.test(value as string)
+	(/^[^\s@.,]+(\.[^\s@.,]+)*@[^\s@.,]+(\.[^\s@.,]+)*$/.test(value as string)
 		? undefined
 		: 'Ingresá un email válido');
 

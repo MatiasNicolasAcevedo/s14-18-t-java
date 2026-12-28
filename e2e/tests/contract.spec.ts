@@ -46,6 +46,10 @@ test('cuentas: registro, ingreso y sesión', async ({ api }) => {
 			age: 'Ingresá tu edad',
 		}),
 	);
+	for (const email of ['a@b.', 'a..b@x.com', 'a,b@x.com'])
+		expect(await register({ email })).toEqual(
+			invalid({ email: 'Ingresá un email válido' }),
+		);
 	const registered = await register({ firstName: '  Ana ' });
 	expect(registered.status).toBe(200);
 	expect(await register()).toEqual(
