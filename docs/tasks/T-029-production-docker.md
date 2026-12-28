@@ -24,6 +24,7 @@ El Dockerfile de producción usa imágenes sin soporte y copia secretos.
 ## Notas y resultado
 - Una sola imagen por parte, para local y producción: se fueron los `Dockerfile.dev`.
 - El front y la API comparten origen. Nginx agrega CSP y las demás cabeceras; los archivos con hash se guardan un año y `index.html` no.
+- De la revisión: Nginx vuelve a resolver el nombre del back, así que sobrevive a un cambio de IP, y la guía dice qué cabeceras tiene que mandar un proxy propio.
 - HTTPS con Caddy en el perfil `tls`, probado con `localhost` y su certificado propio. Falta probarlo con un dominio real.
 - Probado con el compose de producción: registro, login, una partida, soporte sin cuenta de mail, Swagger por HTTPS, otro origen rechazado (403), copia y recuperación de la base, y el arranque sin secretos (no levanta).
 - En la nube, las imágenes se construyeron con el certificado del proxy agregado a copias locales de las imágenes base; eso no se commitea.
